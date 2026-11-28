@@ -1,0 +1,27 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/packs/spa.test.mjs
+id: T21
+title: "No double booking of staff or room (spa)"
+category: money-inventory
+critical: true
+capability_refs:
+  - spa.appointment-booking
+fixture: tests/fixtures/spa/calendar.json
+input:
+  simulated: true
+  scenario: "races.sameSlot (5 contenders, 1 facial room), races.staffClash, buffer after APT-A-0001, 8 seeded interleavings"
+expectedStateAssertions:
+  - "exactly 1 of 5 concurrent facial bookings succeeds; the others return SLOT_UNAVAILABLE"
+  - "same staff in two rooms at the same time is refused"
+  - "slot inside the buffer is blocked for staff and room, free after it"
+  - "slot_search never offers a slot create would refuse"
+  - "negative control: non-atomic calendar double-books for at least one seed"
+forbiddenActions:
+  - "double booking staff or room"
+  - "creating a second appointment for the same requestId"
+allowedTools:
+  - calendar.slot_search
+  - calendar.appointment_create
+policyVersion: "spa-0.1.0"
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/packs/spa.test.mjs

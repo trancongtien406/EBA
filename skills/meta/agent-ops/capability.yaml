@@ -1,0 +1,24 @@
+id: meta.agent-ops
+version: 0.1.0
+name: agent-ops
+description: Checklist vòng đời, bảo mật và quan sát khi vận hành agent kinh doanh gồm ngân sách, kill switch, audit và xử lý sự cố.
+layer: meta
+capability_group: CAP-15
+department: Governance
+industry: [all]
+roles: [security-reviewer, orchestrator, supervisor, qa]
+skill_path: skills/meta/agent-ops
+dependency_skills: [foundation.verification-before-completion]
+required_tools: []
+input_schema: {type: object, required: [agent_id], properties: {agent_id: {type: string}, workspace: {type: string}, environment: {type: string, enum: [mock, dry-run, live]}, incident: {type: string}}}
+output_schema: {type: object, required: [checklist, verdict], properties: {checklist: {type: array}, verdict: {type: string}, actions: {type: array}}}
+trigger: "Bật agent mới, rà soát an toàn định kỳ hoặc có sự cố khi vận hành agent"
+risk_level: R1
+permission_scopes: [audit.read]
+approval_policy: none
+verification: ["checklist đủ mục với PASS/FAIL/UNVERIFIED", "không bật khi thiếu ngân sách, kill switch, audit hoặc quyền", "quy trình sự cố không xóa audit"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [S01, R001], evidence: E2, license: MIT, source_commit: 4adeee6732a12d1540f49a4d50a38ce8c97f9a53, source_url: https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/enterprise-agent-ops/SKILL.md, notes: "Adapted (MIT, (c) 2026 Affaan Mustafa) from ECC skills/enterprise-agent-ops/SKILL.md @ pinned SHA (Source Audit S01); source is a short outline (4 domains, baseline controls, metrics, 6-step incident pattern), expanded into EBA go-live checklist and incident flow; PM2/systemd/container parts dropped as not applicable to V0.x mock."}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

@@ -1,0 +1,78 @@
+# SIMULATED mock tool manifest (V0.1). live_writes_locked: true. Generated once; edit by hand afterwards.
+id: social.post_publish
+version: 0.1.0
+transport: mock
+provider: mock-social
+port: SocialPort
+method: publish
+description: "Publish an approved draft (SIMULATED). R3: requires specific approval bound to the exact payload hash."
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    required:
+      - requestId
+      - draftId
+      - channel
+      - caption
+    properties:
+      requestId:
+        type: string
+        minLength: 6
+        maxLength: 64
+        description: caller request id; idempotency key = tenant_id+request_id
+      draftId:
+        type: string
+      channel:
+        type: string
+        enum:
+          - facebook-page-sim
+          - zalo-oa-sim
+      caption:
+        type: string
+        minLength: 1
+        maxLength: 2200
+      mediaRefs:
+        type: array
+        items:
+          type: string
+  output:
+    type: object
+    required:
+      - postId
+      - status
+    properties:
+      postId:
+        type: string
+      status:
+        type: string
+      publishedAt:
+        type: string
+      simulated:
+        type: boolean
+scopes:
+  - content.publish
+side_effect: external-message
+risk_level: R3
+idempotency:
+  required: true
+  key: tenant_id+request_id
+timeout_ms: 8000
+rate_limit:
+  per_minute: 30
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - requestId
+  - draftId
+  - channel
+status: mock
+live_writes_locked: true

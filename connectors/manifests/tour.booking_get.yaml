@@ -1,0 +1,75 @@
+# SIMULATED mock tool manifest (V0.8 spa/travel packs). live_writes_locked: true. Port mapped to the closest existing enum value; extension requested (see industry pack README).
+id: tour.booking_get
+version: 0.1.0
+transport: mock
+provider: mock-tour
+port: ReportPort
+method: getBooking
+description: "Read a supplier booking by bookingId or by the requestId used at creation (reconciliation after an unknown outcome). Port enum extension requested: TourInventoryPort."
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    properties:
+      bookingId:
+        type: string
+      requestId:
+        type: string
+  output:
+    type: object
+    required:
+      - bookingId
+      - status
+      - productId
+      - departureId
+      - totalMinor
+      - currency
+    properties:
+      bookingId:
+        type: string
+      status:
+        enum:
+          - confirmed
+          - cancelled
+      productId:
+        type: string
+      departureId:
+        type: string
+      supplierRef:
+        type: string
+      adults:
+        type: integer
+      children:
+        type: integer
+      totalMinor:
+        type: integer
+        description: integer minor units (VND exponent 0)
+      currency:
+        type: string
+        pattern: ^[A-Z]{3}$
+        description: ISO 4217
+      paymentStatus:
+        type: string
+scopes:
+  - tour.booking.read
+side_effect: read
+risk_level: R1
+idempotency:
+  required: false
+timeout_ms: 5000
+rate_limit:
+  per_minute: 60
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - bookingId
+status: mock
+live_writes_locked: true

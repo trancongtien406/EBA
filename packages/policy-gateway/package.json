@@ -1,0 +1,10 @@
+{
+  "name": "@eba/policy-gateway",
+  "version": "0.3.0",
+  "private": true,
+  "description": "EBA V0.3 Policy Gateway (master doc M03): local library, no network, no DB server.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": { ".": "./index.mjs" },
+  "engines": { "node": ">=20" }
+}

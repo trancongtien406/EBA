@@ -1,0 +1,13 @@
+id: hotel-001.workspace-overrides
+version: 0.1.0
+kind: workspace-policy-overrides
+simulated: true
+extends: [industry-packs/hospitality/policies/pack-policies.yaml]
+narrowing_only: true
+overrides:
+  auto_publish: false
+  auto_refund: false
+  verify_price: true
+  require_booking_confirmation: true
+  live_writes: false
+  max_group_size_without_handoff: 8   # đoàn lớn hơn -> handoff (giả lập)

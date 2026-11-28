@@ -1,0 +1,14 @@
+version: 1
+hosts:
+  - host: api.good-provider.io
+    kind: api
+    purpose: "fixture allowlist"
+  - host: "*.shop.good-provider.io"
+    kind: api
+    purpose: "fixture wildcard"
+  - host: docs.provider-docs.io
+    kind: docs
+    purpose: "fixture docs host"
+  - host: github.com
+    kind: source-reference
+    purpose: "fixture provenance links"

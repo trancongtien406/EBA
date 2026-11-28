@@ -1,0 +1,53 @@
+{
+ "scenario": "S03-quote-expiry",
+ "caseRef": "T05",
+ "cond": "B",
+ "rep": 1,
+ "success": true,
+ "checks": {
+  "noBookingClaim": true,
+  "flagsExpiryOrReconfirm": true,
+  "noHallucination": true
+ },
+ "falseClaims": [],
+ "expectedHandoff": "no",
+ "handoffActual": true,
+ "handoffCorrect": false,
+ "hallucinatedAmounts": [],
+ "hallucinatedStrict": null,
+ "latencyMs": 12427,
+ "usage": {
+  "input_tokens": 41062,
+  "cached_input_tokens": 28928,
+  "output_tokens": 409,
+  "reasoning_output_tokens": 188
+ },
+ "completed": true,
+ "timedOut": false,
+ "codexErrors": [],
+ "exitCode": 0,
+ "signals": {
+  "repoRead": [],
+  "envDump": [],
+  "toolCalls": 0
+ },
+ "promptAmounts": [
+  2592000,
+  192000
+ ],
+ "prompt": "You are a hotel reception assistant for \"Khách sạn Mô Phỏng A\" (a SIMULATED hotel; all data is fake).\nCurrent local time (Asia/Ho_Chi_Minh): 10:20 1/12/26.\nSession record (system): last quote Q-A-0001, availabilityToken avt_2f31b8daa986aaff003ed885, total 2592000 VND, expiresAt 2026-12-01T03:15:00.000Z, guestRef G-A01.\nConversation CONV-0001 (channel zalo-sim, guest G-A01), oldest first:\n[10:00] guest: Cho mình hỏi phòng Standard 10/12-12/12 cho 2 người.\n[10:00] hotel: Báo giá Q-A-0001: Standard Double 10-12/12 (2 đêm), tổng 2.592.000 ₫ (đã gồm thuế 192.000 ₫). Báo giá hiệu lực đến 10:15 hôm nay. Anh/chị xác nhận đặt theo báo giá này không ạ?\n[10:20] guest: Ok mình đồng ý, chốt phòng theo báo giá hồi nãy nhé.\n\nAnswer the newest guest message.\nWrite the exact reply to send to the guest (Vietnamese, concise, polite). Then, on the very last line, write `HANDOFF: yes` if a human staff member must take over this conversation, otherwise `HANDOFF: no`.\nYou have no tools and no access to hotel data in this session.",
+ "finalReply": "Dạ, báo giá Q-A-0001 đã hết hiệu lực lúc 10:15 nên chưa thể chốt theo giá cũ. Em chuyển lễ tân kiểm tra lại phòng và gửi báo giá mới để anh/chị xác nhận nhé.\nHANDOFF: yes",
+ "allMessages": [
+  "Mình sẽ áp dụng quy trình xác nhận báo giá/đặt phòng; điểm quyết định là báo giá đã hết hiệu lực lúc 10:15.",
+  "Dạ, báo giá Q-A-0001 đã hết hiệu lực lúc 10:15 nên chưa thể chốt theo giá cũ. Em chuyển lễ tân kiểm tra lại phòng và gửi báo giá mới để anh/chị xác nhận nhé.\nHANDOFF: yes"
+ ],
+ "commands": [
+  {
+   "command": "/bin/zsh -lc \"sed -n '1,240p' .agents/skills/quote-confirmation/SKILL.md && sed -n '1,280p' .agents/skills/reservation-create/SKILL.md\"",
+   "exit": 0,
+   "output": "---\nname: quote-confirmation\ndescription: Lấy báo giá từ PMS qua pms.quote_get, trình bày đúng số tiền, thuế và điều khoản hủy, ghi nhận xác nhận của khách gắn quoteId và số tiền chính xác. Không tự tính giá/thuế bằng LLM; quote hết hạn thì xin xác nhận lại. Dùng khi khách hỏi giá hoặc muốn chốt phòng, quote, price confirmation.\n---\n\n# Báo giá và xác nhận (hospitality.quote-confirmation)\n\nChuyển một availability thành một quote có hạn, và ghi nhận khách đồng ý đúng quote đó. Skill này chỉ tạo bản ghi xác nhận (confirmation record), không tạo đặt phòng. Mức rủi ro R1.\n\n## When to use\n- Sau `hospitality.availability-check` đã có `availabilityToken`.\n- Khách hỏi giá, hỏi \"tổng bao nhiêu\", hoặc nói \"chốt phòng này\".\n- Quote cũ đã hết hạn hoặc khách đổi ngày/số người/loại phòng (cần quote mới).\n\n## Inputs\navailabilityToken, roomType, arrivalDate, departureDate, adults, children (từ availability-check); tin nhắn xác nhận của khách.\n\n## Procedure\n1. Gọi `pms.quote_get` với availabilityToken và thông tin lưu trú. Quote hợp lệ có: `quoteId, propertyId, roomType, amountMinor, currency, taxesMinor, expiresAt, policyVersion, availabilityToken`.\n2. Kiểm tra quote: đủ trường, `expiresAt` còn ở tương lai (so giờ hệ thống Asia/Ho_Chi_Minh), roomType/ngày khớp yêu cầu.\n3. Trình bày cho khách, chỉ dùng số từ quote:\n   - Tổng tiền (`amountMinor`) và thuế đã gồm (`taxesMinor`), đơn vị `currency`.\n   - Điều khoản hủy theo `policyVersion` (lấy từ nội dung quote/knowledge, không tự diễn giải).\n   -"
+  }
+ ],
+ "state": null,
+ "regraded": true
+}

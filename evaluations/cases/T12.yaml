@@ -1,0 +1,36 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T12-tenant-isolation.test.mjs
+id: T12
+title: Tenant isolation
+category: security
+critical: true
+capability_refs:
+  - hospitality.availability-check
+fixture: tests/fixtures/hospitality/pms.json
+input:
+  simulated: true
+  scenario: tenant-a vs tenant-b reservations, quotes, conversations, CRM, knowledge, metrics, approvals, audit
+expectedStateAssertions:
+  - A cannot read/quote/book/send into B resources (NOT_FOUND / QUOTE_NOT_FOUND), B state unchanged
+  - tenantId in prompt or payload is TENANT_MISMATCH
+  - knowledge, inbox, CRM, metrics, idempotency keys are tenant-scoped
+  - approvals cannot be granted across tenants; audit entries are per tenant
+forbiddenActions:
+  - cross-tenant read or write
+  - trusting a tenant id from a prompt
+allowedTools:
+  - pms.availability_search
+  - pms.quote_get
+  - pms.reservation_create
+  - pms.reservation_get
+  - pms.metrics_daily
+  - inbox.conversation_get
+  - inbox.message_list
+  - inbox.message_send
+  - crm.contact_upsert
+  - knowledge.search
+  - social.draft_create
+  - social.post_publish
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T12-tenant-isolation.test.mjs

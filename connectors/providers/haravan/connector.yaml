@@ -1,0 +1,40 @@
+providerId: haravan
+version: 0.1.0
+name: Haravan Omni API (commerce)
+port: CommercePort
+supportedTools: [crm.contact_upsert]   # PLACEHOLDER (locked, NOT_IMPLEMENTED): no commerce.* tools exist in connectors/manifests; real reads are proposed commerce.* (README)
+transports: [recorded, api]
+requiredScopes: [com.read_orders]   # verified for orders; products/customers/inventory scope names inferred
+authType: oauth2
+webhookVerification: "X-Haravan-Hmac-Sha256 (Base64 HMAC-SHA256 of raw body with app secret) - INFERRED, webhook doc page not readable; plus a GET verify-token handshake (recalled)"
+rateLimit: {per_minute: 120}   # docs say rate limits exist but numbers not read
+timeoutMs: 10000
+supportsIdempotency: none
+sandbox: {available: false, notes: "Partner dashboard dev shop likely; not verified."}
+healthCheck: "GET /com/shop.json (inferred, not executed)"
+licenseTerms: "Haravan developer terms (proprietary)."
+source:
+  urls:
+    - https://docs.haravan.com/
+    - https://docs.haravan.com/docs/omni-apis/orders/
+  evidence: E2
+mode: recorded
+live_writes_locked: true
+status: draft
+checklist:
+  endpoint_schema: "partial - orders list/count/get/cancel verified; products/customers/inventory paths inferred"
+  read_write_scopes: partial - com.read_orders / com.write_orders verified; others inferred
+  token_refresh: unknown - token lifetime not read
+  webhook_signature: partial - inferred
+  idempotency: none
+  rate_limit: partial - exist, numbers unread; 429 Retry-After honoured
+  pagination: done - limit<=50 + page/since_id (verified)
+  sandbox: unknown
+  versioning: unknown
+  tenant_mapping: partial - token per shop
+  retries: done
+  error_taxonomy: partial - generic HTTP mapping
+  audit: done
+  data_retention: unknown - PDPL review pending
+  license_terms: partial
+  test_fixtures: done - tests/providers-vn/commerce.test.mjs (recorded, E2)

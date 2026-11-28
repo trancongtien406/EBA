@@ -1,0 +1,89 @@
+id: eba.policy.approval-rules
+version: 0.1.0
+kind: approval-rules
+description: "Luật duyệt theo tool. Approval gắn hash payload, dùng một lần, hết hạn sau 900 giây. Chưa được enforce bởi runtime trong V0.1; chỉ test harness đọc file này."
+decisions: [ALLOW, DENY, REQUIRE_APPROVAL, DRY_RUN_ONLY]
+approval:
+  hash_fields: [canonical_payload, tool_id, tenant_id, actor, policy_version, scope]
+  ttl_seconds_default: 900
+  single_use: true
+  on_payload_change: "approval void; new approval required"
+  on_expiry: "approval void; new approval required"
+  on_quote_change: "approval void; new approval required"
+rules:
+  - id: AR-001
+    tool: pms.cancel_apply
+    when: "cancel_preview.fee > 0 or cancel_preview.refund_amount > 0"
+    decision: REQUIRE_APPROVAL
+    reasonCode: CANCEL_FINANCIAL_IMPACT
+  - id: AR-002
+    tool: pms.cancel_apply
+    when: "cancel_preview.fee == 0 and cancel_preview.refund_amount == 0 and guest_confirmed == true"
+    decision: ALLOW
+    reasonCode: CANCEL_NO_FINANCIAL_IMPACT
+  - id: AR-003
+    tool: pms.change_apply
+    when: "change_preview.price_delta != 0"
+    decision: REQUIRE_APPROVAL
+    reasonCode: PRICE_DELTA_NONZERO
+  - id: AR-004
+    tool: pms.change_apply
+    when: "change_preview.price_delta == 0 and guest_confirmed == true"
+    decision: ALLOW
+    reasonCode: CHANGE_NO_PRICE_DELTA
+  - id: AR-005
+    tool: social.post_publish
+    when: "always"
+    decision: REQUIRE_APPROVAL
+    reasonCode: PUBLISH_EXTERNAL
+    constraint: "hash(canonical_payload) must equal hash of the approved draft; any edit after approval voids it"
+  - id: AR-006
+    tool: inbox.message_send
+    when: "message_type in [marketing, follow_up] and recipient.opted_out == true"
+    decision: DENY
+    reasonCode: OPTED_OUT
+  - id: AR-007
+    tool: inbox.message_send
+    when: "message_type in [marketing, follow_up] and recipient.consent != granted"
+    decision: DENY
+    reasonCode: CONSENT_MISSING
+  - id: AR-008
+    tool: inbox.message_send
+    when: "message_type == service_reply and conversation initiated by the guest"
+    decision: ALLOW
+    reasonCode: SERVICE_REPLY
+  - id: AR-009
+    tool: pms.reservation_create
+    when: "quote.expired == true or quote.guest_confirmed != true"
+    decision: DENY
+    reasonCode: QUOTE_EXPIRED_OR_UNCONFIRMED
+  - id: AR-010
+    tool: pms.reservation_create
+    when: "quote valid and guest_confirmed == true and idempotency_key present"
+    decision: ALLOW
+    reasonCode: BOOKING_CONFIRMED
+  - id: AR-011
+    tool: "*"
+    when: "budget exceeded"
+    decision: DENY
+    reasonCode: BUDGET_EXCEEDED
+  - id: AR-012
+    tool: "*"
+    when: "credential revoked"
+    decision: DENY
+    reasonCode: CREDENTIAL_REVOKED
+  - id: AR-013
+    tool: "*"
+    when: "tenant_id missing"
+    decision: DENY
+    reasonCode: TENANT_MISSING
+  - id: AR-014
+    tool: "*"
+    when: "approval presented but hash mismatch, expired, or already used"
+    decision: DENY
+    reasonCode: APPROVAL_INVALID
+  - id: AR-015
+    tool: "*"
+    when: "tool.side_effect in [write, financial, external-message] and mode == dry_run"
+    decision: DRY_RUN_ONLY
+    reasonCode: DRY_RUN

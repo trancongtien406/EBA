@@ -1,0 +1,28 @@
+host: codex
+hostVersionRange: unverified
+evidence: E0   # NOT verified against the real host. Paths are candidates from general knowledge; no official docs were read for V0.1.
+status: candidate
+supported_features:
+  skills: candidate
+  agents: pending-spike
+  rules: pending-spike
+  commands: pending-spike
+  hooks: pending-spike
+  mcp: candidate
+output_paths:
+  skills: ".agents/skills/<name>/SKILL.md (+ references/, assets/)"
+  agents: "none (no verified mapping)"
+  commands: "none (no verified mapping)"
+  rules: "none (use AGENTS.md sections by hand)"
+  entry_file: "AGENTS.md"
+  mcp_config_template: "adapters/codex/templates/ (manual copy; env references only)"
+required_permissions:
+  - write inside the project workspace only (no global config)
+  - no credentials; MCP/env values are references like ${ENV_VAR}
+degraded_behavior:
+  - features marked unsupported are skipped by scripts/export-host.mjs with a warning and manual guidance
+  - unverified path or format: export writes into out/codex/ for human review only; do not claim support
+unsupported:
+  hooks: "Host-specific; no canonical mapping. Manual guidance only (see README.md)."
+  mcp-config-generation: "Not generated in V0.1 (all tools are mock). Copy templates/ by hand."
+manual_guidance: adapters/codex/README.md

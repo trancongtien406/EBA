@@ -1,0 +1,88 @@
+# SIMULATED mock tool manifest (V0.1). live_writes_locked: true. Generated once; edit by hand afterwards.
+id: pms.change_apply
+version: 0.1.0
+transport: mock
+provider: mock-pms
+port: PmsPort
+method: applyChange
+description: Apply a previewed change. Effective risk escalates R2 to R3 when priceDeltaMinor != 0 (specific approval). Idempotent by tenant_id+request_id.
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    required:
+      - requestId
+      - reservationId
+      - previewId
+      - expectedPriceDeltaMinor
+    properties:
+      requestId:
+        type: string
+        minLength: 6
+        maxLength: 64
+        description: caller request id; idempotency key = tenant_id+request_id
+      reservationId:
+        type: string
+      previewId:
+        type: string
+      expectedPriceDeltaMinor:
+        type: integer
+  output:
+    type: object
+    required:
+      - reservationId
+      - status
+      - totalMinor
+      - currency
+    properties:
+      reservationId:
+        type: string
+      status:
+        type: string
+        enum:
+          - confirmed
+          - cancelled
+      roomType:
+        type: string
+        pattern: ^[A-Z]{2,6}$
+      arrivalDate: &a1
+        type: string
+        pattern: ^\d{4}-\d{2}-\d{2}$
+        description: local date YYYY-MM-DD
+      departureDate: *a1
+      totalMinor: &a2
+        type: integer
+        description: integer minor units (VND exponent 0)
+      currency:
+        type: string
+        pattern: ^[A-Z]{3}$
+        description: ISO 4217
+      paymentStatus:
+        type: string
+      depositPaidMinor: *a2
+scopes:
+  - reservation.modify
+side_effect: write
+risk_level: R2
+idempotency:
+  required: true
+  key: tenant_id+request_id
+timeout_ms: 8000
+rate_limit:
+  per_minute: 30
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - requestId
+  - reservationId
+  - previewId
+status: mock
+live_writes_locked: true

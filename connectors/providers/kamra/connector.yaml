@@ -1,0 +1,53 @@
+providerId: kamra
+version: 0.3.0
+name: Kamra PMS (recorded-fixture adapter, V0.3)
+port: PmsPort
+supportedTools:
+  - pms.availability_search
+  - pms.quote_get
+  - pms.reservation_create
+  - pms.reservation_get
+  - pms.change_preview
+  - pms.change_apply
+  - pms.cancel_preview
+  - pms.cancel_apply
+  - pms.metrics_daily
+transports: [api, recorded]
+requiredScopes: [availability.read, quote.read, reservation.create, reservation.read, reservation.modify, reservation.cancel, report.read]
+authType: api-key            # Authorization: token <api_key>:<api_secret> (service account, role/scope limited)
+webhookVerification: "X-Kamra-Signature = sha256=HMAC-SHA256(secret, '{X-Kamra-Timestamp}.{raw body}'), reject >300s skew, dedupe on X-Kamra-Event-Id (docs-site/integrations.md, kamra/webhooks.py)"
+rateLimit: { per_minute: 60 }    # local self-throttle; Kamra documents rate limits only for unauthenticated public_api
+timeoutMs: 8000
+supportsIdempotency: native      # create_booking(idempotency_key). cancel/amend are EMULATED via local ledger + reconcile by reservation_detail
+sandbox: { available: true, notes: "Self-hosted Frappe site / demo property; no hosted sandbox verified. Not exercised in V0.3." }
+healthCheck: "GET /api/method/kamra.api.whoami (not exercised; present in api.py)"
+licenseTerms: "Apache-2.0 (kamra-pms @91e468a). Trademark policy in TRADEMARK.md. API terms of any hosted service unknown."
+source:
+  urls:
+    - https://github.com/Kamra-PMS/kamra-pms/blob/91e468a18cedf44c10b1e3467720f28cffd7f798/docs/ai-and-api.md
+    - https://github.com/Kamra-PMS/kamra-pms/blob/91e468a18cedf44c10b1e3467720f28cffd7f798/kamra/api.py
+    - https://github.com/Kamra-PMS/kamra-pms/blob/91e468a18cedf44c10b1e3467720f28cffd7f798/kamra/mcp_tools.py
+    - https://github.com/Kamra-PMS/kamra-pms/blob/91e468a18cedf44c10b1e3467720f28cffd7f798/kamra/webhooks.py
+    - https://kamrapms.com/docs/mcp-tools
+  commit: 91e468a18cedf44c10b1e3467720f28cffd7f798
+  evidence: E2
+mode: recorded
+live_writes_locked: true
+status: draft
+checklist:
+  endpoint_schema: "partial: request params and most response keys read in api.py/pricing.py; envelope {message}, error statuses and property_locale.currency partly inferred"
+  read_write_scopes: "partial: service-account scopes frontdesk.read/reports.read/... documented (connected-apps.md); no scope maps cleanly to create/cancel; role-based via require_perm"
+  token_refresh: "n/a: static api_key:api_secret (rotate via rotate_service_account_key); remote MCP uses OAuth PKCE (not used here)"
+  webhook_signature: "done: HMAC scheme read in webhooks.py and docs; verified by unit test with self-generated signatures only"
+  idempotency: "partial: create_booking native idempotency_key (read in source); cancel_reservation/amend_stay have none => emulated ledger"
+  rate_limit: "unknown: authenticated API limits not documented; local self-throttle only"
+  pagination: "n/a for mapped tools (availability_calendar is date-windowed, max 31 days)"
+  sandbox: "unknown: no hosted sandbox verified"
+  versioning: "partial: contract.json/api-stability.md describe additive-only contract; webhook api_version=1; adapter pinned to commit 91e468a"
+  tenant_mapping: "done: tenant -> Kamra Property name via adapter config; X-Kamra-Property header for multi-property MCP not used"
+  retries: "done: reads retried on TRANSIENT/RATE_LIMIT (bounded); writes never blind-retried (UNKNOWN_OUTCOME -> reconcile)"
+  error_taxonomy: "partial: HTTP status mapping implemented; Frappe exc_type/_server_messages parsing not verified"
+  audit: "partial: adapter logs tool/outcome/class only; Kamra logs agent actions in its Agent Action Log"
+  data_retention: "unknown: Kamra retention not reviewed; webhooks exclude guest PII by design (read in docs)"
+  license_terms: "done: Apache-2.0 file present in clone"
+  test_fixtures: "done: hand-written fixtures labelled source <url>@<sha>; NOT recorded from a live system"

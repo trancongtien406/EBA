@@ -1,0 +1,27 @@
+id: spa.package-recommendation
+version: 0.1.0
+name: spa-package-recommendation
+description: "Gợi ý gói dịch vụ spa theo nhu cầu và chính sách ưu đãi đã duyệt; giá lấy từ công cụ, không bịa giảm giá, không dựa vào sức khỏe. Use for package recommendation, offers, upsell."
+layer: industry
+capability_group: CAP-04
+department: "Sales"
+industry: [spa]
+roles: [sales, reception]
+skill_path: skills/industry/spa-package-recommendation
+dependency_skills: [spa.service-consultation]
+required_tools: [knowledge.search, calendar.slot_search, crm.lead_create]
+input_schema: {type: object, required: [needs], properties: {needs: {type: string}, budgetMinor: {type: integer}, partySize: {type: integer}, offerPolicyRef: {type: string}}}
+output_schema: {type: object, required: [options], properties: {options: {type: array}, sources: {type: array}, pricePending: {type: boolean}}}
+trigger: "Khách hỏi gói/combo/liệu trình hoặc ưu đãi phù hợp với nhu cầu"
+risk_level: R2
+permission_scopes: [knowledge.read, calendar.read, lead.write]
+approval_policy: none
+verification:
+  - "mọi số tiền truy được về calendar.slot_search hoặc chính sách đã duyệt"
+  - "không bịa giảm giá, quà tặng, hạn dùng"
+  - "không đề xuất dựa trên tình trạng sức khỏe"
+eval_suite: [T24]
+provenance: {kind: original, inspired_by: [R039, R003, S11], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; lấy cảm hứng từ hàng ngành spa ở ch.4 master doc, chỉ dùng mock port; không khẳng định hành vi của hệ thống lịch/tour thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

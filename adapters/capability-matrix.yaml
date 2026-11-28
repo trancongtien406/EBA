@@ -1,0 +1,16 @@
+# Host x feature capability matrix (V0.1). Evidence E0 for every cell: NOT verified on a real host.
+# Status values: candidate | unsupported | pending-spike | verified
+#   candidate     = EBA has a mapping/export for it, layout unverified against official docs/version
+#   pending-spike = host may support it; EBA has no mapping until a spike reads official docs and smoke-tests
+#   unsupported   = known not to map / deliberately not exported
+#   verified      = official docs read AND smoke test passed on a named host version (NONE in V0.1)
+evidence: E0
+hostVersion: unverified
+features: [skills, agents, rules, commands, hooks, mcp]
+hosts:
+  claude-code: {skills: candidate, agents: candidate, rules: pending-spike, commands: candidate, hooks: pending-spike, mcp: candidate}
+  codex:       {skills: candidate, agents: pending-spike, rules: pending-spike, commands: pending-spike, hooks: pending-spike, mcp: candidate}
+  cursor:      {skills: candidate, agents: pending-spike, rules: candidate, commands: pending-spike, hooks: pending-spike, mcp: candidate}
+  opencode:    {skills: pending-spike, agents: pending-spike, rules: pending-spike, commands: pending-spike, hooks: pending-spike, mcp: pending-spike}
+  hermes:      {skills: pending-spike, agents: pending-spike, rules: pending-spike, commands: pending-spike, hooks: pending-spike, mcp: pending-spike}
+  openclaw:    {skills: pending-spike, agents: pending-spike, rules: pending-spike, commands: pending-spike, hooks: pending-spike, mcp: pending-spike}

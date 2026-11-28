@@ -1,0 +1,40 @@
+providerId: meta-graph
+version: 0.1.0
+name: Meta Graph API - Facebook Page + Messenger
+port: SocialPort
+supportedTools: [inbox.message_send, inbox.conversation_get, inbox.message_list, social.draft_create, social.post_status, social.metrics_get]
+transports: [recorded, api]
+requiredScopes: [content.draft, content.read, message.send, conversation.read]   # Meta perms: pages_manage_posts, pages_read_engagement, pages_read_user_engagement, pages_show_list, pages_messaging
+authType: oauth2
+webhookVerification: "GET hub.verify_token handshake; POST X-Hub-Signature-256 = sha256=HMAC-SHA256(app secret, raw body). Recalled from Meta docs; not in the fetched pages"
+rateLimit: {per_minute: 60}   # EBA default; Meta uses call-count/BUC limits (codes 4/17/32/613)
+timeoutMs: 10000
+supportsIdempotency: emulated
+sandbox: {available: true, notes: "Meta app Development mode + test Page/roles allows testing without app review; NOT executed here."}
+healthCheck: "GET /{page-id}?fields=id (not executed)"
+licenseTerms: "Meta Platform Terms / Developer Policies (proprietary). App Review + Business Verification needed for pages_messaging/pages_manage_posts on non-role users."
+source:
+  urls:
+    - https://developers.facebook.com/docs/messenger-platform/send-messages/
+    - https://developers.facebook.com/docs/pages-api/posts/
+  evidence: E2
+mode: recorded
+live_writes_locked: true
+status: draft
+checklist:
+  endpoint_schema: "partial - Send API + /feed verified from docs (Graph v27.0); conversations/insights/messages edge shapes recalled"
+  read_write_scopes: "partial - pages_messaging, pages_manage_posts, pages_read_engagement, pages_read_user_engagement verified (docs pages); pages_show_list recalled"
+  token_refresh: "n/a - Page access tokens are long-lived; code 190 => human re-auth (mapped AUTH_EXPIRED)"
+  webhook_signature: "partial - HMAC SHA256 vector tested with self-computed signature"
+  idempotency: emulated - in-process by tenant+requestId
+  rate_limit: "partial - 613 verified; 4/17/32 recalled; Retry-After honoured on 429/613 mapping"
+  pagination: partial - limit param; cursor paging not implemented
+  sandbox: "partial - dev mode exists; not exercised"
+  versioning: done - version pinned in URL (v27.0)
+  tenant_mapping: partial - one Page token per tenant (caller)
+  retries: done - rate-limit retry; writes never retried on 5xx
+  error_taxonomy: "done - 10/2xx FORBIDDEN_SCOPE, 100 INVALID_REQUEST, 190 AUTH_EXPIRED, 551/1545041 RECIPIENT_UNAVAILABLE, rate codes"
+  audit: done
+  data_retention: unknown - PDPL review pending
+  license_terms: partial - not human-reviewed
+  test_fixtures: done - tests/providers-vn/meta-graph.test.mjs (recorded, E2)

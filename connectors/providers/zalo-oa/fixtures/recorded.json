@@ -1,0 +1,20 @@
+{
+  "source": "https://oa.zalo.me/home/documents/ (SPA, not fetchable) ; https://developers.zalo.me/docs/api/official-account-api/gui-tin-nhan-tu-van ; endpoints/errors cross-checked with .sources/Duonghn257__zalo_mcp (secondary) @2026-11-28",
+  "note": "HAND-WRITTEN recorded fixtures, simulated data and placeholder tokens (FIXTURE_*). Response bodies follow the shapes quoted in the docs/SDK docs; fields marked inferred in README are best-effort.",
+  "interactions": [
+    { "id": "zalo.token.refresh", "request": { "method": "POST", "url": "https://oauth.zaloapp.com/v4/oa/access_token", "bodyIncludes": ["grant_type=refresh_token", "refresh_token=FIXTURE_REFRESH_1", "app_id=APP_FIXTURE"], "headerIncludes": { "secret_key": "APP_SECRET_FIXTURE" } },
+      "response": { "status": 200, "headers": {}, "body": { "access_token": "FIXTURE_ACCESS_2", "refresh_token": "FIXTURE_REFRESH_2", "expires_in": "90000" } } },
+    { "id": "zalo.cs.send.ok", "request": { "method": "POST", "url": "https://openapi.zalo.me/v3.0/oa/message/cs", "bodyIncludes": ["\"user_id\":\"U100\"", "\"text\":\"Xin chao"] },
+      "response": { "status": 200, "headers": {}, "body": { "error": 0, "message": "Success", "data": { "message_id": "zmsg-0001", "user_id": "U100", "quota": { "quota_type": "reply", "remain": "7", "total": "8" } } } } },
+    { "id": "zalo.cs.send.token_invalid", "request": { "method": "POST", "url": "https://openapi.zalo.me/v3.0/oa/message/cs" },
+      "response": { "status": 200, "headers": {}, "body": { "error": -216, "message": "access_token is invalid" } } },
+    { "id": "zalo.cs.send.quota", "request": { "method": "POST", "url": "https://openapi.zalo.me/v3.0/oa/message/cs" },
+      "response": { "status": 200, "headers": {}, "body": { "error": -223, "message": "quota exceeded" } } },
+    { "id": "zalo.cs.send.429", "request": { "method": "POST", "url": "https://openapi.zalo.me/v3.0/oa/message/cs" },
+      "response": { "status": 429, "headers": { "Retry-After": "2" }, "body": { "error": -32, "message": "rate limited" } } },
+    { "id": "zalo.profile.ok", "request": { "method": "GET", "url": "https://openapi.zalo.me/v2.0/oa/getprofile", "query": { "data": "{\"user_id\":\"U100\"}" } },
+      "response": { "status": 200, "headers": {}, "body": { "error": 0, "message": "Success", "data": { "user_id": "U100", "display_name": "Khach Mo Phong" } } } },
+    { "id": "zalo.conversation.ok", "request": { "method": "GET", "url": "https://openapi.zalo.me/v2.0/oa/conversation", "query": { "data": "{\"user_id\":\"U100\",\"offset\":0,\"count\":50}" } },
+      "response": { "status": 200, "headers": {}, "body": { "error": 0, "message": "Success", "data": [ { "message_id": "m1", "src": 1, "time": 1764295200000, "from_id": "U100", "message": "Phong con khong?" }, { "message_id": "m2", "src": 0, "time": 1764295260000, "from_id": "OA1", "message": "Con a" } ] } } }
+  ]
+}

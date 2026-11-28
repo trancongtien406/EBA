@@ -1,0 +1,61 @@
+id: professional.copywriting
+version: 0.1.0
+name: copywriting
+description: Viết/viết lại nội dung trang và tin quảng cáo ngắn bằng tiếng Việt, kiểm tra tuyên bố có bằng chứng, tránh văn mẫu AI; chỉ tạo bản nháp.
+layer: professional
+capability_group: CAP-02
+department: Marketing
+industry:
+  - all
+roles:
+  - marketing
+skill_path: skills/professional/copywriting
+dependency_skills: []
+required_tools: []
+input_schema:
+  type: object
+  required:
+    - purpose
+  properties:
+    purpose:
+      type: string
+    audience:
+      type: string
+    offer:
+      type: string
+    current_copy:
+      type: string
+output_schema:
+  type: object
+  required:
+    - drafts
+    - claims_to_verify
+  properties:
+    drafts:
+      type: array
+    claims_to_verify:
+      type: array
+trigger: Cần viết hoặc viết lại nội dung trang/quảng cáo (tiêu đề, CTA, mô tả)
+risk_level: R0
+permission_scopes: []
+approval_policy: none
+verification:
+  - mọi tuyên bố có bằng chứng hoặc được đánh dấu cần bằng chứng
+  - giá/khuyến mãi không do LLM điền (lấy từ tool/chủ xác nhận)
+  - đầu ra là bản nháp chờ duyệt, không đăng
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R004
+    - S06
+  evidence: E2
+  license: MIT
+  source_commit: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+  source_url: https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/copywriting/SKILL.md
+  notes: "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/copywriting/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md"
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

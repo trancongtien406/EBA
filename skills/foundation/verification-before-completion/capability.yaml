@@ -1,0 +1,24 @@
+id: foundation.verification-before-completion
+version: 0.1.0
+name: verification-before-completion
+description: Quy tắc bằng chứng trước khi tuyên bố hoàn thành; kiểm chứng dựa trên trạng thái hệ thống đọc lại, không dựa vào README hay mô tả.
+layer: foundation
+capability_group: CAP-15
+department: Governance
+industry: [all]
+roles: [orchestrator, qa, manager, supervisor, booking, reception]
+skill_path: skills/foundation/verification-before-completion
+dependency_skills: []
+required_tools: []
+input_schema: {type: object, required: [claim], properties: {claim: {type: string}, done_criteria: {type: array}, evidence_sources: {type: array}, side_effects: {type: array}}}
+output_schema: {type: object, required: [checks, verdict], properties: {checks: {type: array}, verdict: {type: string, enum: [done, failed, unverified]}, evidence: {type: array}}}
+trigger: "Trước khi báo hoàn thành hoặc thành công cho bất kỳ tác vụ nào, nhất là sau thao tác ghi"
+risk_level: R0
+permission_scopes: []
+approval_policy: none
+verification: ["mỗi mệnh đề có PASS/FAIL/UNVERIFIED kèm nguồn", "không kết luận xong khi còn FAIL hoặc UNVERIFIED", "sau thao tác ghi có bước đọc lại trạng thái"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R008, R001], evidence: E2, license: MIT, source_commit: 22f0b463e7a5e579904dd6211a520321035526f7, source_url: https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md, notes: "Adapted (MIT, (c) 2025 Jesse Vincent) from superpowers verification-before-completion @ pinned SHA, plus affaan-m/ECC skills/verification-loop and eval-harness (MIT, (c) 2026 Affaan Mustafa) at 4adeee67; iron law, gate function, claim-vs-evidence table kept; code build/lint phases replaced by system-state read-back and R-level checks."}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

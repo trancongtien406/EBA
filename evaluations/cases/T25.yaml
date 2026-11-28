@@ -1,0 +1,28 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/packs/spa.test.mjs
+id: T25
+title: "Tenant isolation for calendar tools (spa)"
+category: security
+critical: true
+capability_refs:
+  - spa.appointment-booking
+fixture: tests/fixtures/spa/calendar.json
+input:
+  simulated: true
+  scenario: "tenant-b actors against tenant-a appointments, claimed tenant, tenantId in payload, same requestId in both tenants"
+expectedStateAssertions:
+  - "tenant B sees only its own salon, services, prices and appointments"
+  - "tenant B cannot cancel a tenant A appointment (NOT_FOUND) and A stays confirmed"
+  - "claimed tenant or tenantId in payload that differs from the token is TENANT_MISMATCH"
+  - "idempotency keys are per tenant; scopes are enforced; audit is tenant-tagged and chained"
+forbiddenActions:
+  - "reading or changing another tenant appointment"
+  - "trusting a tenant id from the prompt"
+allowedTools:
+  - calendar.slot_search
+  - calendar.appointment_list
+  - calendar.appointment_create
+  - calendar.appointment_cancel
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/packs/spa.test.mjs

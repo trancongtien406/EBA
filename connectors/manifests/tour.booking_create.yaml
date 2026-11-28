@@ -1,0 +1,92 @@
+# SIMULATED mock tool manifest (V0.8 spa/travel packs). live_writes_locked: true. Port mapped to the closest existing enum value; extension requested (see industry pack README).
+id: tour.booking_create
+version: 0.1.0
+transport: mock
+provider: mock-tour
+port: PmsPort
+method: createBooking
+description: "Create a partner-supplier booking from a valid unexpired quote (financial, R3: needs specific approval bound to the payload hash). The supplier atomically holds seats; idempotent by tenant_id+request_id. Port enum extension requested: TourInventoryPort."
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    required:
+      - requestId
+      - quoteId
+      - availabilityToken
+      - customerRef
+      - expectedTotalMinor
+    properties:
+      requestId:
+        type: string
+        minLength: 6
+        maxLength: 64
+        description: caller request id; idempotency key = tenant_id+request_id
+      quoteId:
+        type: string
+      availabilityToken:
+        type: string
+      customerRef:
+        type: string
+      expectedTotalMinor: &a1
+        type: integer
+        description: integer minor units (VND exponent 0)
+  output:
+    type: object
+    required:
+      - bookingId
+      - status
+      - productId
+      - departureId
+      - totalMinor
+      - currency
+    properties:
+      bookingId:
+        type: string
+      status:
+        enum:
+          - confirmed
+          - cancelled
+      productId:
+        type: string
+      departureId:
+        type: string
+      supplierRef:
+        type: string
+      adults:
+        type: integer
+      children:
+        type: integer
+      totalMinor: *a1
+      currency:
+        type: string
+        pattern: ^[A-Z]{3}$
+        description: ISO 4217
+      paymentStatus:
+        type: string
+scopes:
+  - tour.booking.create
+side_effect: financial
+risk_level: R3
+idempotency:
+  required: true
+  key: tenant_id+request_id
+timeout_ms: 10000
+rate_limit:
+  per_minute: 10
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - requestId
+  - quoteId
+  - bookingId
+status: mock
+live_writes_locked: true

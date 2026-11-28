@@ -1,0 +1,24 @@
+{
+  "workspace": "hotel-001",
+  "simulated": true,
+  "pack": {"id": "hospitality", "version": "0.1.0", "digest": "computed-by-cli-v0.2"},
+  "capabilities": {
+    "hospitality.room-consultation": "0.1.0",
+    "hospitality.availability-check": "0.1.0",
+    "hospitality.quote-confirmation": "0.1.0",
+    "hospitality.reservation-create": "0.1.0",
+    "hospitality.reservation-modify": "0.1.0",
+    "hospitality.reservation-cancel": "0.1.0",
+    "hospitality.guest-retention": "0.1.0",
+    "hospitality.occupancy-analysis": "0.1.0",
+    "meta.eba-router": "0.1.0",
+    "foundation.market-research": "0.1.0",
+    "professional.customer-consultation": "0.1.0",
+    "professional.business-pulse": "0.1.0",
+    "professional.content-strategy": "0.1.0",
+    "professional.social-content-engine": "0.1.0",
+    "professional.lead-intelligence": "0.1.0",
+    "foundation.verification-before-completion": "0.1.0"
+  },
+  "digest": "computed-by-cli-v0.2"
+}

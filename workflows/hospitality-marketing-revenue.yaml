@@ -1,0 +1,119 @@
+id: hospitality.marketing-revenue
+version: 0.1.0
+name: "Workflow A - Marketing tạo doanh thu (hospitality)"
+# Ch.12.1 - nghiên cứu -> nháp -> kiểm chứng -> owner duyệt payload -> đăng -> lead -> CRM -> attribution. Mô phỏng (mock), live_writes khóa.
+mode: interactive          # V0.1-V0.4: người kích hoạt; KHÔNG có lịch tuần/ webhook tự động, KHÔNG 24/7
+trigger:
+  type: manual
+  description: "Người dùng yêu cầu chạy chiến dịch tuần hoặc nêu sự kiện đã xác minh. Lịch tuần là thiết kế cho V0.5+."
+steps:
+  - id: collect-sources
+    actor: research
+    capability: foundation.market-research
+    tool: knowledge.search
+    description: "Thu thập tin du lịch, sự kiện, đối thủ, xu hướng từ nguồn công khai hợp lệ; mỗi nhận định kèm URL và ngày truy cập."
+    approval: none
+    on_error: "VALIDATION/thiếu nguồn: dừng và báo incomplete; không bịa nguồn."
+  - id: define-audience-goal
+    actor: marketing
+    capability: professional.content-strategy
+    description: "Xác định đối tượng, mục tiêu (lead/booking trực tiếp), thông điệp, kênh, UTM."
+    approval: none
+    on_error: "Thiếu mục tiêu -> hỏi owner."
+  - id: draft-content
+    actor: marketing
+    capability: professional.social-content-engine
+    tool: social.draft_create
+    description: "Tạo bản nháp theo giọng thương hiệu (knowledge/brand-voice). Mọi giá/ưu đãi chèn vào phải lấy từ công cụ."
+    approval: none
+    verify: "social.post_status/đọc lại draft: draft_id tồn tại, nội dung đúng bản vừa tạo, trạng thái draft (chưa đăng)."
+    on_error: "TRANSIENT retry; PERMANENT -> dừng, báo owner. Draft cũ (stale) -> tạo lại, không dùng lại."
+    branch:
+      - {when: "draft stale hoặc trùng bài đã có", then: "tạo lại draft mới, chặn bài trùng (duplicate post)"}
+      - {when: "nội dung có giá/ngày/ưu đãi chưa kiểm", then: "chuyển review-claims"}
+  - id: review-claims
+    actor: supervisor
+    capability: foundation.verification-before-completion
+    description: "Reviewer kiểm chứng giá, ngày, claim, quyền sử dụng ảnh so với công cụ/nguồn; ghi kết quả pass/fail kèm bằng chứng."
+    approval: none
+    verify: "mọi claim có nguồn hoặc bị gỡ; giá/ngày khớp công cụ; ảnh có quyền sử dụng."
+    on_error: "Claim không kiểm chứng được -> gỡ claim, không đăng."
+    branch:
+      - {when: "price change so với bản nháp", then: "cập nhật draft theo giá công cụ rồi review lại"}
+      - {when: "claim/ảnh không có quyền", then: "gỡ khỏi bài hoặc dừng"}
+  - id: owner-approve-payload
+    actor: supervisor
+    description: "Owner duyệt đúng payload (hash) của bài sẽ đăng; approval chứa actor, action, payload hash, lý do, hạn; dùng một lần."
+    approval: owner
+    on_error: "Hết hạn/payload đổi -> POLICY_DENIED, phải duyệt lại."
+  - id: publish-post
+    actor: marketing
+    tool: social.post_publish
+    description: "Đăng bài đã duyệt (R3 external). auto_publish=false: chỉ chạy khi có approval cụ thể khớp payload hash. Mock: không đăng thật."
+    approval: specific
+    verify: "social.post_status: post_id xác thực, nội dung đăng = bản đã duyệt (hash khớp), lưu post_id + UTM."
+    on_error: "API denied/AUTH_REVOKED -> dừng, alert; UNKNOWN_OUTCOME -> tra post theo idempotency key trước retry (tránh đăng trùng); budget cap -> dừng/alert."
+  - id: confirm-post-status
+    actor: marketing
+    tool: social.post_status
+    description: "Đọc lại trạng thái bài và lưu post_id/UTM cho attribution."
+    approval: none
+    on_error: "Không xác thực được post_id -> NEEDS_RECONCILIATION, không báo đã đăng."
+  - id: capture-lead
+    actor: sales
+    tool: crm.lead_create
+    description: "Inbound lead từ web/inbox (nhập tay trong V0.1) -> CRM kèm nguồn/UTM; kiểm tra consent."
+    approval: none
+    verify: "crm lead tồn tại với nguồn/UTM; không trùng lead."
+    on_error: "Thiếu dữ liệu liên hệ -> incomplete; lead trùng -> cập nhật thay vì tạo mới."
+    branch:
+      - {when: "khách opt-out", then: "không follow-up marketing"}
+      - {when: "thiếu dữ liệu", then: "đánh dấu incomplete, hỏi lại"}
+  - id: qualify-lead
+    actor: sales
+    capability: professional.lead-intelligence
+    tool: crm.lead_update_stage
+    description: "Phân loại lead, cập nhật giai đoạn; chuyển sang Workflow B khi khách muốn đặt phòng."
+    approval: none
+    verify: "stage trong CRM khớp quyết định."
+    on_error: "VALIDATION -> sửa dữ liệu, không retry mù."
+  - id: attribution-report
+    actor: manager
+    capability: professional.business-pulse
+    tool: social.metrics_get
+    description: "Đo lead/conversion theo nguồn; chỉ gán doanh thu khi có bằng chứng booking_id gắn lead/UTM."
+    approval: none
+    verify: "mỗi doanh thu gán có booking_id và liên kết lead/UTM; không có bằng chứng -> ghi 'chưa gán'."
+    on_error: "Thiếu số liệu -> báo incomplete, không bịa."
+timeout:
+  step_default_seconds: 60
+  tool_call_seconds: 30
+  customer_confirmation_seconds: 900
+  approval_ttl_seconds: 900
+  workflow_total_seconds: 3600
+  on_timeout: "Bước ghi: truy vấn trạng thái theo idempotency key (UNKNOWN_OUTCOME) trước khi thử lại; bước đọc: thử lại có giới hạn rồi báo incomplete."
+retry:
+  idempotency_key: "tenant + request_id (+ step id)"
+  backoff: {strategy: exponential, jitter: true, base_seconds: 2, max_seconds: 60}
+  by_error_class:
+    TRANSIENT: {action: retry, max_attempts: 3}
+    RATE_LIMIT: {action: retry_after, max_attempts: 3, honor: retry-after}
+    AUTH_REVOKED: {action: pause, note: "dừng workflow, yêu cầu người cấp lại quyền; không retry"}
+    VALIDATION: {action: no_retry, note: "hỏi lại người dùng/khách dữ liệu thiếu hoặc sai"}
+    POLICY_DENIED: {action: stop, note: "dừng, không thử cách khác để lách chính sách"}
+    UNKNOWN_OUTCOME: {action: reconcile, note: "truy vấn trạng thái bên ngoài (theo idempotency key) trước khi retry; vẫn không rõ -> NEEDS_RECONCILIATION"}
+    PERMANENT: {action: handoff, note: "chuyển người xử lý kèm ngữ cảnh"}
+compensation:
+  principles: "Compensation là thao tác nghiệp vụ có quyền; không xóa audit."
+  by_step:
+    draft-content: "Xóa/lưu trữ draft chưa đăng (R2, có thể đảo ngược)."
+    publish-post: "Bài đã đăng không tự gỡ; đề xuất gỡ/sửa cho owner duyệt cụ thể; ghi audit."
+    capture-lead: "Gộp/đánh dấu lead trùng, không xóa lịch sử."
+verification:
+  - "post_id xác thực qua social.post_status; nội dung đăng đúng bản đã duyệt (payload hash)"
+  - "không đăng khi chưa có approval cụ thể (auto_publish=false)"
+  - "giá, ngày, ưu đãi trong nội dung khớp công cụ tại thời điểm duyệt"
+  - "doanh thu/lead gán nguồn có bằng chứng (UTM + booking_id)"
+  - "khách opt-out không bị follow-up marketing"
+  - "workflow không tuyên bố chạy lịch tuần/24/7 khi mode interactive"
+status: reviewed

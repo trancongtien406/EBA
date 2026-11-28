@@ -1,0 +1,60 @@
+id: spa
+version: 0.1.0
+name: EBA Spa/Salon/Nail Pack
+description: Gói ngành spa/salon/nail cho EBA V0.8 - đặt lịch, nhắc lịch, tư vấn dịch vụ, gợi ý gói; dùng lại thư viện chuẩn, chạy trên calendar mock, không thay thế phần mềm lịch.
+industry: spa
+locales: [vi, en]
+dependencies:
+  skills:
+    - {id: spa.service-consultation, range: ">=0.1.0 <0.2.0"}
+    - {id: spa.appointment-booking, range: ">=0.1.0 <0.2.0"}
+    - {id: spa.appointment-reminder, range: ">=0.1.0 <0.2.0"}
+    - {id: spa.package-recommendation, range: ">=0.1.0 <0.2.0"}
+    - {id: meta.eba-router, range: ">=0.1.0 <0.2.0"}
+    - {id: professional.customer-consultation, range: ">=0.1.0 <0.2.0"}
+    - {id: professional.grow-pipeline, range: ">=0.1.0 <0.2.0"}
+    - {id: professional.content-strategy, range: ">=0.1.0 <0.2.0"}
+    - {id: foundation.verification-before-completion, range: ">=0.1.0 <0.2.0"}
+roles: [reception, booking, sales, loyalty, marketing, manager, supervisor]
+capabilities:
+  - spa.service-consultation
+  - spa.appointment-booking
+  - spa.appointment-reminder
+  - spa.package-recommendation
+  - meta.eba-router
+  - professional.customer-consultation
+  - professional.grow-pipeline
+  - professional.content-strategy
+  - foundation.verification-before-completion
+tools:
+  - calendar.slot_search
+  - calendar.appointment_list
+  - calendar.appointment_create
+  - calendar.appointment_cancel
+  - inbox.conversation_get
+  - inbox.message_send
+  - inbox.conversation_assign
+  - crm.contact_upsert
+  - crm.lead_create
+  - crm.lead_update_stage
+  - knowledge.search
+policy_defaults:
+  auto_publish: false
+  auto_refund: false
+  verify_price: true
+  require_booking_confirmation: true
+  live_writes: false
+workflows:
+  - workflows/spa-appointment-booking.yaml
+  - workflows/spa-reminder-offers.yaml
+fixtures:
+  - tests/fixtures/spa/calendar.json
+  - tests/fixtures/spa/guests.json
+evals:
+  - T21
+  - T22
+  - T23
+  - T24
+  - T25
+  - T26
+status: reviewed

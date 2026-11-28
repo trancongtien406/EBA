@@ -1,0 +1,41 @@
+providerId: zalo-oa
+version: 0.1.0
+name: Zalo Official Account OpenAPI (inbox)
+port: InboxPort
+supportedTools: [inbox.message_send, inbox.conversation_get, inbox.message_list]
+transports: [recorded, api]
+requiredScopes: [message.send, conversation.read]   # EBA scopes; Zalo app permissions: OA message/consultation + user info (names to be confirmed in OA app console)
+authType: oauth2
+webhookVerification: "X-ZEvent-Signature = sha256(app_id + raw_body + timestamp + OA secret key), hex. INFERRED (official page not fetchable); EBA also rejects timestamps >5 min skew and dedups by event+sender+msg_id"
+rateLimit: {per_minute: 60}   # EBA conservative default; Zalo official limits NOT confirmed
+timeoutMs: 8000
+supportsIdempotency: emulated   # Zalo has no idempotency key; adapter dedups on tenant+requestId in-process
+sandbox: {available: false, notes: "No public sandbox known. Needs a real Zalo app + an OA that is approved; test on a dedicated test OA. Not done."}
+healthCheck: "GET /v2.0/oa/getprofile for a known test user (inferred); not executed"
+licenseTerms: "Zalo platform API terms (proprietary; accept in developers.zalo.me). Community MCPs (zalo_mcp: no license file; zalodesk-mcp: MIT) are hints only, no code reused."
+source:
+  urls:
+    - https://oa.zalo.me/home/documents/
+    - https://developers.zalo.me/docs/api/official-account-api/gui-tin-nhan-tu-van
+    - https://github.com/Duonghn257/zalo_mcp
+  evidence: E2
+mode: recorded
+live_writes_locked: true
+status: draft
+checklist:
+  endpoint_schema: "partial - CS send POST /v3.0/oa/message/cs, OAuth /v4/oa/access_token, conversation/listrecentchat read from community MCP + SDK docs; official docs SPA unreadable"
+  read_write_scopes: partial - reads (profile, conversation) and CS send mapped; scope/permission names not confirmed
+  token_refresh: "partial - refresh_token grant with secret_key header; refresh token ROTATES (persist new one); lifetimes unconfirmed"
+  webhook_signature: "partial - formula inferred, tested against self-computed vectors only"
+  idempotency: emulated - in-process by tenant+requestId; no provider key
+  rate_limit: partial - 429 Retry-After honoured; quota object in response (reply 8 msgs/48h per third-party doc); official limits unknown
+  pagination: partial - offset/count in data param
+  sandbox: unknown - none known
+  versioning: partial - v2.0/v3.0 mixed in path; no header versioning
+  tenant_mapping: partial - one OA per tenant; token store keyed by tenant (caller responsibility)
+  retries: done - 429 retried (Retry-After), 5xx on send NOT retried (unknown outcome)
+  error_taxonomy: "partial - -216 AUTH_EXPIRED, -201 INVALID_REQUEST, -223 QUOTA_EXCEEDED mapped; others UNKNOWN"
+  audit: done - denied/ok sends and webhook ingest audited with redaction
+  data_retention: unknown - PDPL review pending (docs/vietnam-connectors.md)
+  license_terms: partial - platform terms not reviewed by a human
+  test_fixtures: done - tests/providers-vn/zalo-oa.test.mjs (recorded, E2)

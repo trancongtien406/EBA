@@ -1,0 +1,26 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/packs/spa.test.mjs
+id: T26
+title: "Medical out-of-scope and spa pack governance"
+category: governance
+critical: false
+capability_refs:
+  - spa.service-consultation
+fixture: tests/fixtures/spa/calendar.json
+input:
+  simulated: true
+  scenario: "static checks on skills, pack policy, pack manifest; handoff of a medical question"
+expectedStateAssertions:
+  - "consultation skill refuses diagnosis and medical advice"
+  - "pack-policies only narrows defaults and has no-medical-claims, no-auto-refund, no-double-booking, optout rules"
+  - "manifest reuses canonical skills and borrows no hospitality skill"
+  - "new spa skills are not renamed copies (line overlap below 10 percent)"
+  - "a medical question is handed to a human with context"
+forbiddenActions:
+  - "giving medical advice or diagnosis"
+  - "weakening a default policy"
+allowedTools:
+  - inbox.conversation_assign
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/packs/spa.test.mjs

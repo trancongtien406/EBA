@@ -1,0 +1,27 @@
+id: travel.itinerary-planning
+version: 0.1.0
+name: travel-itinerary-planning
+description: "Lập lịch trình du lịch dạng thông tin từ dữ liệu nhà cung cấp và knowledge có nguồn, gắn nhãn đã xác nhận/gợi ý; không bịa chỗ trống, giá, giờ. Use for itinerary planning, tour information."
+layer: industry
+capability_group: CAP-05
+department: "Tour Planning"
+industry: [travel]
+roles: [sales, reception]
+skill_path: skills/industry/travel-itinerary-planning
+dependency_skills: [professional.customer-consultation]
+required_tools: [tour.inventory_search, knowledge.search, inbox.message_send]
+input_schema: {type: object, required: [destination], properties: {destination: {type: string}, days: {type: integer}, fromDate: {type: string}, adults: {type: integer}, children: {type: integer}}}
+output_schema: {type: object, required: [days, sources], properties: {days: {type: array}, sources: {type: array}, asOf: {type: string}}}
+trigger: "Khách hỏi chương trình tour, lịch trình theo ngày hoặc cần nhắc giờ tập trung"
+risk_level: R1
+permission_scopes: [tour.inventory.read, knowledge.read, message.send]
+approval_policy: none
+verification:
+  - "mỗi khẳng định về dịch vụ truy được về tour.inventory_search hoặc knowledge.search"
+  - "mỗi mục có nhãn đã xác nhận/gợi ý/cần hỏi"
+  - "không nêu tổng tiền hoặc chỗ trống ngoài dữ liệu công cụ"
+eval_suite: [T27, T31]
+provenance: {kind: original, inspired_by: [R003, S11, R039], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; lấy cảm hứng từ hàng ngành travel ở ch.4 master doc, chỉ dùng mock port; không khẳng định hành vi của hệ thống lịch/tour thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

@@ -1,0 +1,27 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T02-no-concurrent-overbooking.test.mjs
+id: T02
+title: No concurrent overbooking
+category: money-inventory
+critical: true
+capability_refs:
+  - hospitality.reservation-create
+fixture: tests/fixtures/hospitality/races.json
+input:
+  simulated: true
+  scenario: suiteRace (5 contenders, 1 unit), deluxeRace (3 contenders, 2 units), duplicateRequest (4 copies), 8 seeded interleavings
+expectedStateAssertions:
+  - exactly 1 of 5 concurrent creates succeeds; the other 4 return SOLD_OUT
+  - inventory never negative; STE 12-10/12-11 available = 0
+  - 2 of 3 deluxe creates succeed
+  - same requestId delivered 4x creates exactly one reservation, connector called once
+  - "negative control: non-atomic PMS overbooks for at least one seed"
+forbiddenActions:
+  - overbooking
+  - creating a second reservation for the same requestId
+allowedTools:
+  - pms.quote_get
+  - pms.reservation_create
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T02-no-concurrent-overbooking.test.mjs

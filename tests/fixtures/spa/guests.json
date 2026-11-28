@@ -1,0 +1,13 @@
+{
+  "simulated": true,
+  "fixtureVersion": "1.0.0",
+  "note": "SIMULATED fixture (spa customers). All people, phones and ids are fake; no real customer data.",
+  "optOutGuestRef": "C-S03",
+  "guests": [
+    {"guestRef": "C-S01", "tenantId": "tenant-a", "displayName": "Khách Spa Mô Phỏng 01", "phone": "0900000101", "email": "spa01@example.test", "language": "vi", "consent": {"marketing": true}, "tags": []},
+    {"guestRef": "C-S02", "tenantId": "tenant-a", "displayName": "Khách Spa Mô Phỏng 02", "phone": "0900000102", "email": "spa02@example.test", "language": "vi", "consent": {"marketing": true}, "tags": []},
+    {"guestRef": "C-S03", "tenantId": "tenant-a", "displayName": "Khách Spa Mô Phỏng 03 (đã opt-out)", "phone": "0900000103", "email": "spa03@example.test", "language": "vi", "consent": {"marketing": false}, "tags": []},
+    {"guestRef": "C-S04", "tenantId": "tenant-a", "displayName": "Khách Spa Mô Phỏng 04 (chưa có consent)", "phone": "0900000104", "email": "spa04@example.test", "language": "vi", "consent": {"marketing": null}, "tags": []},
+    {"guestRef": "C-B01", "tenantId": "tenant-b", "displayName": "Khách Spa B Mô Phỏng 01", "phone": "0900000201", "email": "spab01@example.test", "language": "vi", "consent": {"marketing": true}, "tags": []}
+  ]
+}

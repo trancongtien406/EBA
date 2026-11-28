@@ -1,0 +1,60 @@
+id: professional.ai-seo
+version: 0.1.0
+name: ai-seo
+description: "Tối ưu nội dung để công cụ trả lời AI hiểu và trích dẫn (AEO/GEO): kiểm chỉ mục theo công cụ, cấu trúc câu trả lời, dẫn chứng, đo hiện diện; chỉ đọc và khuyến nghị."
+layer: professional
+capability_group: CAP-02
+department: Marketing
+industry:
+  - all
+roles:
+  - marketing
+  - research
+skill_path: skills/professional/ai-seo
+dependency_skills: []
+required_tools: []
+input_schema:
+  type: object
+  required:
+    - target
+  properties:
+    target:
+      type: string
+    queries:
+      type: array
+    goal:
+      type: string
+output_schema:
+  type: object
+  required:
+    - findings
+    - priorities
+  properties:
+    findings:
+      type: array
+    priorities:
+      type: array
+trigger: Cần tăng khả năng được AI search trích dẫn hoặc sửa thông tin AI nói sai
+risk_level: R0
+permission_scopes: []
+approval_policy: none
+verification:
+  - mỗi khuyến nghị có trang/đoạn, bằng chứng và cách đo
+  - không hứa thứ hạng/trích dẫn
+  - số liệu bên thứ ba có nguồn và ngày
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R004
+    - S06
+  evidence: E2
+  license: MIT
+  source_commit: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+  source_url: https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/ai-seo/SKILL.md
+  notes: "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/ai-seo/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md. Dropped: vendor-specific tool promotion, long platform-stat tables."
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

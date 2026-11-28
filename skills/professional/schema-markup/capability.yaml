@@ -1,0 +1,57 @@
+id: professional.schema-markup
+version: 0.1.0
+name: schema-markup
+description: Soạn và rà soát JSON-LD schema.org (LocalBusiness, Product, Organization, Article...), kiểm mức hỗ trợ rich result; chỉ tạo bản nháp mã, không chèn vào site.
+layer: professional
+capability_group: CAP-02
+department: Marketing
+industry:
+  - all
+roles:
+  - marketing
+skill_path: skills/professional/schema-markup
+dependency_skills: []
+required_tools: []
+input_schema:
+  type: object
+  required:
+    - page
+  properties:
+    page:
+      type: string
+    business_facts:
+      type: object
+output_schema:
+  type: object
+  required:
+    - jsonld_draft
+    - missing_fields
+  properties:
+    jsonld_draft:
+      type: string
+    missing_fields:
+      type: array
+trigger: Cần thêm/sửa/kiểm tra dữ liệu có cấu trúc cho một trang
+risk_level: R0
+permission_scopes: []
+approval_policy: none
+verification:
+  - markup khớp nội dung hiển thị
+  - giá/tồn kho là chỗ trống hoặc từ nguồn xác nhận
+  - không có đánh giá/giải thưởng bịa
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R004
+    - S06
+  evidence: E2
+  license: MIT
+  source_commit: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+  source_url: https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/schema/SKILL.md
+  notes: "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/schema/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md. Note: Google feature-support statements (FAQ/HowTo) are as of the pinned source date; skill tells users to re-check Google docs."
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

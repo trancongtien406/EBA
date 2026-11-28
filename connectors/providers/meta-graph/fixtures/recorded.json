@@ -1,0 +1,26 @@
+{
+  "source": "https://developers.facebook.com/docs/messenger-platform/send-messages/ ; https://developers.facebook.com/docs/pages-api/posts/ @2026-11-28",
+  "note": "HAND-WRITTEN recorded fixtures, simulated data, placeholder tokens. Send API path/body/errors verified from the fetched docs; conversations/insights/webhook details are recalled/inferred (see README).",
+  "interactions": [
+    { "id": "meta.send.ok", "request": { "method": "POST", "url": "https://graph.facebook.com/v27.0/PAGE1/messages", "bodyIncludes": ["\"messaging_type\":\"RESPONSE\"", "\"id\":\"PSID1\""] },
+      "response": { "status": 200, "headers": {}, "body": { "recipient_id": "PSID1", "message_id": "m_fixture_1" } } },
+    { "id": "meta.send.humanagent", "request": { "method": "POST", "url": "https://graph.facebook.com/v27.0/PAGE1/messages", "bodyIncludes": ["\"tag\":\"HUMAN_AGENT\""] },
+      "response": { "status": 200, "headers": {}, "body": { "recipient_id": "PSID1", "message_id": "m_fixture_2" } } },
+    { "id": "meta.send.err190", "request": { "method": "POST", "url": "https://graph.facebook.com/v27.0/PAGE1/messages" },
+      "response": { "status": 400, "headers": {}, "body": { "error": { "message": "Error validating access token: Session has expired", "type": "OAuthException", "code": 190, "fbtrace_id": "FIXTURE" } } } },
+    { "id": "meta.send.err613", "request": { "method": "POST", "url": "https://graph.facebook.com/v27.0/PAGE1/messages" },
+      "response": { "status": 400, "headers": { "Retry-After": "3" }, "body": { "error": { "message": "Calls to this api have exceeded the rate limit.", "type": "OAuthException", "code": 613 } } } },
+    { "id": "meta.send.err551", "request": { "method": "POST", "url": "https://graph.facebook.com/v27.0/PAGE1/messages" },
+      "response": { "status": 400, "headers": {}, "body": { "error": { "message": "This person isn't available right now.", "code": 551 } } } },
+    { "id": "meta.draft.ok", "request": { "method": "POST", "url": "https://graph.facebook.com/v27.0/PAGE1/feed", "bodyIncludes": ["\"published\":false"] },
+      "response": { "status": 200, "headers": {}, "body": { "id": "PAGE1_5001" } } },
+    { "id": "meta.post.status", "request": { "method": "GET", "url": "https://graph.facebook.com/v27.0/PAGE1_5001", "query": { "fields": "id,is_published,scheduled_publish_time,created_time,permalink_url" } },
+      "response": { "status": 200, "headers": {}, "body": { "id": "PAGE1_5001", "is_published": false, "created_time": "2026-11-28T03:00:00+0000" } } },
+    { "id": "meta.insights", "request": { "method": "GET", "url": "https://graph.facebook.com/v27.0/PAGE1_5001/insights", "query": { "metric": "post_impressions" } },
+      "response": { "status": 200, "headers": {}, "body": { "data": [ { "name": "post_impressions", "period": "lifetime", "values": [ { "value": 1234 } ] } ] } } },
+    { "id": "meta.conversations", "request": { "method": "GET", "url": "https://graph.facebook.com/v27.0/PAGE1/conversations", "query": { "fields": "id,updated_time,message_count,participants", "user_id": "PSID1" } },
+      "response": { "status": 200, "headers": {}, "body": { "data": [ { "id": "t_fixture_1", "message_count": 2 } ] } } },
+    { "id": "meta.messages", "request": { "method": "GET", "url": "https://graph.facebook.com/v27.0/t_fixture_1/messages", "query": { "fields": "id,message,from,created_time", "limit": 25 } },
+      "response": { "status": 200, "headers": {}, "body": { "data": [ { "id": "m1", "message": "Con phong khong?", "from": { "id": "PSID1" }, "created_time": "2026-11-28T02:00:00+0000" }, { "id": "m2", "message": "Con a", "from": { "id": "PAGE1" }, "created_time": "2026-11-28T02:01:00+0000" } ] } } }
+  ]
+}

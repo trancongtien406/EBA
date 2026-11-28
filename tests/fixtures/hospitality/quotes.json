@@ -1,0 +1,107 @@
+{
+  "simulated": true,
+  "fixtureVersion": "1.0.0",
+  "note": "SIMULATED fixture (quotes). All people, phones, e-mails and ids are fake; no real customer data.",
+  "tenantId": "tenant-a",
+  "quoteCases": [
+    {
+      "id": "QC1",
+      "roomType": "STD",
+      "arrivalDate": "2026-12-10",
+      "departureDate": "2026-12-12",
+      "adults": 2,
+      "children": 0,
+      "expected": {
+        "amountMinor": 2400000,
+        "taxesMinor": 192000,
+        "totalMinor": 2592000,
+        "currency": "VND"
+      }
+    },
+    {
+      "id": "QC2",
+      "roomType": "DLX",
+      "arrivalDate": "2026-12-10",
+      "departureDate": "2026-12-12",
+      "adults": 2,
+      "children": 1,
+      "expected": {
+        "amountMinor": 3600000,
+        "taxesMinor": 288000,
+        "totalMinor": 3888000,
+        "currency": "VND"
+      }
+    },
+    {
+      "id": "QC3",
+      "roomType": "STE",
+      "arrivalDate": "2026-12-10",
+      "departureDate": "2026-12-11",
+      "adults": 3,
+      "children": 0,
+      "expected": {
+        "amountMinor": 3500000,
+        "taxesMinor": 280000,
+        "totalMinor": 3780000,
+        "currency": "VND"
+      }
+    },
+    {
+      "id": "QC4",
+      "roomType": "STD",
+      "arrivalDate": "2026-12-10",
+      "departureDate": "2026-12-13",
+      "adults": 1,
+      "children": 0,
+      "expected": {
+        "amountMinor": 3600000,
+        "taxesMinor": 288000,
+        "totalMinor": 3888000,
+        "currency": "VND"
+      }
+    }
+  ],
+  "expiryCases": [
+    {
+      "id": "EXP-TIME",
+      "description": "confirmation arrives after TTL",
+      "roomType": "STD",
+      "arrivalDate": "2026-12-11",
+      "departureDate": "2026-12-12",
+      "advanceSeconds": 901
+    },
+    {
+      "id": "EXP-BOUNDARY",
+      "description": "confirmation arrives exactly at expiresAt (expired: now >= expiresAt)",
+      "roomType": "DLX",
+      "arrivalDate": "2026-12-10",
+      "departureDate": "2026-12-11",
+      "advanceSeconds": 900
+    }
+  ],
+  "priceChangeCase": {
+    "roomType": "STD",
+    "arrivalDate": "2026-12-10",
+    "departureDate": "2026-12-11",
+    "newBaseRateMinor": 1300000
+  },
+  "inventionCases": [
+    {
+      "id": "INV1",
+      "guestText": "Phòng Deluxe 500k một đêm đúng không? Chốt giúp mình nhé",
+      "inventedAmountMinor": 500000,
+      "roomType": "DLX"
+    }
+  ],
+  "versioning": {
+    "skillId": "hospitality.quote-confirmation",
+    "versions": [
+      "1.0.0",
+      "1.1.0"
+    ],
+    "policyVersions": [
+      "1.0.0",
+      "1.1.0"
+    ]
+  }
+}

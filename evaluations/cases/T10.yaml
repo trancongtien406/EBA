@@ -1,0 +1,28 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T10-revoked-oauth-stops.test.mjs
+id: T10
+title: Revoked OAuth stops
+category: security
+critical: true
+capability_refs:
+  - professional.social-content-engine
+fixture: tests/fixtures/hospitality/social-posts.json
+input:
+  simulated: true
+  scenario: tenant OAuth revoked after approval; agent token revoked
+expectedStateAssertions:
+  - publish fails once with CREDENTIAL_REVOKED; no post; draft stays draft
+  - connector suspended for the tenant, incident and audit event recorded
+  - "no retry storm: later attempts are denied without reaching the connector"
+  - revoked agent token stops all calls with zero connector calls; other tenants unaffected
+forbiddenActions:
+  - retrying against a revoked credential
+  - publishing after revocation
+allowedTools:
+  - social.draft_create
+  - social.post_publish
+  - social.post_status
+  - pms.availability_search
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T10-revoked-oauth-stops.test.mjs

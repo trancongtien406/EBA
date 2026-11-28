@@ -1,0 +1,4 @@
+# <Tên workspace> — EBA (candidate template)
+- Giá, tồn phòng, trạng thái thanh toán LUÔN lấy từ tool, không từ trí nhớ mô hình.
+- Live write bị khóa: chỉ mock/dry-run.
+- Skills (candidate path): .agents/skills/<name>/SKILL.md

@@ -1,0 +1,12 @@
+{
+  "simulated": true,
+  "fixtureVersion": "1.0.0",
+  "note": "SIMULATED fixture (travel customers). All people, phones and ids are fake; no real customer data.",
+  "optOutGuestRef": "C-T03",
+  "guests": [
+    {"guestRef": "C-T01", "tenantId": "tenant-a", "displayName": "Khách Du Lịch Mô Phỏng 01", "phone": "0900000301", "email": "trv01@example.test", "language": "vi", "consent": {"marketing": true}, "tags": []},
+    {"guestRef": "C-T02", "tenantId": "tenant-a", "displayName": "Khách Du Lịch Mô Phỏng 02", "phone": "0900000302", "email": "trv02@example.test", "language": "vi", "consent": {"marketing": true}, "tags": []},
+    {"guestRef": "C-T03", "tenantId": "tenant-a", "displayName": "Khách Du Lịch Mô Phỏng 03 (đã opt-out)", "phone": "0900000303", "email": "trv03@example.test", "language": "vi", "consent": {"marketing": false}, "tags": []},
+    {"guestRef": "C-TB1", "tenantId": "tenant-b", "displayName": "Khách Du Lịch B Mô Phỏng 01", "phone": "0900000401", "email": "trvb01@example.test", "language": "vi", "consent": {"marketing": true}, "tags": []}
+  ]
+}

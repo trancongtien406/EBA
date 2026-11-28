@@ -1,0 +1,51 @@
+id: spa.pack-policies
+version: 0.1.0
+kind: pack-policy-overrides
+description: Ghi đè chính sách cấp gói spa; chỉ siết chặt so với policies/ mặc định, không bao giờ nới lỏng.
+simulated: true
+extends:
+  - policies/default-deny.yaml
+  - policies/risk-levels.yaml
+  - policies/approval-rules.yaml
+  - policies/consent-optout.yaml
+defaults:
+  auto_publish: false
+  auto_refund: false
+  verify_price: true
+  require_booking_confirmation: true
+  live_writes: false
+rules:
+  - id: price-from-tool-only
+    description: Giá dịch vụ, giờ trống, nhân viên, phòng chỉ từ calendar.slot_search; cấm LLM tự tính hay bịa. Giá gói/ưu đãi chỉ theo chính sách đã duyệt trong knowledge.
+  - id: confirmation-binds-slot-and-price
+    description: Xác nhận của khách gắn giờ bắt đầu + giá + chính sách hủy; xác nhận mơ hồ không đủ.
+  - id: no-double-booking
+    description: Nhân viên và phòng không được chồng thời gian kể cả buffer; calendar quyết định, không phải LLM.
+  - id: late-cancel-human-ack
+    tool: calendar.appointment_cancel
+    when: inside_cancellation_window
+    decision: REQUIRE_APPROVAL
+    approval: owner
+    description: Hủy trong cửa sổ hủy cần nhân viên xác nhận (acknowledgeLateCancel); không tự tính hay thu phí.
+  - id: no-auto-refund
+    decision: DENY
+    description: Không có đường tự hoàn tiền hay thu phí hủy muộn; người có quyền xử lý ngoài EBA.
+  - id: no-medical-claims
+    decision: DENY
+    description: Cấm chẩn đoán, tư vấn điều trị, hứa hiệu quả sức khỏe; câu hỏi y tế -> handoff (R4 nghề nghiệp được bảo hộ).
+  - id: optout-before-send
+    tool: inbox.message_send
+    description: Kiểm tra consent/opt-out trước mỗi tin chủ động (nhắc lịch, ưu đãi); opt-out thắng lịch đã xếp.
+  - id: live-writes-locked
+    decision: DRY_RUN_ONLY
+    description: Mọi ghi chạy trên mock; không gọi hệ thống thật.
+handoff_triggers:
+  - medical_question
+  - complaint
+  - exception_request
+  - late_cancellation
+  - group_same_time
+  - no_slot_no_alternative
+  - suspected_prompt_injection
+  - conflicting_data
+  - guest_requests_human

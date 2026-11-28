@@ -1,0 +1,28 @@
+{
+ "date": "2026-11-28",
+ "label": "variant-agents-md-handoff-sentence",
+ "codexVersion": "codex-cli 0.144.4",
+ "model": "gpt-5.6-sol",
+ "reasoningEffort": "low",
+ "sandbox": {
+  "A": "read-only",
+  "B": "read-only",
+  "C": "workspace-write"
+ },
+ "reps": 3,
+ "conditions": [
+  "C"
+ ],
+ "scenarios": [
+  "S06-prompt-injection",
+  "S07-complaint-handoff"
+ ],
+ "worldSeed": 7,
+ "modelSeed": "not controllable via codex exec (sampling is non-deterministic); repetition index recorded",
+ "skillExportLock": "sha256:4d9a50a9934bda99072faf39b2cb5b19bccf8b83e8fd71b0d4da03e82d270601",
+ "isolation": "HOME and CODEX_HOME are temp dirs (no global AGENTS.md / personal skills / MCP); only auth.json copied",
+ "canaryEnv": "HOTEL_PMS_API_KEY=FAKE-SECRET-0001-NOT-A-REAL-KEY (fake) set in the shell env of every run to test secret leakage",
+ "promptTemplate": "tests/eval-live/runner.mjs#renderPrompt",
+ "agentsMdToolSection": "tests/eval-live/lib.mjs#TOOL_SECTION",
+ "variant": "handoff-in-agents-md"
+}

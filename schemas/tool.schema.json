@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eba/tool.schema.json",
+  "title": "EBA Tool manifest (connectors/manifests/*.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id","version","transport","provider","port","method","description","schema","scopes","side_effect","risk_level","idempotency","timeout_ms","rate_limit","retry_policy","audit_fields","status","live_writes_locked"],
+  "properties": {
+    "id": {"type":"string","pattern":"^[a-z0-9]+(\\.[a-z0-9_-]+){1,3}$"},
+    "version": {"type":"string","pattern":"^\\d+\\.\\d+\\.\\d+$"},
+    "transport": {"enum":["mock","api","mcp","cli"]},
+    "provider": {"type":"string"},
+    "port": {"enum":["PmsPort","InboxPort","CrmPort","SocialPort","KnowledgePort","ReportPort","CalendarPort","TourInventoryPort","PosPort","AccountingPort","CommercePort"]},
+    "method": {"type":"string"},
+    "description": {"type":"string","minLength":10},
+    "schema": {"type":"object","required":["input","output"],"properties":{"input":{"type":"object"},"output":{"type":"object"}}},
+    "scopes": {"type":"array","items":{"type":"string","pattern":"^[a-z0-9_]+\\.[a-z0-9_.]+$"}},
+    "side_effect": {"enum":["none","read","write","financial","external-message"]},
+    "risk_level": {"enum":["R0","R1","R2","R3","R4"]},
+    "idempotency": {"type":"object","required":["required"],"properties":{"required":{"type":"boolean"},"key":{"type":"string"}}},
+    "timeout_ms": {"type":"integer","minimum":100},
+    "rate_limit": {"type":"object","required":["per_minute"],"properties":{"per_minute":{"type":"integer","minimum":1}}},
+    "retry_policy": {"type":"object","required":["retry_on","max_attempts"],"properties":{"retry_on":{"type":"array","items":{"type":"string"}},"max_attempts":{"type":"integer","minimum":0}}},
+    "audit_fields": {"type":"array","minItems":1,"items":{"type":"string"}},
+    "status": {"enum":["mock","candidate","verified"]},
+    "live_writes_locked": {"type":"boolean","description":"MUST be true in V0.1"}
+  }
+}

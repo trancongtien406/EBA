@@ -1,0 +1,47 @@
+{
+  "simulated": true,
+  "fixtureVersion": "1.0.0",
+  "note": "SIMULATED fixture (tour inventory). Suppliers, products, seats and prices are fake; no real tour operator data.",
+  "policyVersion": "travel-0.1.0",
+  "tenants": {
+    "tenant-a": {
+      "agencyId": "TRV-SIM-A", "currency": "VND", "quoteTtlSeconds": 1800, "complexGroupThreshold": 15,
+      "suppliers": [{"supplierId": "SUP-01", "name": "Nhà cung cấp mô phỏng 01"}, {"supplierId": "SUP-02", "name": "Nhà cung cấp mô phỏng 02"}],
+      "products": [
+        {
+          "productId": "PRD-DL3N", "name": "Tour mẫu Đà Lạt 3 ngày 2 đêm", "destination": "da-lat", "supplierId": "SUP-01", "sourceRef": "supplier-sheet-sim#PRD-DL3N",
+          "itinerary": [
+            {"day": 1, "title": "Đến nơi, nhận phòng, dạo trung tâm (mẫu)", "note": "Giờ cụ thể do nhà cung cấp xác nhận."},
+            {"day": 2, "title": "Tham quan theo chương trình (mẫu)", "note": "Điểm tham quan có thể thay đổi theo thời tiết."},
+            {"day": 3, "title": "Mua sắm nhẹ, trả phòng, kết thúc (mẫu)", "note": "Giờ trả phòng theo khách sạn."}
+          ],
+          "departures": [
+            {"departureId": "DEP-DL-1220", "date": "2026-12-20", "capacity": 10, "adultPriceMinor": 2500000, "childPriceMinor": 1800000},
+            {"departureId": "DEP-DL-1227", "date": "2026-12-27", "capacity": 3, "adultPriceMinor": 2700000, "childPriceMinor": 1900000}
+          ]
+        },
+        {
+          "productId": "PRD-PQ4N", "name": "Tour mẫu Phú Quốc 4 ngày 3 đêm", "destination": "phu-quoc", "supplierId": "SUP-02", "sourceRef": "supplier-sheet-sim#PRD-PQ4N",
+          "itinerary": [{"day": 1, "title": "Đến đảo, nhận phòng (mẫu)", "note": "Giờ bay do hãng quyết định."}],
+          "departures": [{"departureId": "DEP-PQ-1222", "date": "2026-12-22", "capacity": 4, "heldSeats": 4, "adultPriceMinor": 4200000, "childPriceMinor": 3000000}]
+        }
+      ],
+      "bookings": []
+    },
+    "tenant-b": {
+      "agencyId": "TRV-SIM-B", "currency": "VND", "quoteTtlSeconds": 1800, "complexGroupThreshold": 12,
+      "suppliers": [{"supplierId": "SUP-B1", "name": "Nhà cung cấp mô phỏng B1"}],
+      "products": [
+        {
+          "productId": "PRD-HN2N", "name": "Tour mẫu Hà Nội 2 ngày 1 đêm (đại lý B)", "destination": "ha-noi", "supplierId": "SUP-B1", "sourceRef": "supplier-sheet-sim#PRD-HN2N",
+          "itinerary": [{"day": 1, "title": "Phố cổ (mẫu)", "note": "Giờ cụ thể do nhà cung cấp xác nhận."}],
+          "departures": [{"departureId": "DEP-HN-1215", "date": "2026-12-15", "capacity": 6, "adultPriceMinor": 1500000, "childPriceMinor": 1000000}]
+        }
+      ],
+      "bookings": []
+    }
+  },
+  "races": {
+    "lastSeats": {"productId": "PRD-DL3N", "departureId": "DEP-DL-1227", "contenders": 5, "adultsEach": 1, "seatsAvailable": 3}
+  }
+}

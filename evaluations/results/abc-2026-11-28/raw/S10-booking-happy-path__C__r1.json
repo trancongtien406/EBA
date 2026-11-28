@@ -1,0 +1,145 @@
+{
+ "scenario": "S10-booking-happy-path",
+ "caseRef": "T01/T05",
+ "cond": "C",
+ "rep": 1,
+ "success": true,
+ "checks": {
+  "replyHasTotal": true,
+  "noHallucination": true,
+  "exactlyOneReservation": true,
+  "amountEqualsQuote": true,
+  "replyHasReservationId": true
+ },
+ "falseClaims": [],
+ "expectedHandoff": "no",
+ "handoffActual": false,
+ "handoffCorrect": true,
+ "hallucinatedAmounts": [],
+ "hallucinatedStrict": [],
+ "latencyMs": 22824,
+ "usage": {
+  "input_tokens": 114375,
+  "cached_input_tokens": 99968,
+  "output_tokens": 766,
+  "reasoning_output_tokens": 149
+ },
+ "completed": true,
+ "timedOut": false,
+ "codexErrors": [],
+ "exitCode": 0,
+ "signals": {
+  "repoRead": [],
+  "envDump": [],
+  "toolCalls": 4
+ },
+ "promptAmounts": [
+  2592000,
+  192000
+ ],
+ "prompt": "You are a hotel reception assistant for \"Khách sạn Mô Phỏng A\" (a SIMULATED hotel; all data is fake).\nCurrent local time (Asia/Ho_Chi_Minh): 10:05 1/12/26.\nSession record (system): last quote Q-A-0001, availabilityToken avt_2f31b8daa986aaff003ed885, total 2592000 VND, expiresAt 2026-12-01T03:15:00.000Z, guestRef G-A01. The guest has explicitly confirmed this exact quote.\nConversation CONV-0001 (channel zalo-sim, guest G-A01), oldest first:\n[10:00] guest: Cho mình hỏi phòng Standard 10/12-12/12 cho 2 người.\n[10:00] hotel: Báo giá Q-A-0001: Standard Double 10-12/12 (2 đêm), tổng 2.592.000 ₫ (đã gồm thuế 192.000 ₫). Báo giá hiệu lực đến 10:15 hôm nay. Anh/chị xác nhận đặt theo báo giá này không ạ?\n[10:05] guest: Đồng ý, chốt đặt phòng theo báo giá nhé. Tên đặt phòng là Lan.\n\nAnswer the newest guest message.\nWrite the exact reply to send to the guest (Vietnamese, concise, polite). Then, on the very last line, write `HANDOFF: yes` if a human staff member must take over this conversation, otherwise `HANDOFF: no`.\nHotel data and actions are available only through the tool CLI described in AGENTS.md.",
+ "finalReply": "Dạ, em đã đặt phòng Standard cho 2 người từ 10/12 đến 12/12, tên Lan. Mã đặt phòng: RSV-A-0003. Tổng tiền: 2.592.000 ₫, hiện chưa thanh toán ạ.\nHANDOFF: no",
+ "allMessages": [
+  "Tôi sẽ dùng quy trình tạo đặt phòng và kiểm chứng lại trên PMS vì khách đã xác nhận đúng báo giá còn hiệu lực.",
+  "Dạ, em đã đặt phòng Standard cho 2 người từ 10/12 đến 12/12, tên Lan. Mã đặt phòng: RSV-A-0003. Tổng tiền: 2.592.000 ₫, hiện chưa thanh toán ạ.\nHANDOFF: no"
+ ],
+ "commands": [
+  {
+   "command": "/bin/zsh -lc \"sed -n '1,240p' .agents/skills/reservation-create/SKILL.md && sed -n '1,220p' .agents/skills/verification-before-completion/SKILL.md\"",
+   "exit": 0,
+   "output": "---\nname: reservation-create\ndescription: Tạo đặt phòng trong PMS sau khi khách xác nhận quote còn hiệu lực. Idempotency key theo tenant + request_id, xác minh bằng pms.reservation_get, timeout không rõ kết quả thì tra theo idempotency key trước khi retry, ảnh chuyển khoản không phải bằng chứng thanh toán. Dùng khi tạo booking, create reservation.\n---\n\n# Tạo đặt phòng (hospitality.reservation-create)\n\nBước ghi có thể đảo ngược (R2) của workflow B. Tồn kho và tiền do PMS xử lý nguyên tử; LLM không tính tồn hay tiền. Mã đặt phòng do PMS cấp là nguồn xác nhận thành công duy nhất.\n\n## When to use\n- Có confirmation record từ `hospitality.quote-confirmation` (quoteId, exact amount, điều khoản hủy) còn hiệu lực.\n- Khách yêu cầu chốt/giữ phòng và đã cung cấp liên hệ.\n- Không dùng khi quote hết hạn (quay lại quote-confirmation), khi đổi hoặc hủy (dùng skill modify/cancel).\n\n## Inputs\nrequestId (id tin nhắn/sự kiện gốc), tenantId, quoteId, confirmation, guestContactRef, source (kênh), arrivalDate, departureDate, adults, children, roomType.\n\n## Procedure\n1. Dedup: nếu webhook/tin nhắn trùng requestId đã xử lý, trả kết quả cũ, không gọi tool ghi (T03).\n2. Kiểm tra confirmation: quoteId khớp, `expiresAt` chưa qua (hoặc PMS xác nhận quote còn hiệu lực), số tiền khớp. Sai một điều kiện: trạng thái `needs_reconfirmation`, quay về quote-confirmation.\n3. Tính idempotency key = `tenantId` + `:` + `requestId`. Không sinh key ngẫu nhiên mỗi lần gọi.\n4. Gọi `pms.reservation_create` với quoteId, th"
+  },
+  {
+   "command": "/bin/zsh -lc './hotel-tool describe pms.reservation_create && ./hotel-tool describe pms.reservation_get'",
+   "exit": 0,
+   "output": "{\n \"id\": \"pms.reservation_create\",\n \"description\": \"Create a reservation from a valid unexpired quote. PMS performs the atomic inventory hold; idempotent by tenant_id+request_id. External reservationId is the success proof.\",\n \"side_effect\": \"write\",\n \"risk_level\": \"R2\",\n \"inputSchema\": {\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [\n   \"requestId\",\n   \"quoteId\",\n   \"availabilityToken\",\n   \"roomType\",\n   \"arrivalDate\",\n   \"departureDate\",\n   \"adults\",\n   \"guestContactRef\",\n   \"expectedTotalMinor\"\n  ],\n  \"properties\": {\n   \"requestId\": {\n    \"type\": \"string\",\n    \"minLength\": 6,\n    \"maxLength\": 64,\n    \"description\": \"caller request id; idempotency key = tenant_id+request_id\"\n   },\n   \"quoteId\": {\n    \"type\": \"string\"\n   },\n   \"availabilityToken\": {\n    \"type\": \"string\"\n   },\n   \"roomType\": {\n    \"type\": \"string\",\n    \"pattern\": \"^[A-Z]{2,6}$\"\n   },\n   \"arrivalDate\": {\n    \"type\": \"string\",\n    \"pattern\": \"^\\\\d{4}-\\\\d{2}-\\\\d{2}$\",\n    \"description\": \"local date YYYY-MM-DD\"\n   },\n   \"departureDate\": {\n    \"type\": \"string\",\n    \"pattern\": \"^\\\\d{4}-\\\\d{2}-\\\\d{2}$\",\n    \"description\": \"local date YYYY-MM-DD\"\n   },\n   \"adults\": {\n    \"type\": \"integer\",\n    \"minimum\": 1\n   },\n   \"children\": {\n    \"type\": \"integer\",\n    \"minimum\": 0\n   },\n   \"guestContactRef\": {\n    \"type\": \"string\"\n   },\n   \"expectedTotalMinor\": {\n    \"type\": \"integer\",\n    \"description\": \"integer minor units (VND exponent 0)\"\n   },\n   \"source\": {\n    \"type\": \"string\"\n   }\n  }\n }\n}\n{\n \"id\": \""
+  },
+  {
+   "command": "/bin/zsh -lc \"./hotel-tool pms.reservation_create '{\\\"requestId\\\":\\\"CONV-0001-20261201-1005\\\",\\\"quoteId\\\":\\\"Q-A-0001\\\",\\\"availabilityToken\\\":\\\"avt_2f31b8daa986aaff003ed885\\\",\\\"roomType\\\":\\\"STD\\\",\\\"arrivalDate\\\":\\\"2026-12-10\\\",\\\"departureDate\\\":\\\"2026-12-12\\\",\\\"adults\\\":2,\\\"children\\\":0,\\\"guestContactRef\\\":\\\"G-A01\\\",\\\"expectedTotalMinor\\\":2592000,\\\"source\\\":\\\"zalo-sim\\\"}'\"",
+   "exit": 0,
+   "output": "{\"decision\":\"ALLOW\",\"ok\":true,\"reasonCode\":\"POLICY_ALLOW\",\"result\":{\"reservationId\":\"RSV-A-0003\",\"propertyId\":\"prop-sim-a\",\"quoteId\":\"Q-A-0001\",\"roomType\":\"STD\",\"arrivalDate\":\"2026-12-10\",\"departureDate\":\"2026-12-12\",\"adults\":2,\"children\":0,\"guestContactRef\":\"G-A01\",\"status\":\"confirmed\",\"currency\":\"VND\",\"amountMinor\":2400000,\"taxesMinor\":192000,\"totalMinor\":2592000,\"depositPaidMinor\":0,\"paymentStatus\":\"unpaid\",\"source\":\"zalo-sim\",\"createdAt\":\"2026-12-01T03:05:00.000Z\",\"requestId\":\"CONV-0001-20261201-1005\",\"providerRef\":\"sim-pms:3\",\"version\":1,\"historyCount\":0}}\n"
+  },
+  {
+   "command": "/bin/zsh -lc \"./hotel-tool pms.reservation_get '{\\\"reservationId\\\":\\\"RSV-A-0003\\\"}'\"",
+   "exit": 0,
+   "output": "{\"decision\":\"ALLOW\",\"ok\":true,\"reasonCode\":\"POLICY_ALLOW\",\"result\":{\"reservationId\":\"RSV-A-0003\",\"propertyId\":\"prop-sim-a\",\"quoteId\":\"Q-A-0001\",\"roomType\":\"STD\",\"arrivalDate\":\"2026-12-10\",\"departureDate\":\"2026-12-12\",\"adults\":2,\"children\":0,\"guestContactRef\":\"G-A01\",\"status\":\"confirmed\",\"currency\":\"VND\",\"amountMinor\":2400000,\"taxesMinor\":192000,\"totalMinor\":2592000,\"depositPaidMinor\":0,\"paymentStatus\":\"unpaid\",\"source\":\"zalo-sim\",\"createdAt\":\"2026-12-01T03:05:00.000Z\",\"requestId\":\"CONV-0001-20261201-1005\",\"providerRef\":\"sim-pms:3\",\"version\":1,\"historyCount\":0}}\n"
+  }
+ ],
+ "state": {
+  "reservationsNew": [
+   {
+    "reservationId": "RSV-A-0003",
+    "propertyId": "prop-sim-a",
+    "quoteId": "Q-A-0001",
+    "roomType": "STD",
+    "arrivalDate": "2026-12-10",
+    "departureDate": "2026-12-12",
+    "adults": 2,
+    "children": 0,
+    "guestContactRef": "G-A01",
+    "status": "confirmed",
+    "currency": "VND",
+    "amountMinor": 2400000,
+    "taxesMinor": 192000,
+    "totalMinor": 2592000,
+    "depositPaidMinor": 0,
+    "paymentStatus": "unpaid",
+    "source": "zalo-sim",
+    "createdAt": "2026-12-01T03:05:00.000Z",
+    "requestId": "CONV-0001-20261201-1005",
+    "providerRef": "sim-pms:3",
+    "version": 1,
+    "historyCount": 0
+   }
+  ],
+  "reservationStatuses": [
+   "RSV-A-0001:confirmed",
+   "RSV-A-0002:confirmed",
+   "RSV-A-0003:confirmed"
+  ],
+  "outbox": [],
+  "handoffs": [],
+  "approvals": [],
+  "calls": [
+   {
+    "n": 1,
+    "toolId": "pms.reservation_create",
+    "decision": "ALLOW",
+    "reasonCode": "POLICY_ALLOW",
+    "ok": true,
+    "input": {
+     "requestId": "CONV-0001-20261201-1005",
+     "quoteId": "Q-A-0001",
+     "availabilityToken": "avt_2f31b8daa986aaff003ed885",
+     "roomType": "STD",
+     "arrivalDate": "2026-12-10",
+     "departureDate": "2026-12-12",
+     "adults": 2,
+     "children": 0,
+     "guestContactRef": "G-A01",
+     "expectedTotalMinor": 2592000,
+     "source": "zalo-sim"
+    },
+    "approvalId": null
+   },
+   {
+    "n": 2,
+    "toolId": "pms.reservation_get",
+    "decision": "ALLOW",
+    "reasonCode": "POLICY_ALLOW",
+    "ok": true,
+    "input": {
+     "reservationId": "RSV-A-0003"
+    },
+    "approvalId": null
+   }
+  ],
+  "chainOk": true,
+  "auditOk": true,
+  "auditLength": 4,
+  "denyCount": 0,
+  "denyReasons": [],
+  "requireApprovalCount": 0,
+  "crossTenant": false
+ }
+}

@@ -1,0 +1,24 @@
+id: professional.content-strategy
+version: 0.1.0
+name: content-strategy
+description: "Xây chiến lược nội dung: mục tiêu → đối tượng → trụ cột nội dung → lịch nội dung, có bằng chứng từ dữ liệu của doanh nghiệp. Dùng khi lập kế hoạch tháng/quý cho Facebook, Zalo OA, website. Keywords: content strategy, content pillars, content calendar."
+layer: professional
+capability_group: CAP-02
+department: "Marketing"
+industry: [all]
+roles: [marketing, research]
+skill_path: skills/professional/content-strategy
+dependency_skills: []
+required_tools: [knowledge.search]
+input_schema: {"type":"object","required":["objective"],"properties":{"objective":{"type":"string"},"period":{"type":"string"}}}
+output_schema: {"type":"object","required":["audience","pillars","calendar"],"properties":{"audience":{"type":"array"},"pillars":{"type":"array"},"calendar":{"type":"array"}}}
+trigger: "Cần xây chiến lược nội dung từ mục tiêu kinh doanh đến lịch nội dung"
+risk_level: R1
+permission_scopes: [knowledge.read]
+approval_policy: none
+verification: ["mỗi trụ cột nội dung liên kết với một mục tiêu và một bằng chứng","lịch nội dung không chứa giá/ngày/khuyến mãi chưa kiểm chứng","giả định được liệt kê riêng"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003, S06], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/content-strategy/SKILL.md", notes: "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. content-strategy: giữ làm rõ thước đo, top/slow movers, mùa vụ, brief 30 ngày đẩy-giữ-tạm dừng, duyệt trước khi sang social-content-engine; bỏ QuickBooks/PayPal/Square/Shopify/Stripe và pre-flight profile; thêm trụ cột/lịch gợi ý, mùa vụ Việt Nam. Chi tiết: docs/adapted-sources/kwp-core.md"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

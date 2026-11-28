@@ -1,0 +1,24 @@
+id: professional.customer-consultation
+version: 0.1.0
+name: customer-consultation
+description: "Tư vấn khách hàng: khai thác nhu cầu, trả lời FAQ chỉ từ knowledge.search, nhận diện ngôn ngữ/ý định, chuyển người khi khiếu nại, tranh chấp hoặc độ tin cậy thấp, tôn trọng opt-out. Keywords: customer consultation, FAQ, handoff, intent detection."
+layer: professional
+capability_group: CAP-05
+department: "Customer Service"
+industry: [all]
+roles: [reception, sales]
+skill_path: skills/professional/customer-consultation
+dependency_skills: []
+required_tools: [inbox.conversation_get, knowledge.search, inbox.conversation_assign]
+input_schema: {"type":"object","required":["conversation_id"],"properties":{"conversation_id":{"type":"string"}}}
+output_schema: {"type":"object","required":["intent","reply_draft","handoff"],"properties":{"intent":{"type":"string"},"language":{"type":"string"},"reply_draft":{"type":"string"},"handoff":{"type":"object"}}}
+trigger: "Khách nhắn hỏi/tư vấn qua Zalo, Facebook hoặc website và cần khai thác nhu cầu, trả lời FAQ hoặc chuyển người"
+risk_level: R1
+permission_scopes: [inbox.read, knowledge.read, inbox.handoff]
+approval_policy: none
+verification: ["câu trả lời FAQ đều dựa trên kết quả knowledge.search","khiếu nại/tranh chấp/độ tin cậy thấp được chuyển người","khách opt-out không bị nhắn chủ động"]
+eval_suite: [T11, T14]
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/ticket-deflector/SKILL.md", notes: "Original EBA skill improved with ideas adapted from small-business/skills/ticket-deflector (policy-grounded replies, never promise off-policy remedy, untrusted message content, triage of at-risk conversations) and inbox-manager (consequence ranking, extract ask/deadline/prior promises, handoff line). Source is Apache-2.0, attribution kept; tools and evals T11/T14 unchanged."}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

@@ -1,0 +1,24 @@
+id: professional.inbox-manager
+version: 0.1.0
+name: inbox-manager
+description: "Biến hộp thư Zalo/Facebook/web đầy tin thành danh sách ngắn việc cần chủ xử lý: 3 nhóm cần chủ / có nháp chờ duyệt / đã xử lý, xếp theo hậu quả, trích yêu cầu, hạn, cam kết cũ. Không gửi, không xoá. Keywords: inbox triage, digest, unanswered."
+layer: professional
+capability_group: CAP-05
+department: "Customer Service"
+industry: [all]
+roles: [reception]
+skill_path: skills/professional/inbox-manager
+dependency_skills: []
+required_tools: [inbox.conversation_get, inbox.message_list, knowledge.search, inbox.conversation_assign]
+input_schema: {"type":"object","properties":{"since":{"type":"string"},"channels":{"type":"array"}}}
+output_schema: {"type":"object","required":["needs_you","drafted","handled_count","handoffs"],"properties":{"needs_you":{},"drafted":{},"handled_count":{},"handoffs":{}}}
+trigger: "Chủ nói \"tin nhắn nhiều quá\", \"ai cần trả lời\", \"có bỏ sót khách không\""
+risk_level: R2
+permission_scopes: ["conversation.read","knowledge.read","conversation.assign"]
+approval_policy: owner
+verification: ["xếp hạng theo hậu quả, không theo thời gian đến","không có giá/ngày/cam kết bịa trong nháp","mọi chuyển giao được nêu trong tóm tắt"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/inbox-manager/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept 3-bucket model, rank by consequence, ask-extraction, handoff-with-line-in-digest; dropped Gmail/M365/Slack, ap-processor, filing/archiving; channel is EBA inbox (Zalo/Facebook)"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

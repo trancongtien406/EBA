@@ -1,0 +1,58 @@
+id: professional.seo-audit
+version: 0.1.0
+name: seo-audit
+description: "Kiểm tra SEO chỉ đọc cho một trang hoặc website: checklist on-page, kỹ thuật, nội dung và ghi chú GEO/AEO (tối ưu cho công cụ trả lời AI), kèm mức ưu tiên. Dùng khi cần audit trước khi sửa. Keywords: SEO audit, on-page, technical SEO, GEO, AEO, schema."
+layer: professional
+capability_group: CAP-02
+department: Marketing
+industry:
+  - all
+roles:
+  - marketing
+  - research
+skill_path: skills/professional/seo-audit
+dependency_skills: []
+required_tools: []
+input_schema:
+  type: object
+  required:
+    - target
+  properties:
+    target:
+      type: string
+    goal:
+      type: string
+output_schema:
+  type: object
+  required:
+    - findings
+    - priorities
+  properties:
+    findings:
+      type: array
+    priorities:
+      type: array
+trigger: "Cần kiểm tra SEO của website/trang: on-page, kỹ thuật, nội dung, GEO/AEO"
+risk_level: R0
+permission_scopes: []
+approval_policy: none
+verification:
+  - mỗi phát hiện kèm bằng chứng quan sát được (thẻ, URL, đoạn trích)
+  - mỗi phát hiện có mức ưu tiên và cách sửa
+  - không có thay đổi nào lên website
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R004
+    - S06
+  evidence: E2
+  license: MIT
+  source_commit: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+  source_url: https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/seo-audit/SKILL.md
+  notes: "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/seo-audit/SKILL.md (+ skills/ai-seo, skills/schema as reference sections); MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md"
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

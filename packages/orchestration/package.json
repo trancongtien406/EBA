@@ -1,0 +1,9 @@
+{
+  "name": "@eba/orchestration",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "description": "EBA-native organization layer (V0.6 B06 spike): org chart, goals, tasks, heartbeat, budgets, escalation, audit. Core is dependency-free; only src/load-agents.mjs uses the root `yaml` dependency.",
+  "main": "index.mjs",
+  "engines": { "node": ">=20" }
+}

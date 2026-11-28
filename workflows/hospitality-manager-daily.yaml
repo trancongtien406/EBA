@@ -1,0 +1,100 @@
+id: hospitality.manager-daily
+version: 0.1.0
+name: "Workflow C - Quản lý AI: báo cáo cuối ngày (hospitality)"
+# Ch.12.3 - đọc số liệu -> kiểm completeness -> tính bằng công cụ -> đối chiếu -> tóm tắt + bất thường kèm evidence -> đề xuất nhiệm vụ. Mô phỏng (mock), live_writes khóa.
+mode: interactive          # V0.1-V0.4: người dùng yêu cầu báo cáo; KHÔNG chạy tự động cuối ngày/24-7 (lịch Asia/Ho_Chi_Minh là thiết kế V0.5+).
+trigger:
+  type: manual
+  description: "Người dùng yêu cầu báo cáo cho một ngày/kỳ cụ thể (múi giờ Asia/Ho_Chi_Minh)."
+steps:
+  - id: define-period
+    actor: manager
+    description: "Xác định kỳ báo cáo (ngày, múi giờ Asia/Ho_Chi_Minh) và nguồn cần đọc."
+    approval: none
+    on_error: "Kỳ không rõ -> hỏi lại."
+  - id: read-pms-metrics
+    actor: manager
+    capability: hospitality.occupancy-analysis
+    tool: pms.metrics_daily
+    description: "Đọc doanh thu, công suất, booking từ PMS (số do công cụ/domain service tính, không LLM)."
+    approval: none
+    on_error: "TRANSIENT retry; thiếu nguồn -> đánh dấu incomplete."
+  - id: read-inbox-feedback
+    actor: manager
+    tool: inbox.message_list
+    description: "Đọc inbox/phản hồi/khiếu nại trong kỳ để tổng hợp (không trả lời khách ở workflow này)."
+    approval: none
+    on_error: "Thiếu dữ liệu -> incomplete cho phần này."
+  - id: read-social-metrics
+    actor: manager
+    tool: social.metrics_get
+    description: "Đọc chỉ số kênh social trong kỳ (nếu có)."
+    approval: none
+    on_error: "Không có số liệu -> ghi 'không có dữ liệu', không bịa."
+  - id: check-completeness
+    actor: supervisor
+    capability: foundation.verification-before-completion
+    description: "Kiểm tra kỳ báo cáo khớp và đủ nguồn (PMS, inbox, chi phí agent); đánh dấu phần thiếu."
+    approval: none
+    verify: "mọi con số có nguồn và kỳ đúng; phần thiếu được đánh dấu rõ."
+    on_error: "Thiếu dữ liệu -> báo cáo incomplete, không điền số."
+    branch:
+      - {when: "missing data (thiếu nguồn bắt buộc)", then: "xuất báo cáo incomplete kèm danh sách nguồn thiếu; không bịa số"}
+  - id: reconcile-sources
+    actor: supervisor
+    description: "Đối chiếu PMS/CRM/inbox: số booking và doanh thu khớp giữa các nguồn; lệch -> ghi bất thường."
+    approval: none
+    on_error: "Lệch không giải thích được -> ghi bất thường, không tự sửa số."
+  - id: summarize-and-anomalies
+    actor: manager
+    capability: professional.business-pulse
+    description: "Tóm tắt KPI, nêu bất thường kèm evidence (nguồn, kỳ, số), kèm chi phí agent so với ngân sách."
+    approval: none
+    verify: "mọi nhận định có evidence; báo cáo khớp nguồn."
+    on_error: "Không đủ evidence -> không kết luận."
+  - id: propose-tasks
+    actor: manager
+    description: "Đề xuất nhiệm vụ cho ngày sau (chỉ đề xuất)."
+    approval: none
+    branch:
+      - {when: "đề xuất thay đổi giá hoặc chính sách", then: "owner-approval"}
+  - id: owner-approval
+    actor: supervisor
+    description: "Owner phê duyệt trước mọi thay đổi giá hoặc chính sách; workflow này không tự thay đổi."
+    approval: owner
+    on_error: "Không duyệt -> không thực hiện."
+  - id: deliver-report
+    actor: manager
+    description: "Xuất báo cáo vào reports/ của workspace hoặc trả về trong phiên. Gửi Telegram/dashboard chỉ khi có kênh được phép (không có trong V0.1)."
+    approval: none
+    verify: "file/báo cáo chứa kỳ, nguồn, trạng thái complete/incomplete."
+    on_error: "Không ghi được -> trả nội dung trong phiên."
+timeout:
+  step_default_seconds: 60
+  tool_call_seconds: 30
+  customer_confirmation_seconds: 900
+  approval_ttl_seconds: 900
+  workflow_total_seconds: 3600
+  on_timeout: "Bước ghi: truy vấn trạng thái theo idempotency key (UNKNOWN_OUTCOME) trước khi thử lại; bước đọc: thử lại có giới hạn rồi báo incomplete."
+retry:
+  idempotency_key: "tenant + request_id (+ step id)"
+  backoff: {strategy: exponential, jitter: true, base_seconds: 2, max_seconds: 60}
+  by_error_class:
+    TRANSIENT: {action: retry, max_attempts: 3}
+    RATE_LIMIT: {action: retry_after, max_attempts: 3, honor: retry-after}
+    AUTH_REVOKED: {action: pause, note: "dừng workflow, yêu cầu người cấp lại quyền; không retry"}
+    VALIDATION: {action: no_retry, note: "hỏi lại người dùng/khách dữ liệu thiếu hoặc sai"}
+    POLICY_DENIED: {action: stop, note: "dừng, không thử cách khác để lách chính sách"}
+    UNKNOWN_OUTCOME: {action: reconcile, note: "truy vấn trạng thái bên ngoài (theo idempotency key) trước khi retry; vẫn không rõ -> NEEDS_RECONCILIATION"}
+    PERMANENT: {action: handoff, note: "chuyển người xử lý kèm ngữ cảnh"}
+compensation:
+  principles: "Workflow chỉ đọc và tạo báo cáo; không có ghi nghiệp vụ nên không cần hoàn tác nghiệp vụ."
+  by_step:
+    deliver-report: "Báo cáo sai: phát hành bản đính chính, giữ bản cũ để audit."
+verification:
+  - "báo cáo khớp nguồn PMS/CRM trong kỳ (T15)"
+  - "dữ liệu thiếu -> báo incomplete, không bịa số (T16)"
+  - "số do công cụ/domain service tính, không do LLM"
+  - "chi phí agent không vượt ngân sách (T17); nếu vượt thì dừng và báo"
+  - "đề xuất thay đổi giá/chính sách chờ owner duyệt"
+status: reviewed

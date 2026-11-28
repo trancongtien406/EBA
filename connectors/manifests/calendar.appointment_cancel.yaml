@@ -1,0 +1,73 @@
+# SIMULATED mock tool manifest (V0.8 spa/travel packs). live_writes_locked: true. Port mapped to the closest existing enum value; extension requested (see industry pack README).
+id: calendar.appointment_cancel
+version: 0.1.0
+transport: mock
+provider: mock-calendar
+port: PmsPort
+method: cancelAppointment
+description: "Cancel an appointment. Inside the cancellation window a human must acknowledge (acknowledgeLateCancel); the calendar never computes or charges a fee. Idempotent by tenant_id+request_id. Port enum extension requested: CalendarPort."
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    required:
+      - requestId
+      - appointmentId
+    properties:
+      requestId:
+        type: string
+        minLength: 6
+        maxLength: 64
+        description: caller request id; idempotency key = tenant_id+request_id
+      appointmentId:
+        type: string
+      acknowledgeLateCancel:
+        type: boolean
+      reason:
+        type: string
+        maxLength: 200
+  output:
+    type: object
+    required:
+      - appointmentId
+      - status
+      - lateCancel
+    properties:
+      appointmentId:
+        type: string
+      status:
+        enum:
+          - cancelled
+      lateCancel:
+        type: boolean
+      feeHandling:
+        enum:
+          - none
+          - human_review
+      cancelledAt:
+        type: string
+scopes:
+  - appointment.cancel
+side_effect: write
+risk_level: R2
+idempotency:
+  required: true
+  key: tenant_id+request_id
+timeout_ms: 8000
+rate_limit:
+  per_minute: 30
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - requestId
+  - appointmentId
+status: mock
+live_writes_locked: true

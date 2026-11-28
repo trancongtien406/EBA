@@ -1,0 +1,60 @@
+id: professional.ab-test-setup
+version: 0.1.0
+name: ab-test-setup
+description: "Thiết kế và đọc kết quả thử nghiệm A/B (CRO): giả thuyết, cỡ mẫu, chỉ số bảo vệ, tiêu chí dừng, diễn giải đúng; chỉ lập kế hoạch và phân tích số liệu được cung cấp."
+layer: professional
+capability_group: CAP-02
+department: Marketing
+industry:
+  - all
+roles:
+  - marketing
+  - manager
+skill_path: skills/professional/ab-test-setup
+dependency_skills: []
+required_tools: []
+input_schema:
+  type: object
+  required:
+    - hypothesis
+  properties:
+    hypothesis:
+      type: string
+    baseline_rate:
+      type: number
+    weekly_traffic:
+      type: integer
+output_schema:
+  type: object
+  required:
+    - plan
+    - caveats
+  properties:
+    plan:
+      type: object
+    caveats:
+      type: array
+trigger: Cần lập kế hoạch hoặc đọc kết quả thử nghiệm A/B
+risk_level: R0
+permission_scopes: []
+approval_policy: none
+verification:
+  - có giả thuyết, chỉ số chính, chỉ số bảo vệ, cỡ mẫu đặt trước
+  - không kết luận thắng/thua khi chưa đủ mẫu
+  - không đổi trang/quảng cáo thật
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R004
+    - S06
+  evidence: E2
+  license: MIT
+  source_commit: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+  source_url: https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/ab-testing/SKILL.md
+  notes: "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/ab-testing/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md"
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

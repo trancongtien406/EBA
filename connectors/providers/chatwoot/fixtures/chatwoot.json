@@ -1,0 +1,1077 @@
+{
+ "source": "https://github.com/chatwoot/chatwoot@e4d85c9121d262295e8697fa438b6c19f41e8932",
+ "note": "HAND-WRITTEN, response SHAPES re-aligned on 2026-11-28 with real responses observed from a local official chatwoot/chatwoot 4.20.2 sandbox (image source revision e4d85c9); see docs/providers/chatwoot-live-trial.md. All values SIMULATED (no real data). Still INFERRED: error body for 400, rate-limit headers on sustained load.",
+ "entries": [
+  {
+   "label": "conversation show (shape verified live 4.20.2; channel class differs per inbox)",
+   "match": {
+    "method": "GET",
+    "path": "/api/v1/accounts/7/conversations/101"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "id": 101,
+     "account_id": 7,
+     "inbox_id": 3,
+     "status": "open",
+     "meta": {
+      "sender": {
+       "id": 55,
+       "name": "Khach Mo Phong",
+       "email": null,
+       "phone_number": null,
+       "blocked": false,
+       "identifier": null,
+       "thumbnail": ""
+      },
+      "channel": "Channel::Whatsapp",
+      "hmac_verified": false
+     },
+     "messages": [
+      {
+       "id": 40,
+       "content": "xin chao",
+       "message_type": 0,
+       "created_at": 1796000040,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {}
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "older page",
+   "match": {
+    "method": "GET",
+    "path": "/api/v1/accounts/7/conversations/101/messages",
+    "query": {
+     "before": "21"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "meta": {
+      "labels": [],
+      "contact": {
+       "id": 55,
+       "name": "Khach Mo Phong",
+       "type": "contact",
+       "identifier": null,
+       "email": null,
+       "phone_number": null,
+       "blocked": false
+      }
+     },
+     "payload": [
+      {
+       "id": 1,
+       "content": "tin nhan 1",
+       "message_type": 0,
+       "created_at": 1796000001,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 2,
+       "content": "tin nhan 2",
+       "message_type": 1,
+       "created_at": 1796000002,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 3,
+       "content": "tin nhan 3",
+       "message_type": 0,
+       "created_at": 1796000003,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 4,
+       "content": "tin nhan 4",
+       "message_type": 1,
+       "created_at": 1796000004,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 5,
+       "content": "tin nhan 5",
+       "message_type": 0,
+       "created_at": 1796000005,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 6,
+       "content": "tin nhan 6",
+       "message_type": 1,
+       "created_at": 1796000006,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 7,
+       "content": "tin nhan 7",
+       "message_type": 0,
+       "created_at": 1796000007,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 8,
+       "content": "tin nhan 8",
+       "message_type": 1,
+       "created_at": 1796000008,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 9,
+       "content": "tin nhan 9",
+       "message_type": 0,
+       "created_at": 1796000009,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 10,
+       "content": "tin nhan 10",
+       "message_type": 1,
+       "created_at": 1796000010,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 11,
+       "content": "tin nhan 11",
+       "message_type": 0,
+       "created_at": 1796000011,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 12,
+       "content": "tin nhan 12",
+       "message_type": 1,
+       "created_at": 1796000012,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 13,
+       "content": "tin nhan 13",
+       "message_type": 0,
+       "created_at": 1796000013,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 14,
+       "content": "tin nhan 14",
+       "message_type": 1,
+       "created_at": 1796000014,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 15,
+       "content": "tin nhan 15",
+       "message_type": 0,
+       "created_at": 1796000015,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 16,
+       "content": "tin nhan 16",
+       "message_type": 1,
+       "created_at": 1796000016,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 17,
+       "content": "tin nhan 17",
+       "message_type": 0,
+       "created_at": 1796000017,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 18,
+       "content": "tin nhan 18",
+       "message_type": 1,
+       "created_at": 1796000018,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 19,
+       "content": "tin nhan 19",
+       "message_type": 0,
+       "created_at": 1796000019,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 20,
+       "content": "tin nhan 20",
+       "message_type": 1,
+       "created_at": 1796000020,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "latest page (no params)",
+   "match": {
+    "method": "GET",
+    "path": "/api/v1/accounts/7/conversations/101/messages"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "meta": {
+      "labels": [],
+      "contact": {
+       "id": 55,
+       "name": "Khach Mo Phong",
+       "type": "contact",
+       "identifier": null,
+       "email": null,
+       "phone_number": null,
+       "blocked": false
+      }
+     },
+     "payload": [
+      {
+       "id": 21,
+       "content": "tin nhan 21",
+       "message_type": 0,
+       "created_at": 1796000021,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 22,
+       "content": "tin nhan 22",
+       "message_type": 1,
+       "created_at": 1796000022,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 23,
+       "content": "tin nhan 23",
+       "message_type": 0,
+       "created_at": 1796000023,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 24,
+       "content": "tin nhan 24",
+       "message_type": 1,
+       "created_at": 1796000024,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 25,
+       "content": "tin nhan 25",
+       "message_type": 0,
+       "created_at": 1796000025,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 26,
+       "content": "tin nhan 26",
+       "message_type": 1,
+       "created_at": 1796000026,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 27,
+       "content": "tin nhan 27",
+       "message_type": 0,
+       "created_at": 1796000027,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 28,
+       "content": "tin nhan 28",
+       "message_type": 1,
+       "created_at": 1796000028,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 29,
+       "content": "tin nhan 29",
+       "message_type": 0,
+       "created_at": 1796000029,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 30,
+       "content": "tin nhan 30",
+       "message_type": 1,
+       "created_at": 1796000030,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 31,
+       "content": "tin nhan 31",
+       "message_type": 0,
+       "created_at": 1796000031,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 32,
+       "content": "tin nhan 32",
+       "message_type": 1,
+       "created_at": 1796000032,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 33,
+       "content": "tin nhan 33",
+       "message_type": 0,
+       "created_at": 1796000033,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 34,
+       "content": "tin nhan 34",
+       "message_type": 1,
+       "created_at": 1796000034,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 35,
+       "content": "tin nhan 35",
+       "message_type": 0,
+       "created_at": 1796000035,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 36,
+       "content": "tin nhan 36",
+       "message_type": 1,
+       "created_at": 1796000036,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 37,
+       "content": "tin nhan 37",
+       "message_type": 0,
+       "created_at": 1796000037,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 38,
+       "content": "tin nhan 38",
+       "message_type": 1,
+       "created_at": 1796000038,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 39,
+       "content": "tin nhan 39",
+       "message_type": 0,
+       "created_at": 1796000039,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      },
+      {
+       "id": 40,
+       "content": "tin nhan 40",
+       "message_type": 1,
+       "created_at": 1796000040,
+       "private": false,
+       "status": "sent",
+       "conversation_id": 101,
+       "sender": {
+        "id": 55,
+        "name": "Khach Mo Phong",
+        "type": "contact",
+        "identifier": null,
+        "email": null,
+        "phone_number": null,
+        "blocked": false
+       },
+       "source_id": null,
+       "content_type": "text",
+       "content_attributes": {},
+       "inbox_id": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "private handoff note",
+   "match": {
+    "method": "POST",
+    "path": "/api/v1/accounts/7/conversations/101/messages",
+    "body": {
+     "private": true
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "id": 901,
+     "content": "note",
+     "inbox_id": 3,
+     "conversation_id": 101,
+     "message_type": 1,
+     "content_type": "text",
+     "status": "sent",
+     "content_attributes": {},
+     "created_at": 1796000901,
+     "private": true,
+     "source_id": null,
+     "sender": {
+      "id": 12,
+      "name": "Agent Mo Phong",
+      "type": "user"
+     }
+    }
+   }
+  },
+  {
+   "label": "send message (docs: returns message object)",
+   "match": {
+    "method": "POST",
+    "path": "/api/v1/accounts/7/conversations/101/messages",
+    "body": {
+     "private": false,
+     "message_type": "outgoing"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "id": 900,
+     "content": "Xin chao, phong con trong.",
+     "inbox_id": 3,
+     "conversation_id": 101,
+     "message_type": 1,
+     "content_type": "text",
+     "status": "sent",
+     "content_attributes": {},
+     "created_at": 1796000900,
+     "private": false,
+     "source_id": null,
+     "sender": {
+      "id": 12,
+      "name": "Agent Mo Phong",
+      "type": "user"
+     }
+    }
+   }
+  },
+  {
+   "label": "assign (verified live: returns the agent user object)",
+   "match": {
+    "method": "POST",
+    "path": "/api/v1/accounts/7/conversations/101/assignments",
+    "body": {
+     "assignee_id": 12
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "id": 12,
+     "account_id": 7,
+     "name": "Agent Mo Phong",
+     "role": "agent",
+     "availability_status": "offline",
+     "confirmed": true
+    }
+   }
+  }
+ ]
+}

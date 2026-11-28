@@ -1,0 +1,50 @@
+# SIMULATED mock tool manifest (V0.1). live_writes_locked: true. Generated once; edit by hand afterwards.
+id: social.post_status
+version: 0.1.0
+transport: mock
+provider: mock-social
+port: SocialPort
+method: getPostStatus
+description: Get publish status of a post or draft.
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    required:
+      - postId
+    properties:
+      postId:
+        type: string
+  output:
+    type: object
+    required:
+      - postId
+      - status
+    properties:
+      postId:
+        type: string
+      status:
+        type: string
+scopes:
+  - content.read
+side_effect: read
+risk_level: R1
+idempotency:
+  required: false
+timeout_ms: 5000
+rate_limit:
+  per_minute: 120
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - postId
+status: mock
+live_writes_locked: true

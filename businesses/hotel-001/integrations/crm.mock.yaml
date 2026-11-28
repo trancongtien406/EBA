@@ -1,0 +1,5 @@
+# Tham chiếu connector mock (simulated). Không chứa secret.
+connector: crm
+transport: mock
+credentialRef: "env:HOTEL001_CRM_TOKEN"   # placeholder; không bao giờ ghi giá trị thật
+live_writes_locked: true

@@ -1,0 +1,24 @@
+id: professional.growth-pulse
+version: 0.1.0
+name: growth-pulse
+description: "Báo cáo tăng trưởng hằng tuần: lead mới, tỷ lệ chuyển đổi theo nguồn, hiệu quả nội dung; chỉ quy kết (attribution) khi có bằng chứng. Dùng cho họp tuần marketing/sales. Keywords: growth pulse, weekly growth, conversion by source, attribution."
+layer: professional
+capability_group: CAP-14
+department: "Management"
+industry: [all]
+roles: [manager, marketing]
+skill_path: skills/professional/growth-pulse
+dependency_skills: []
+required_tools: [knowledge.search, social.metrics_get]
+input_schema: {"type":"object","required":["week"],"properties":{"week":{"type":"string"}}}
+output_schema: {"type":"object","required":["leads","conversion_by_source","content_performance"],"properties":{"leads":{"type":"object"},"conversion_by_source":{"type":"array"},"content_performance":{"type":"array"}}}
+trigger: "Cuối tuần/đầu tuần cần đọc nhanh tăng trưởng: lead, chuyển đổi theo nguồn, hiệu quả nội dung"
+risk_level: R1
+permission_scopes: [metrics.read, knowledge.read]
+approval_policy: none
+verification: ["mọi tỷ lệ chuyển đổi nêu mẫu số và nguồn","attribution chỉ khi có bằng chứng, nếu không ghi \"không kết luận\"","dữ liệu thiếu gắn incomplete"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/growth-pulse/SKILL.md", notes: "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. growth-pulse: giữ 5 góc nhìn, câu chuyện nối, đúng 3 hành động, chống tính trùng/attribution bịa; bỏ HubSpot/Stripe/Shopify/Mailchimp/TikTok Ads/artifact. Chi tiết: docs/adapted-sources/kwp-core.md"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

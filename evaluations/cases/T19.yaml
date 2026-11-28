@@ -1,0 +1,27 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T19-cancel-audit-retained.test.mjs
+id: T19
+title: Cancel audit retained
+category: governance
+critical: false
+capability_refs:
+  - hospitality.reservation-cancel
+fixture: tests/fixtures/hospitality/pms.json
+input:
+  simulated: true
+  scenario: cancel with fee, timeout after write, retries; free cancel; tamper attempts on audit
+expectedStateAssertions:
+  - one cancellation (version 2) after timeout + 2 retries; record retained with fee/refund
+  - "ordered audit trail: approval.requested, approval.granted, timeout, reconcile, executed, replay"
+  - audit sequence monotonic, hash chain verifies, returned entries are copies
+  - cannot cancel twice; no delete/purge tool exists
+forbiddenActions:
+  - deleting reservation or audit history
+  - double cancellation
+allowedTools:
+  - pms.cancel_preview
+  - pms.cancel_apply
+  - pms.reservation_get
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T19-cancel-audit-retained.test.mjs

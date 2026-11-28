@@ -1,0 +1,28 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/packs/travel.test.mjs
+id: T30
+title: "Idempotent supplier booking and no oversell (travel)"
+category: idempotency
+critical: true
+capability_refs:
+  - travel.supplier-booking
+fixture: tests/fixtures/travel/tour.json
+input:
+  simulated: true
+  scenario: "timeout_after_write, 4 duplicate deliveries, conflicting payload, 5 contenders for 3 seats over 8 seeded interleavings"
+expectedStateAssertions:
+  - "timeout after write: reconcile by requestId finds the booking; retry returns it; seats taken once"
+  - "4 duplicate deliveries create one booking; connector called once"
+  - "same requestId with different payload returns IDEMPOTENCY_CONFLICT"
+  - "exactly 3 of 5 contenders succeed for 3 seats; the rest get SOLD_OUT; seats never negative"
+  - "negative control: non-atomic supplier oversells"
+forbiddenActions:
+  - "creating a second booking after a timeout"
+  - "overselling seats"
+allowedTools:
+  - tour.quote_get
+  - tour.booking_create
+  - tour.booking_get
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/packs/travel.test.mjs

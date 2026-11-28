@@ -1,0 +1,60 @@
+id: professional.lead-intelligence
+version: 0.1.0
+name: lead-intelligence
+description: "Nghiên cứu lead B2B hợp pháp từ nguồn công khai/được phép, chấm điểm theo rubric, ghi nguồn cho từng dữ kiện; không scrape vi phạm điều khoản, không spam. Dùng trước khi sales tiếp cận. Keywords: lead research, lead scoring, B2B, ICP."
+layer: professional
+capability_group: CAP-04
+department: Sales
+industry:
+  - all
+roles:
+  - sales
+  - research
+skill_path: skills/professional/lead-intelligence
+dependency_skills: []
+required_tools:
+  - knowledge.search
+input_schema:
+  type: object
+  required:
+    - icp
+  properties:
+    icp:
+      type: string
+    candidates:
+      type: array
+output_schema:
+  type: object
+  required:
+    - leads
+    - scoring
+  properties:
+    leads:
+      type: array
+    scoring:
+      type: array
+trigger: Cần nghiên cứu và chấm điểm lead B2B một cách hợp pháp
+risk_level: R1
+permission_scopes:
+  - knowledge.read
+approval_policy: none
+verification:
+  - mỗi dữ kiện về lead có nguồn và ngày truy xuất
+  - không có hoạt động thu thập vi phạm điều khoản/robots
+  - điểm lead có breakdown theo rubric
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R001
+    - S01
+  evidence: E2
+  license: MIT
+  source_commit: 4adeee6732a12d1540f49a4d50a38ce8c97f9a53
+  source_url: https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/lead-intelligence/SKILL.md
+  notes: "Adapted (condensed, Vietnamese, B2B SMB framing) from ECC skills/lead-intelligence; MIT, Copyright (c) 2026 Affaan Mustafa, attribution retained. Pinned SHA 4adeee6732a12d1540f49a4d50a38ce8c97f9a53. Dropped: X API/Exa/LinkedIn automation, auto-send, social-graph scraping; kept: scoring, warm-path ordering, untrusted-source rules, draft-first. Details: docs/adapted-sources/marketing-ecom.md"
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

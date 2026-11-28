@@ -1,0 +1,39 @@
+providerId: booking-com
+version: 0.0.1
+name: Booking.com Connectivity (STUB - requirements only)
+port: OtaPort
+supportedTools: [pms.availability_search]   # placeholder; nothing implemented
+transports: [recorded]
+requiredScopes: []
+authType: partner-approval
+webhookVerification: none
+rateLimit: {per_minute: 1}
+timeoutMs: 10000
+supportsIdempotency: none
+sandbox: {available: false, notes: "Requires Booking.com Connectivity Partner onboarding (certification); no public self-serve API. Human step."}
+healthCheck: "n/a"
+licenseTerms: "Booking.com connectivity partner agreement (proprietary); not accepted."
+source:
+  urls:
+    - https://connect.booking.com/
+  evidence: E0
+mode: recorded
+live_writes_locked: true
+status: draft
+checklist:
+  endpoint_schema: "unknown - not researched (partner-gated); master doc 9.1 says do not claim support before verification"
+  read_write_scopes: unknown
+  token_refresh: unknown
+  webhook_signature: unknown
+  idempotency: unknown
+  rate_limit: unknown
+  pagination: unknown
+  sandbox: unknown
+  versioning: unknown
+  tenant_mapping: unknown
+  retries: n/a
+  error_taxonomy: unknown
+  audit: n/a
+  data_retention: unknown
+  license_terms: unknown
+  test_fixtures: unknown

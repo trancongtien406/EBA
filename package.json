@@ -1,0 +1,34 @@
+{
+  "name": "eba",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Everything Business Agent (EBA) \u2014 Library First canonical library (V0.1)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "registry:build": "node scripts/build-registry.mjs",
+    "registry:check": "node scripts/build-registry.mjs --check",
+    "export:dry-run": "node scripts/export-host.mjs --dry-run",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "verify": "npm run registry:check && npm run validate && npm test",
+    "eba": "node bin/eba.mjs",
+    "eval": "node bin/eba.mjs eval hospitality",
+    "security:scan": "node scripts/security-scan.mjs",
+    "sbom": "node scripts/sbom.mjs",
+    "release": "node scripts/release.mjs",
+    "verify:all": "node scripts/verify-all.mjs",
+    "smoke:codex": "node scripts/host-smoke.mjs --host codex --yes-send",
+    "smoke:claude": "node scripts/host-smoke.mjs --host claude-code --yes-send",
+    "smoke:cursor": "node scripts/host-smoke.mjs --host cursor --yes-send"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "yaml": "^2.6.0"
+  },
+  "bin": {
+    "eba": "bin/eba.mjs"
+  }
+}

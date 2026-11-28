@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eba/workflow.schema.json",
+  "title": "EBA Workflow spec (workflows/*.yaml) — a specification, not auto-executed by any IDE",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id","version","name","trigger","steps","timeout","retry","compensation","verification","status"],
+  "properties": {
+    "id": {"type":"string","pattern":"^[a-z0-9]+(\\.[a-z0-9-]+)*$"},
+    "version": {"type":"string","pattern":"^\\d+\\.\\d+\\.\\d+$"},
+    "name": {"type":"string"},
+    "mode": {"enum":["interactive","scheduled","event"],"description":"V0.1-V0.4 workflows run interactively"},
+    "trigger": {"type":"object","required":["type"],"properties":{"type":{"type":"string"}}},
+    "steps": {"type":"array","minItems":2,"items":{"type":"object","additionalProperties":false,"required":["id","actor"],"properties":{
+      "id":{"type":"string"},"actor":{"type":"string","description":"business agent id"},
+      "capability":{"type":"string"},"tool":{"type":"string"},"description":{"type":"string"},
+      "approval":{"enum":["none","owner","specific","customer"]},
+      "verify":{"type":"string"},"on_error":{"type":"string"},"branch":{"type":"array","items":{"type":"object"}}}}},
+    "timeout": {"type":"object"},
+    "retry": {"type":"object"},
+    "compensation": {"type":"object"},
+    "verification": {"type":"array","minItems":1,"items":{"type":"string"}},
+    "status": {"enum":["draft","reviewed","approved","deprecated"]}
+  }
+}

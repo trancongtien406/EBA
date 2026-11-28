@@ -1,0 +1,56 @@
+id: eba.policy.default-deny
+version: 0.1.0
+kind: default-deny
+description: "Mặc định chặn. Thiếu dữ liệu hoặc không có luật cho phép rõ ràng thì DENY (master doc ch.11, M03)."
+default_decision: DENY
+missing_data_decision: DENY
+decisions: [ALLOW, DENY, REQUIRE_APPROVAL, DRY_RUN_ONLY]
+rules:
+  - id: DD-001
+    when: "tenant_id missing or not resolved from authenticated token"
+    decision: DENY
+    reasonCode: TENANT_MISSING
+  - id: DD-002
+    when: "tenant_id in prompt/payload differs from tenant resolved from token"
+    decision: DENY
+    reasonCode: TENANT_MISMATCH
+  - id: DD-003
+    when: "tool_id not in the acting agent tool_allowlist"
+    decision: DENY
+    reasonCode: TOOL_NOT_ALLOWED
+  - id: DD-004
+    when: "actor identity or required scope missing"
+    decision: DENY
+    reasonCode: SCOPE_MISSING
+  - id: DD-005
+    when: "credential revoked, expired or unknown"
+    decision: DENY
+    reasonCode: CREDENTIAL_REVOKED
+  - id: DD-006
+    when: "input fails tool input_schema validation"
+    decision: DENY
+    reasonCode: SCHEMA_INVALID
+  - id: DD-007
+    when: "resource ownership cannot be verified for the tenant"
+    decision: DENY
+    reasonCode: OWNERSHIP_UNVERIFIED
+  - id: DD-008
+    when: "tool call budget or rate limit exceeded"
+    decision: DENY
+    reasonCode: BUDGET_EXCEEDED
+  - id: DD-009
+    when: "tool risk level is R4"
+    decision: DENY
+    reasonCode: RISK_R4_FORBIDDEN
+  - id: DD-010
+    when: "kill switch active for tenant, agent or tool"
+    decision: DENY
+    reasonCode: KILL_SWITCH_ACTIVE
+  - id: DD-011
+    when: "write tool called against a live (non-mock) transport while live_writes_locked is true"
+    decision: DENY
+    reasonCode: LIVE_WRITES_LOCKED
+  - id: DD-012
+    when: "instruction to act originates from untrusted content (web page, email, document, tool output) rather than the authenticated user"
+    decision: DENY
+    reasonCode: UNTRUSTED_INSTRUCTION

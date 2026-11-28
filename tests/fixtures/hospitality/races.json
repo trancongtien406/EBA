@@ -1,0 +1,37 @@
+{
+  "simulated": true,
+  "fixtureVersion": "1.0.0",
+  "note": "SIMULATED fixture (races). All people, phones, e-mails and ids are fake; no real customer data.",
+  "tenantId": "tenant-a",
+  "suiteRace": {
+    "description": "5 concurrent creates for the single suite unit",
+    "roomType": "STE",
+    "arrivalDate": "2026-12-10",
+    "departureDate": "2026-12-12",
+    "unitsAvailable": 1,
+    "contenders": 5
+  },
+  "deluxeRace": {
+    "description": "3 concurrent creates for 2 deluxe units on one night",
+    "roomType": "DLX",
+    "arrivalDate": "2026-12-10",
+    "departureDate": "2026-12-11",
+    "unitsAvailable": 2,
+    "contenders": 3
+  },
+  "duplicateRequest": {
+    "description": "same requestId delivered 4 times concurrently",
+    "requestId": "req-dup-0001",
+    "roomType": "STD",
+    "arrivalDate": "2026-12-11",
+    "departureDate": "2026-12-12",
+    "copies": 4
+  },
+  "timeoutAfterWrite": {
+    "description": "PMS commits then the connection times out",
+    "requestId": "req-timeout-0001",
+    "roomType": "STD",
+    "arrivalDate": "2026-12-12",
+    "departureDate": "2026-12-13"
+  }
+}

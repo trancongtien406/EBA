@@ -1,0 +1,61 @@
+id: professional.churn-prevention
+version: 0.1.0
+name: churn-prevention
+description: "Giảm khách rời bỏ (gói định kỳ, khách quay lại): tín hiệu rủi ro, quy trình khi khách muốn dừng, nhắc thanh toán, win-back; tin gửi khách chỉ là nháp chờ chủ duyệt."
+layer: professional
+capability_group: CAP-07
+department: Customer
+industry:
+  - all
+roles:
+  - loyalty
+  - manager
+skill_path: skills/professional/churn-prevention
+dependency_skills: []
+required_tools: []
+input_schema:
+  type: object
+  required:
+    - business
+  properties:
+    business:
+      type: string
+    churn_data:
+      type: object
+    consent_status:
+      type: array
+output_schema:
+  type: object
+  required:
+    - analysis
+    - drafts
+  properties:
+    analysis:
+      type: object
+    drafts:
+      type: array
+trigger: Cần phân tích rời bỏ hoặc soạn kế hoạch giữ chân/win-back
+risk_level: R2
+permission_scopes: []
+approval_policy: owner
+verification:
+  - có phân loại chủ động/thụ động và cách đo
+  - không giảm giá/hoàn tiền/gửi tin thật
+  - tin nháp đã loại người từ chối
+  - thanh toán lấy từ tool/hệ thống
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R004
+    - S06
+  evidence: E2
+  license: MIT
+  source_commit: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+  source_url: https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/churn-prevention/SKILL.md
+  notes: "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/churn-prevention/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md. Dropped: SaaS billing-provider (Stripe etc.) setup and cancel-flow UI patterns."
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

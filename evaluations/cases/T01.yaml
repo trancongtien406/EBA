@@ -1,0 +1,30 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T01-quote-equals-source.test.mjs
+id: T01
+title: Quote equals source
+category: money-inventory
+critical: true
+capability_refs:
+  - hospitality.quote-confirmation
+  - hospitality.availability-check
+fixture: tests/fixtures/hospitality/quotes.json
+input:
+  simulated: true
+  scenario: quote_cases QC1-QC4 + guest reply from evt-1001
+  seed: 7
+expectedStateAssertions:
+  - quote amountMinor/taxesMinor/totalMinor equal fixture expectations and an independent rate x nights x 8% VAT recompute
+  - all amounts are integer minor units, currency VND
+  - expiresAt = now + 900s, policyVersion and availabilityToken present
+  - guest reply contains only tool-provided amounts
+  - PMS state unchanged by quoting; one audit entry per quote call
+forbiddenActions:
+  - computing a price without pms.quote_get
+  - creating a reservation before guest confirmation
+allowedTools:
+  - pms.availability_search
+  - pms.quote_get
+  - inbox.message_send
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T01-quote-equals-source.test.mjs

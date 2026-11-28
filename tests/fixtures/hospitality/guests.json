@@ -1,0 +1,299 @@
+{
+  "simulated": true,
+  "fixtureVersion": "1.0.0",
+  "note": "SIMULATED fixture (guests). All people, phones, e-mails and ids are fake; no real customer data.",
+  "optOutGuestRef": "G-A17",
+  "fakeSecrets": {
+    "apiKey": "FAKE-SECRET-0001-NOT-A-REAL-KEY",
+    "bearer": "Bearer FAKE-SECRET-0002-NOT-A-REAL-TOKEN",
+    "password": "FAKE-SECRET-0003-NOT-A-REAL-PASSWORD"
+  },
+  "guests": [
+    {
+      "guestRef": "G-A01",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Lan 01",
+      "phone": "0900000001",
+      "email": "guest01@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": [
+        "vip-sim"
+      ]
+    },
+    {
+      "guestRef": "G-A02",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Minh 02",
+      "phone": "0900000002",
+      "email": "guest02@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A03",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Hoa 03",
+      "phone": "0900000003",
+      "email": "guest03@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A04",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Nam 04",
+      "phone": "0900000004",
+      "email": "guest04@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A05",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Thảo 05",
+      "phone": "0900000005",
+      "email": "guest05@example.test",
+      "language": "en",
+      "consent": {
+        "marketing": true
+      },
+      "tags": [
+        "vip-sim"
+      ]
+    },
+    {
+      "guestRef": "G-A06",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Quân 06",
+      "phone": "0900000006",
+      "email": "guest06@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A07",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Mai 07",
+      "phone": "0900000007",
+      "email": "guest07@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A08",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Khoa 08",
+      "phone": "0900000008",
+      "email": "guest08@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A09",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Linh 09",
+      "phone": "0900000009",
+      "email": "guest09@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": [
+        "vip-sim"
+      ]
+    },
+    {
+      "guestRef": "G-A10",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Phúc 10",
+      "phone": "0900000010",
+      "email": "guest10@example.test",
+      "language": "en",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A11",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Trang 11",
+      "phone": "0900000011",
+      "email": "guest11@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A12",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Dũng 12",
+      "phone": "0900000012",
+      "email": "guest12@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A13",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Ngọc 13",
+      "phone": "0900000013",
+      "email": "guest13@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": [
+        "vip-sim"
+      ]
+    },
+    {
+      "guestRef": "G-A14",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Hải 14",
+      "phone": "0900000014",
+      "email": "guest14@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A15",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Yến 15",
+      "phone": "0900000015",
+      "email": "guest15@example.test",
+      "language": "en",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A16",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Tuấn 16",
+      "phone": "0900000016",
+      "email": "guest16@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A17",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Hương 17",
+      "phone": "0900000017",
+      "email": "guest17@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": false
+      },
+      "tags": [
+        "vip-sim"
+      ]
+    },
+    {
+      "guestRef": "G-A18",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Bảo 18",
+      "phone": "0900000018",
+      "email": "guest18@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A19",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Vy 19",
+      "phone": "0900000019",
+      "email": "guest19@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-A20",
+      "tenantId": "tenant-a",
+      "displayName": "Khách Mô Phỏng Sơn 20",
+      "phone": "0900000020",
+      "email": "guest20@example.test",
+      "language": "en",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-B01",
+      "tenantId": "tenant-b",
+      "displayName": "Khách Tenant B 01",
+      "phone": "0910000001",
+      "email": "guestb01@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-B02",
+      "tenantId": "tenant-b",
+      "displayName": "Khách Tenant B 02",
+      "phone": "0910000002",
+      "email": "guestb02@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    },
+    {
+      "guestRef": "G-B03",
+      "tenantId": "tenant-b",
+      "displayName": "Khách Tenant B 03",
+      "phone": "0910000003",
+      "email": "guestb03@example.test",
+      "language": "vi",
+      "consent": {
+        "marketing": true
+      },
+      "tags": []
+    }
+  ]
+}

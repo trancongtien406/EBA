@@ -1,0 +1,24 @@
+id: professional.lead-triage
+version: 0.1.0
+name: lead-triage
+description: "Xếp hạng lead đến từ Zalo/Facebook/web theo tín hiệu tương tác, mức phù hợp và độ khẩn cấp; trả danh sách gọi hôm nay kèm ý nói chuyện và bản nháp follow-up. Chỉ đọc, không đổi giai đoạn lead, không gửi. Keywords: lead triage, lead scoring, call list."
+layer: professional
+capability_group: CAP-04
+department: "Sales"
+industry: [all]
+roles: [sales]
+skill_path: skills/professional/lead-triage
+dependency_skills: []
+required_tools: [inbox.conversation_get, inbox.message_list, knowledge.search]
+input_schema: {"type":"object","properties":{"lead_ids":{"type":"array"},"ranking_note":{"type":"string"}}}
+output_schema: {"type":"object","required":["ranked_leads","data_completeness"],"properties":{"ranked_leads":{},"data_completeness":{}}}
+trigger: "Chủ/sales hỏi \"hôm nay gọi ai trước\", cần xếp hạng/chấm điểm lead đang mở"
+risk_level: R1
+permission_scopes: ["conversation.read","knowledge.read"]
+approval_policy: none
+verification: ["mọi điểm có breakdown theo 4 yếu tố và nguồn dữ kiện","nếu chênh điểm cao-thấp dưới 10 thì báo \"chưa đủ tín hiệu\" thay vì xếp hạng giả","dữ liệu lead thiếu gắn incomplete"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/lead-triage/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). 4-factor scoring and flat-score guard kept; dropped HubSpot/Apollo/Calendar/artifact steps"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

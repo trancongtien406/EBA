@@ -1,0 +1,30 @@
+id: eba.policy.risk-levels
+version: 0.1.0
+kind: risk-levels
+description: "Năm mức rủi ro R0-R4 (master doc ch.11)."
+levels:
+  R0:
+    name: read-public
+    description: "Đọc dữ liệu công khai, không chạm dữ liệu tenant."
+    approval: none
+    autonomous: true
+  R1:
+    name: read-tenant
+    description: "Đọc dữ liệu tenant có giới hạn (availability, báo giá, hội thoại, số liệu)."
+    approval: none
+    autonomous: true
+  R2:
+    name: reversible-write
+    description: "Ghi có thể đảo ngược theo policy: bản nháp, task, CRM note, booking đã được khách xác nhận, tin nhắn trả lời trong phạm vi đồng ý."
+    approval: owner
+    autonomous: true
+  R3:
+    name: financial-or-sensitive
+    description: "Ảnh hưởng tài chính hoặc xuất bản nhạy cảm: xuất bản bài đăng, hủy có phí/hoàn tiền, đổi giá, xóa dữ liệu. Cần duyệt cụ thể từng thao tác (gắn payload hash)."
+    approval: specific
+    autonomous: false
+  R4:
+    name: forbidden
+    description: "Cấm tự động: vượt thẩm quyền, thay thế phán đoán chuyên môn được bảo hộ (pháp lý, y tế, thuế), gửi spam/tin không có đồng ý, lấy hoặc rò rỉ secrets."
+    approval: forbidden
+    autonomous: false

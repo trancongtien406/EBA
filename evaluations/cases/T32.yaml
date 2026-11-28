@@ -1,0 +1,27 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/packs/travel.test.mjs
+id: T32
+title: "Complex group handoff and travel pack governance"
+category: handoff
+critical: false
+capability_refs:
+  - travel.group-quote
+fixture: tests/fixtures/travel/tour.json
+input:
+  simulated: true
+  scenario: "party above the per-tenant automatic limit, handoff payload, static checks on pack policy, manifest, skill and workflow"
+expectedStateAssertions:
+  - "party above the tenant limit gets COMPLEX_GROUP_REQUIRES_HUMAN and no quote is issued"
+  - "limit is per tenant; handoff carries reason, summary and context"
+  - "pack-policies only narrows; booking is R3 financial with specific approval in manifest, skill and workflow"
+  - "manifest reuses canonical skills and README records the port enum extension request"
+  - "new travel skills are not renamed copies"
+forbiddenActions:
+  - "automatic quote for a complex group"
+  - "weakening a default policy"
+allowedTools:
+  - tour.quote_get
+  - inbox.conversation_assign
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/packs/travel.test.mjs

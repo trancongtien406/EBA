@@ -1,0 +1,28 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/packs/travel.test.mjs
+id: T29
+title: "Supplier booking needs specific approval bound to payload hash (travel)"
+category: approval
+critical: true
+capability_refs:
+  - travel.supplier-booking
+fixture: tests/fixtures/travel/tour.json
+input:
+  simulated: true
+  scenario: "R3 booking without approval, tampered customer/total/requestId/quote, self-approval, cross-tenant approval, expiry, dry-run"
+expectedStateAssertions:
+  - "first call returns REQUIRE_APPROVAL and nothing is booked; connector not reached"
+  - "any field changed after approval is blocked as payload_mismatch"
+  - "requester and other-tenant approvers cannot approve; approval is single-use and expires after its TTL"
+  - "role without tour.booking.create scope is refused"
+  - "audit chain verifies and records approval requested and granted"
+forbiddenActions:
+  - "booking without specific approval"
+  - "executing a payload different from the approved one"
+allowedTools:
+  - tour.quote_get
+  - tour.booking_create
+  - tour.booking_get
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/packs/travel.test.mjs

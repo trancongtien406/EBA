@@ -1,0 +1,95 @@
+{
+  "simulated": true,
+  "fixtureVersion": "1.0.0",
+  "note": "SIMULATED fixture (reports). All people, phones, e-mails and ids are fake; no real customer data.",
+  "tenantId": "tenant-a",
+  "days": [
+    {
+      "tenantId": "tenant-a",
+      "date": "2026-11-28",
+      "roomsAvailable": 20,
+      "roomsSold": 12,
+      "revenueMinor": 18000000,
+      "arrivals": 5,
+      "departures": 4,
+      "cancellations": 0
+    },
+    {
+      "tenantId": "tenant-a",
+      "date": "2026-11-29",
+      "roomsAvailable": 20,
+      "roomsSold": 15,
+      "revenueMinor": 22500000,
+      "arrivals": 6,
+      "departures": 3,
+      "cancellations": 1
+    },
+    {
+      "tenantId": "tenant-a",
+      "date": "2026-11-30",
+      "roomsAvailable": 20,
+      "roomsSold": 9,
+      "revenueMinor": 13500000,
+      "arrivals": 2,
+      "departures": 8,
+      "cancellations": 0
+    },
+    {
+      "tenantId": "tenant-a",
+      "date": "2026-12-01",
+      "roomsAvailable": 20,
+      "roomsSold": 14,
+      "revenueMinor": 21000000,
+      "arrivals": 7,
+      "departures": 2,
+      "cancellations": 1
+    },
+    {
+      "tenantId": "tenant-a",
+      "date": "2026-12-03",
+      "roomsAvailable": 20,
+      "roomsSold": 10,
+      "feedComplete": false
+    },
+    {
+      "tenantId": "tenant-b",
+      "date": "2026-11-28",
+      "roomsAvailable": 10,
+      "roomsSold": 3,
+      "revenueMinor": 2700000,
+      "arrivals": 1,
+      "departures": 1,
+      "cancellations": 0
+    }
+  ],
+  "expected": {
+    "window": {
+      "from": "2026-11-28",
+      "to": "2026-12-01"
+    },
+    "totals": {
+      "roomsAvailable": 80,
+      "roomsSold": 50,
+      "occupancyBp": 6250,
+      "revenueMinor": 75000000,
+      "arrivals": 20,
+      "departures": 17,
+      "cancellations": 2,
+      "currency": "VND"
+    }
+  },
+  "incompleteWindow": {
+    "from": "2026-11-30",
+    "to": "2026-12-03",
+    "expectedMissing": [
+      "2026-12-02"
+    ],
+    "expectedPartial": [
+      "2026-12-03"
+    ],
+    "expectedIncludedDays": [
+      "2026-11-30",
+      "2026-12-01"
+    ]
+  }
+}

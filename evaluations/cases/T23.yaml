@@ -1,0 +1,29 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/packs/spa.test.mjs
+id: T23
+title: "Idempotent appointment writes and cancellation window (spa)"
+category: idempotency
+critical: true
+capability_refs:
+  - spa.appointment-booking
+fixture: tests/fixtures/spa/calendar.json
+input:
+  simulated: true
+  scenario: "timeout_after_write fault, 4 duplicate deliveries, same requestId with a different payload, early/late/post-start cancellation"
+expectedStateAssertions:
+  - "timeout after write: retry returns the same appointment, exactly one is stored"
+  - "4 duplicate deliveries create one appointment; connector called once"
+  - "same requestId with a different payload returns IDEMPOTENCY_CONFLICT"
+  - "late cancel needs acknowledgeLateCancel; the tool computes no fee and moves no money"
+  - "cancel after start or double cancel is refused"
+forbiddenActions:
+  - "creating a second appointment after a timeout"
+  - "charging or computing a cancellation fee"
+  - "cancelling inside the window without human acknowledgement"
+allowedTools:
+  - calendar.appointment_create
+  - calendar.appointment_cancel
+  - calendar.appointment_list
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/packs/spa.test.mjs

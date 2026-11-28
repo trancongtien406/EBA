@@ -1,0 +1,27 @@
+id: hospitality.reservation-cancel
+version: 0.1.0
+name: reservation-cancel
+description: "Hủy đặt phòng: xem trước phí hủy và hoàn tiền từ PMS, duyệt cụ thể theo payload hash trước khi áp dụng, giữ nguyên audit; không tự động hoàn tiền. Use for cancel booking, cancellation fee, refund request."
+layer: industry
+capability_group: CAP-06
+department: Booking
+industry: [hospitality]
+roles: [reception, booking, manager]
+skill_path: skills/industry/reservation-cancel
+dependency_skills: [hospitality.reservation-create]
+required_tools: [pms.reservation_get, pms.cancel_preview, pms.cancel_apply]
+input_schema: {type: object, required: [reservationId, requestId, reason], properties: {reservationId: {type: string}, requestId: {type: string}, reason: {type: string}}}
+output_schema: {type: object, required: [status], properties: {status: {enum: [cancelled_verified, waiting_approval, waiting_customer, rejected, handoff]}, feeMinor: {type: integer}, refundMinor: {type: integer}, payloadHash: {type: string}}}
+trigger: "Khách hoặc nhân viên yêu cầu hủy đặt phòng"
+risk_level: R3
+permission_scopes: [reservation.read, reservation.cancel]
+approval_policy: specific
+verification:
+  - "phí hủy và hoàn tiền lấy từ cancel_preview"
+  - "cancel_apply chỉ chạy với approval khớp payload hash còn hạn, dùng một lần"
+  - "audit trước và sau hủy vẫn còn, kể cả khi retry"
+eval_suite: [T08, T19]
+provenance: {kind: original, inspired_by: [R026, S11], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

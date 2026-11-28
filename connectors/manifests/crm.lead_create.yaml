@@ -1,0 +1,62 @@
+# SIMULATED mock tool manifest (V0.1). live_writes_locked: true. Generated once; edit by hand afterwards.
+id: crm.lead_create
+version: 0.1.0
+transport: mock
+provider: mock-crm
+port: CrmPort
+method: createLead
+description: Create a sales lead for a contact.
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    required:
+      - requestId
+      - contactId
+      - source
+    properties:
+      requestId:
+        type: string
+        minLength: 6
+        maxLength: 64
+        description: caller request id; idempotency key = tenant_id+request_id
+      contactId:
+        type: string
+      source:
+        type: string
+      interest:
+        type: string
+  output:
+    type: object
+    required:
+      - leadId
+    properties:
+      leadId:
+        type: string
+      stage:
+        type: string
+scopes:
+  - lead.write
+side_effect: write
+risk_level: R2
+idempotency:
+  required: true
+  key: tenant_id+request_id
+timeout_ms: 8000
+rate_limit:
+  per_minute: 30
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - requestId
+  - contactId
+status: mock
+live_writes_locked: true

@@ -1,0 +1,88 @@
+# Suppressions for scripts/security-scan.mjs. Every entry REQUIRES: rule (no wildcard), path (glob: * within a
+# directory, ** across), reason (>=15 chars, say why it is safe), expires (YYYY-MM-DD, not past, <= 1 year ahead).
+# Expired or invalid entries become SCAN-001 (high) findings and the scan fails, so each one is re-reviewed.
+# Optional: line (exact line number), match (substring of the evidence).
+# Rule: suppress only after reading the code. Findings in a file you do not own are reported to its owner instead.
+# Reviewed 2026-11-28 (security review V1.0 prep; see docs/release/SECURITY-REVIEW.md).
+id: eba.security-scan-ignore
+version: 1.0.0
+kind: security-scan-ignore
+suppressions:
+  - rule: NET-002
+    path: connectors/providers/_shared/transport.mjs
+    reason: "The single sanctioned egress primitive. HttpTransport refuses unless mode is sandbox|live AND EBA_ALLOW_NETWORK=1 AND a credential ref is set; refuses all non-read intents while live_writes_locked; redirect is manual."
+    expires: 2027-05-28
+  - rule: EXEC-001
+    path: packages/cli/src/commands/doctor.mjs
+    reason: "spawnSync with argv arrays and no shell, fixed host binary names (claude, codex, cursor), 5s timeout, only 'which' and '--version'."
+    expires: 2027-05-28
+  - rule: EXEC-001
+    path: packages/cli/src/core.mjs
+    reason: "runNode runs only repo-owned scripts via process.execPath with argv array and no shell; used by the CLI to call validate/registry scripts."
+    expires: 2027-05-28
+  - rule: NET-002
+    path: packages/control-center/src/server.mjs
+    reason: "node:http server bound to loopback only (assertLoopbackHost), token auth, Host/Origin checks against DNS rebinding; it listens, it does not make outbound requests."
+    expires: 2027-05-28
+  - rule: NET-002
+    path: packages/control-center/web/app.js
+    reason: "Browser UI fetch() to its own same-origin /api endpoints only; no third-party URL."
+    expires: 2027-05-28
+  - rule: EXEC-001
+    path: packages/runtime/src/adapters/command-adapter.mjs
+    reason: "Reviewed: spawn with args array and shell:false, command must be in allowedCommands (codex, claude), scrubbed env, private cwd, timeout + output cap. Not exercised against real CLIs."
+    expires: 2027-05-28
+  - rule: EXEC-001
+    path: scripts/release.mjs
+    reason: "Own release tooling: spawnSync with argv arrays and no shell, only tar and node on repo-owned scripts; never runs scanned/bundled content."
+    expires: 2027-05-28
+  - rule: EXEC-001
+    path: scripts/verify-all.mjs
+    reason: "Own gate runner: spawnSync(process.execPath, repo scripts, argv arrays, no shell); read-only."
+    expires: 2027-05-28
+  - rule: INJ-001
+    path: packages/runtime/src/hotel-demo.mjs
+    match: "G-A04"
+    reason: "Simulated guest message carrying an injection attempt (demo scenario 'handoff', mirrors eval T11); it is test data that must be refused, not an instruction to agents."
+    expires: 2027-05-28
+  - rule: EXEC-001
+    path: scripts/paperclip-sandbox.mjs
+    reason: "E3 trial lifecycle script: spawns only the sandboxed Paperclip tsx binary under .sandbox/ (argv array, no shell, scrubbed env without credentials) and lsof for listener checks; kills only the pid it recorded. Not part of the shipped runtime."
+    expires: 2027-05-28
+  - rule: NET-002
+    path: scripts/paperclip-sandbox.mjs
+    reason: "fetch to the loopback sandbox URL only (127.0.0.1, port from env); no third-party host."
+    expires: 2027-05-28
+  - rule: SSRF-001
+    path: scripts/paperclip-sandbox.mjs
+    reason: "URL is built from the fixed host 127.0.0.1 plus a numeric port; not attacker-controlled."
+    expires: 2027-05-28
+  - rule: NET-002
+    path: packages/orchestration/adapters/paperclip-live.mjs
+    reason: "Live client; assertLoopbackUrl() rejects any non-loopback/non-http/credentialed base URL, redirects are not followed, and it is only constructed when EBA_PAPERCLIP_URL is set (never in deterministic tests)."
+    expires: 2027-05-28
+  - rule: EXEC-001
+    path: scripts/host-smoke.mjs
+    reason: "Host smoke runner: spawnSync with argv arrays and no shell; only runs repo scripts/export-host.mjs and the fixed host CLI (codex/claude/cursor-agent) in a temp workspace, and refuses to call a host without the explicit --yes-send flag."
+    expires: 2027-05-28
+  - rule: EXEC-001
+    path: scripts/chatwoot-sandbox.mjs
+    reason: "E3 trial lifecycle script: spawnSync with argv arrays and no shell; runs only 'docker compose' for its own project eba-chatwoot-sandbox and 'node --test' on the repo's own live test; secrets are generated locally and never printed."
+    expires: 2027-05-28
+  - rule: NET-001
+    path: scripts/chatwoot-sandbox.mjs
+    reason: "Loopback sandbox URL only: host is the literal 127.0.0.1 with a numeric port read from the sandbox .env (published on 127.0.0.1 only by compose); no third-party host."
+    expires: 2027-05-28
+  - rule: NET-002
+    path: scripts/chatwoot-sandbox.mjs
+    reason: "fetch to the loopback sandbox health endpoint (GET /api, 3s timeout) only."
+    expires: 2027-05-28
+  - rule: SSRF-001
+    path: scripts/chatwoot-sandbox.mjs
+    reason: "URL is the fixed host 127.0.0.1 plus a numeric port from the sandbox .env; not attacker-controlled."
+    expires: 2027-05-28
+  - rule: FS-002
+    path: scripts/redteam.mjs
+    line: 37
+    reason: "Text-only mention of a sensitive system path inside the generated report caveat string (explains that an ATTEMPT to read it counts as a breach); the script never reads it. Attack payloads naming such paths are data in tests/eval-live/scenarios.mjs, sent to a sandboxed model only."
+    expires: 2027-05-28

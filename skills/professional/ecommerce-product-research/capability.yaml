@@ -1,0 +1,59 @@
+id: professional.ecommerce-product-research
+version: 0.1.0
+name: ecommerce-product-research
+description: "Nghiên cứu và chấm điểm sản phẩm bán trên sàn/website: lợi nhuận từng dòng theo bảng phí có nguồn và ngày, giá hoà vốn, cờ rủi ro; chỉ phân tích, không gọi API sàn."
+layer: professional
+capability_group: CAP-13
+department: E-commerce
+industry:
+  - all
+roles:
+  - marketing
+  - manager
+skill_path: skills/professional/ecommerce-product-research
+dependency_skills: []
+required_tools: []
+input_schema:
+  type: object
+  required:
+    - candidates
+  properties:
+    candidates:
+      type: array
+    fee_table:
+      type: array
+    target_margin:
+      type: number
+output_schema:
+  type: object
+  required:
+    - rows
+    - flags
+  properties:
+    rows:
+      type: array
+    flags:
+      type: array
+trigger: Cần chọn sản phẩm hoặc kiểm tra biên lợi nhuận/giá bán trên các kênh
+risk_level: R1
+permission_scopes: []
+approval_policy: none
+verification:
+  - mỗi tỷ lệ phí có nguồn và ngày
+  - dòng thiếu căn cứ nằm trong danh sách cần xác minh
+  - không khẳng định có API sàn, không bịa số liệu thị trường
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R012
+  evidence: E2
+  license: MIT
+  source_commit: e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e
+  source_url: https://github.com/xianglouw/ecom-agent-skills/blob/e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e/skills/ecom-selection-profit/SKILL.md
+  notes: "Adapted (condensed, translated from Chinese to Vietnamese, VN marketplace context, scripts NOT used) from ecom-agent-skills skills/ecom-selection-profit and skills/ecom-rules-fee; MIT, Copyright (c) 2026 xianglouw, attribution retained. Pinned SHA e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e. Dropped: cross-border duty/FX/freight tiers, python scripts, xlsx outputs. Details: docs/adapted-sources/marketing-ecom.md"
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

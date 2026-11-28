@@ -1,0 +1,24 @@
+id: meta.agent-builder
+version: 0.1.0
+name: agent-builder
+description: Hướng dẫn định nghĩa agent kinh doanh mới và gán capability bằng tham chiếu ID thay vì sao chép skill, theo agent.schema.json.
+layer: meta
+capability_group: CAP-15
+department: Governance
+industry: [all]
+roles: [skill-engineer, orchestrator, security-reviewer]
+skill_path: skills/meta/agent-builder
+dependency_skills: [meta.library-guide]
+required_tools: []
+input_schema: {type: object, required: [role, mission], properties: {role: {type: string}, mission: {type: string}, kind: {type: string, enum: [business, development]}, candidate_capabilities: {type: array}, max_risk: {type: string}}}
+output_schema: {type: object, required: [descriptor], properties: {descriptor: {type: object}, checks: {type: array}, warnings: {type: array}}}
+trigger: "Cần thêm hoặc chỉnh descriptor agent, gán capability và tool cho một vai trò"
+risk_level: R1
+permission_scopes: []
+approval_policy: none
+verification: ["descriptor hợp lệ theo agent.schema.json", "skill_refs tồn tại trong registry", "tool_allowlist suy ra từ required_tools, dev agent không credentials"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003, R009], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/build-agent/SKILL.md", notes: "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. build-agent + build-connector (skills/build-connector/SKILL.md, cùng SHA): giữ tách cố định/thay đổi/phán đoán, cổng duyệt, chạy thử ca đã biết; thay router-registration/Zapier bằng agent.schema + connector.schema, mock/recorded, live_writes_locked; bỏ Zapier/Claude connector directory. Chi tiết: docs/adapted-sources/kwp-core.md"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

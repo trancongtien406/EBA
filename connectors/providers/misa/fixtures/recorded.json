@@ -1,0 +1,10 @@
+{
+  "source": "https://developer.misa.vn/@2026-11-28 (JS portal NOT readable) -> placeholder shapes only",
+  "note": "PLACEHOLDER. Not derived from real MISA documentation. Exists only to exercise the token + read wiring and error mapping. Replace after partner documentation is obtained.",
+  "interactions": [
+    { "id": "misa.token", "request": { "method": "POST", "url": "https://misa.example.invalid/auth/token", "bodyIncludes": ["app_id"] },
+      "response": { "status": 200, "headers": {}, "body": { "Data": { "access_token": "FIXTURE_MISA_TOKEN", "expires_in": 3600 } } } },
+    { "id": "misa.invoices", "request": { "method": "GET", "url": "https://misa.example.invalid/invoices", "query": { "from": "2026-11-01" }, "headerIncludes": { "authorization": "Bearer FIXTURE_MISA_TOKEN" } },
+      "response": { "status": 200, "headers": {}, "body": { "Data": [ { "refNo": "HD-001", "amount": 100000 } ] } } }
+  ]
+}

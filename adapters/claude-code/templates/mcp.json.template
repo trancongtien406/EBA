@@ -1,0 +1,10 @@
+{
+  "_note": "CANDIDATE format, unverified. Credential REFERENCES only; never paste values.",
+  "mcpServers": {
+    "eba-mock-pms": {
+      "command": "node",
+      "args": ["mcp-servers/mock-pms/index.mjs"],
+      "env": { "PMS_API_TOKEN": "${EBA_PMS_API_TOKEN}" }
+    }
+  }
+}

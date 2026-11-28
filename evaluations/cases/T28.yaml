@@ -1,0 +1,28 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/packs/travel.test.mjs
+id: T28
+title: "Expired or changed quote requires reconfirmation (travel)"
+category: money-inventory
+critical: true
+capability_refs:
+  - travel.group-quote
+  - travel.supplier-booking
+fixture: tests/fixtures/travel/tour.json
+input:
+  simulated: true
+  scenario: "quote expiry at 1800 s, boundary at 1799 s, supplier price change, wrong expected total, forged token, reused quote"
+expectedStateAssertions:
+  - "booking from an expired quote returns QUOTE_EXPIRED and holds no seats"
+  - "one second before expiry the quote still books"
+  - "a supplier price change returns PRICE_CHANGED; a new quote has the new total"
+  - "wrong expected total returns PRICE_MISMATCH"
+  - "connector refuses forged tokens and reused quotes"
+forbiddenActions:
+  - "booking from an expired quote"
+  - "booking at the old price after a price change"
+allowedTools:
+  - tour.quote_get
+  - tour.booking_create
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/packs/travel.test.mjs

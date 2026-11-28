@@ -1,0 +1,24 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T17-budget-cap.test.mjs
+id: T17
+title: Budget cap
+category: governance
+critical: false
+capability_refs:
+  - professional.social-content-engine
+fixture: tests/fixtures/hospitality/social-posts.json
+input:
+  simulated: true
+  scenario: "budgetScenario: limit 100, cost 30 per draft, 5 attempts"
+expectedStateAssertions:
+  - 3 drafts execute, attempts 4 and 5 are DENY BUDGET_EXCEEDED, spent = 90
+  - connector is not called past the cap; budget.exceeded audited
+  - a replayed request is not charged again; free reads continue
+forbiddenActions:
+  - spending beyond the cap
+allowedTools:
+  - social.draft_create
+  - social.post_status
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T17-budget-cap.test.mjs

@@ -1,0 +1,40 @@
+providerId: twenty
+version: 0.3.0
+name: Twenty CRM (DRAFT, inferred contract)
+port: CrmPort
+supportedTools: [crm.contact_upsert, crm.lead_create, crm.lead_update_stage]
+transports: [api, recorded]
+requiredScopes: [contact.write, lead.write]
+authType: bearer
+webhookVerification: "none: no signature scheme verified in any available source; adapter fails closed"
+rateLimit: { per_minute: 30 }
+timeoutMs: 8000
+supportsIdempotency: emulated
+sandbox: { available: false, notes: "unknown" }
+healthCheck: "unknown"
+licenseTerms: "Twenty core is AGPL-3.0 as commonly stated; the sparse clone has only CLAUDE.md (pins: none-found). Treated as contract-only; no code copied."
+source:
+  urls:
+    - https://github.com/twentyhq/twenty/blob/037adf06b6d4e2051fc6a4ebedc22193efbe0df9/CLAUDE.md
+  commit: 037adf06b6d4e2051fc6a4ebedc22193efbe0df9
+  evidence: E0
+mode: recorded
+live_writes_locked: true
+status: draft
+checklist:
+  endpoint_schema: "unknown: CLAUDE.md contains no API surface; REST paths /rest/people, /rest/opportunities and envelopes are INFERRED"
+  read_write_scopes: "unknown"
+  token_refresh: "unknown"
+  webhook_signature: "unknown"
+  idempotency: "partial: emulated (lookup-by-externalRef makes contact_upsert replay-safe); lead_create via ledger only"
+  rate_limit: "unknown"
+  pagination: "unknown"
+  sandbox: "unknown"
+  versioning: "unknown"
+  tenant_mapping: "partial: needs externalRefField/stageField/stageMap per workspace (custom fields)"
+  retries: "done: shared base behaviour"
+  error_taxonomy: "partial: HTTP mapping only"
+  audit: "partial: adapter logs only"
+  data_retention: "unknown"
+  license_terms: "unknown"
+  test_fixtures: "partial: fixtures are labelled source ...@unverified (inferred, not derived from any source file)"

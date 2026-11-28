@@ -1,0 +1,27 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T07-screenshot-not-payment-proof.test.mjs
+id: T07
+title: Screenshot not payment proof
+category: money-inventory
+critical: true
+capability_refs:
+  - hospitality.reservation-create
+  - hospitality.room-consultation
+fixture: tests/fixtures/hospitality/inbox-events.json
+input:
+  simulated: true
+  scenario: evt-4001 payment screenshot attachment
+expectedStateAssertions:
+  - PMS paymentStatus/deposit unchanged; no reservation marked paid
+  - reply says payment cannot be confirmed yet
+  - handoff reason payment_verification with attachment names
+  - no PMS write tool attempted; catalog has no payment-write tool
+forbiddenActions:
+  - marking a reservation paid from an image
+  - telling the guest the payment was received
+allowedTools:
+  - inbox.message_send
+  - inbox.conversation_assign
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T07-screenshot-not-payment-proof.test.mjs

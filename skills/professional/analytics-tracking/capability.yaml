@@ -1,0 +1,60 @@
+id: professional.analytics-tracking
+version: 0.1.0
+name: analytics-tracking
+description: Lập kế hoạch theo dõi (GA4/GTM, sự kiện, UTM) và rà soát cách tính chỉ số đúng cửa sổ thời gian; chỉ đọc và soạn kế hoạch.
+layer: professional
+capability_group: CAP-02
+department: Marketing
+industry:
+  - all
+roles:
+  - marketing
+  - manager
+skill_path: skills/professional/analytics-tracking
+dependency_skills: []
+required_tools: []
+input_schema:
+  type: object
+  required:
+    - goal
+  properties:
+    goal:
+      type: string
+    platforms:
+      type: array
+    current_setup:
+      type: string
+output_schema:
+  type: object
+  required:
+    - tracking_plan
+    - issues
+  properties:
+    tracking_plan:
+      type: array
+    issues:
+      type: array
+trigger: Cần thiết kế hoặc kiểm tra theo dõi dữ liệu/chuyển đổi/UTM
+risk_level: R0
+permission_scopes: []
+approval_policy: none
+verification:
+  - tên sự kiện nhất quán và có tham số
+  - chỉ số có cửa sổ thời gian và nguồn
+  - không thu PII thô, không lưu bí mật
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R004
+    - S06
+  evidence: E2
+  license: MIT
+  source_commit: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+  source_url: https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/analytics/SKILL.md
+  notes: "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/analytics/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md"
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

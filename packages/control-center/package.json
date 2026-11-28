@@ -1,0 +1,10 @@
+{
+  "name": "@eba/control-center",
+  "version": "0.7.0",
+  "private": true,
+  "description": "EBA V0.7 optional Control Center: local, private, dependency-free http server + vanilla UI (master doc M11).",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": { ".": "./index.mjs", "./seed-demo": "./seed-demo.mjs" },
+  "engines": { "node": ">=20" }
+}

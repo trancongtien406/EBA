@@ -1,0 +1,27 @@
+id: travel.group-quote
+version: 0.1.0
+name: travel-group-quote
+description: "Báo giá tour/nhóm từ dữ liệu nhà cung cấp qua tour.quote_get, có hạn hiệu lực; nhóm phức tạp chuyển người lập tour. Use for group quote, supplier price, quote expiry."
+layer: industry
+capability_group: CAP-04
+department: "Sales"
+industry: [travel]
+roles: [sales]
+skill_path: skills/industry/travel-group-quote
+dependency_skills: [travel.itinerary-planning]
+required_tools: [tour.inventory_search, tour.quote_get, inbox.message_send, inbox.conversation_assign, crm.lead_create]
+input_schema: {type: object, required: [productId, departureId, adults], properties: {productId: {type: string}, departureId: {type: string}, adults: {type: integer}, children: {type: integer}, customerRef: {type: string}}}
+output_schema: {type: object, required: [status], properties: {status: {type: string}, quoteId: {type: string}, totalMinor: {type: integer}, expiresAt: {type: string}, handoff: {type: boolean}}}
+trigger: "Khách xin báo giá tour hoặc giá đoàn, hoặc quote cũ hết hạn/đổi giá"
+risk_level: R2
+permission_scopes: [tour.inventory.read, tour.quote.read, message.send, conversation.assign, lead.write]
+approval_policy: none
+verification:
+  - "số tiền gửi khách bằng totalMinor của quote còn hạn"
+  - "quote hết hạn buộc lấy quote mới và xác nhận lại"
+  - "nhóm phức tạp được chuyển người, không báo giá tự động"
+eval_suite: [T28, T32]
+provenance: {kind: original, inspired_by: [R003, R026, S11], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; lấy cảm hứng từ hàng ngành travel ở ch.4 master doc, chỉ dùng mock port; không khẳng định hành vi của hệ thống lịch/tour thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

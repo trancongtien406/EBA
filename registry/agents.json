@@ -1,0 +1,257 @@
+{
+  "_generated": "by scripts/build-registry.mjs — do not edit",
+  "agents": [
+    {
+      "id": "booking",
+      "kind": "business",
+      "role": "Đặt phòng",
+      "risk": "R2",
+      "status": "reviewed",
+      "path": "agents/business/booking.md",
+      "skill_refs": [
+        "hospitality.availability-check",
+        "hospitality.quote-confirmation",
+        "hospitality.reservation-create",
+        "hospitality.reservation-modify",
+        "hospitality.reservation-cancel"
+      ],
+      "tool_allowlist": [
+        "pms.availability_search",
+        "pms.quote_get",
+        "pms.reservation_create",
+        "pms.reservation_get",
+        "pms.change_preview",
+        "pms.change_apply",
+        "pms.cancel_preview",
+        "pms.cancel_apply",
+        "inbox.conversation_get",
+        "inbox.message_send"
+      ],
+      "content_digest": "sha256:5927b2875793ee2d90b08fdde6b45992c6819fbb34296079683315bff0d6a95b"
+    },
+    {
+      "id": "integration-engineer",
+      "kind": "development",
+      "role": "Kỹ sư tích hợp",
+      "risk": "R1",
+      "status": "reviewed",
+      "path": "agents/development/integration-engineer.md",
+      "skill_refs": [
+        "meta.library-guide",
+        "foundation.task-planning",
+        "foundation.verification-before-completion"
+      ],
+      "tool_allowlist": [],
+      "content_digest": "sha256:62e53fa0bc2f6de3a81517980d5095a36b2e94adca2932a7ceb83c791ae4bf73"
+    },
+    {
+      "id": "loyalty",
+      "kind": "business",
+      "role": "Chăm sóc khách hàng thân thiết",
+      "risk": "R2",
+      "status": "reviewed",
+      "path": "agents/business/loyalty.md",
+      "skill_refs": [
+        "hospitality.guest-retention",
+        "professional.customer-consultation"
+      ],
+      "tool_allowlist": [
+        "crm.contact_upsert",
+        "inbox.conversation_get",
+        "inbox.message_list",
+        "pms.reservation_get",
+        "inbox.message_send",
+        "knowledge.search"
+      ],
+      "content_digest": "sha256:3c8387b17ed5995f6da7769ea4e64713ed9c262fbd47d4359b811befe1678b86"
+    },
+    {
+      "id": "manager",
+      "kind": "business",
+      "role": "Quản lý AI",
+      "risk": "R1",
+      "status": "reviewed",
+      "path": "agents/business/manager.md",
+      "skill_refs": [
+        "professional.business-pulse",
+        "professional.growth-pulse",
+        "hospitality.occupancy-analysis"
+      ],
+      "tool_allowlist": [
+        "pms.metrics_daily",
+        "social.metrics_get",
+        "social.post_status",
+        "knowledge.search"
+      ],
+      "content_digest": "sha256:ae2b623b40ac36831ae93856aeb5459898ba25703e6b8c27b03aea4f40e4e5e3"
+    },
+    {
+      "id": "marketing",
+      "kind": "business",
+      "role": "Marketing nội dung và tăng trưởng",
+      "risk": "R2",
+      "status": "reviewed",
+      "path": "agents/business/marketing.md",
+      "skill_refs": [
+        "professional.content-strategy",
+        "professional.social-content-engine",
+        "professional.seo-audit",
+        "professional.paid-ads",
+        "professional.growth-pulse"
+      ],
+      "tool_allowlist": [
+        "social.draft_create",
+        "social.metrics_get",
+        "social.post_status",
+        "knowledge.search"
+      ],
+      "content_digest": "sha256:11f6acedfc55947fef594452ebada04a8c89cf938e3f4e93ba1d2b6e513e71c2"
+    },
+    {
+      "id": "orchestrator",
+      "kind": "development",
+      "role": "Điều phối phát triển EBA",
+      "risk": "R1",
+      "status": "reviewed",
+      "path": "agents/development/orchestrator.md",
+      "skill_refs": [
+        "meta.eba-router",
+        "meta.agent-ops",
+        "foundation.task-planning",
+        "foundation.verification-before-completion",
+        "meta.library-guide"
+      ],
+      "tool_allowlist": [],
+      "content_digest": "sha256:510e84be4e87261e098203a8ab0c2c4b9db19c1b2cab350386212e08f74dd572"
+    },
+    {
+      "id": "qa",
+      "kind": "development",
+      "role": "Kiểm thử chất lượng",
+      "risk": "R1",
+      "status": "reviewed",
+      "path": "agents/development/qa.md",
+      "skill_refs": [
+        "foundation.verification-before-completion",
+        "foundation.task-planning",
+        "meta.library-guide"
+      ],
+      "tool_allowlist": [],
+      "content_digest": "sha256:38f9ed807381400b5ba28401f5c9dd60d833b82068c37f18307386839162eb41"
+    },
+    {
+      "id": "reception",
+      "kind": "business",
+      "role": "Lễ tân",
+      "risk": "R2",
+      "status": "reviewed",
+      "path": "agents/business/reception.md",
+      "skill_refs": [
+        "professional.customer-consultation",
+        "hospitality.room-consultation",
+        "hospitality.availability-check"
+      ],
+      "tool_allowlist": [
+        "inbox.conversation_get",
+        "inbox.message_list",
+        "knowledge.search",
+        "pms.availability_search",
+        "pms.quote_get",
+        "pms.reservation_get",
+        "inbox.message_send",
+        "inbox.conversation_assign"
+      ],
+      "content_digest": "sha256:e309238b276fff010eee93214811432b5e18cf3ffb6aa5cd0b1e893b7776866a"
+    },
+    {
+      "id": "research",
+      "kind": "business",
+      "role": "Nghiên cứu thị trường",
+      "risk": "R1",
+      "status": "reviewed",
+      "path": "agents/business/research.md",
+      "skill_refs": [
+        "foundation.market-research",
+        "professional.seo-audit"
+      ],
+      "tool_allowlist": [
+        "knowledge.search"
+      ],
+      "content_digest": "sha256:b20a39db76a15300530cfe519313b879c793f3ade9cc8fe9c34a31bed39888f5"
+    },
+    {
+      "id": "sales",
+      "kind": "business",
+      "role": "Bán hàng và pipeline",
+      "risk": "R2",
+      "status": "reviewed",
+      "path": "agents/business/sales.md",
+      "skill_refs": [
+        "professional.grow-pipeline",
+        "professional.lead-intelligence",
+        "professional.customer-consultation",
+        "hospitality.quote-confirmation"
+      ],
+      "tool_allowlist": [
+        "crm.lead_create",
+        "crm.lead_update_stage",
+        "crm.contact_upsert",
+        "pms.availability_search",
+        "pms.quote_get",
+        "knowledge.search",
+        "inbox.conversation_get",
+        "inbox.message_list"
+      ],
+      "content_digest": "sha256:a3c860ad948ed0011a6c67e38cb0d3dbd6bbeb1aeaec07fe35a144e789c7da33"
+    },
+    {
+      "id": "security-reviewer",
+      "kind": "development",
+      "role": "Rà soát bảo mật",
+      "risk": "R1",
+      "status": "reviewed",
+      "path": "agents/development/security-reviewer.md",
+      "skill_refs": [
+        "foundation.verification-before-completion",
+        "meta.agent-ops",
+        "meta.library-guide"
+      ],
+      "tool_allowlist": [],
+      "content_digest": "sha256:63bc9d163d0c66bfa99a5ad80ee4fe2a31fbf97e15b3fde68690bdf516dd3a2f"
+    },
+    {
+      "id": "skill-engineer",
+      "kind": "development",
+      "role": "Kỹ sư Skill",
+      "risk": "R1",
+      "status": "reviewed",
+      "path": "agents/development/skill-engineer.md",
+      "skill_refs": [
+        "meta.agent-builder",
+        "meta.library-guide",
+        "foundation.task-planning",
+        "foundation.verification-before-completion"
+      ],
+      "tool_allowlist": [],
+      "content_digest": "sha256:ff9ed1b9b983124f0fb4b546b08888c6887764db6061153536c7683fe260c0eb"
+    },
+    {
+      "id": "supervisor",
+      "kind": "business",
+      "role": "Giám sát AI",
+      "risk": "R2",
+      "status": "reviewed",
+      "path": "agents/business/supervisor.md",
+      "skill_refs": [
+        "meta.agent-ops",
+        "foundation.verification-before-completion"
+      ],
+      "tool_allowlist": [
+        "inbox.conversation_get",
+        "inbox.message_list",
+        "inbox.conversation_assign"
+      ],
+      "content_digest": "sha256:407e11c9859a9c09cab6a92317c9162dce8c227a3f4d81826c4aa9fdfba4eb10"
+    }
+  ]
+}

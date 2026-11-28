@@ -1,0 +1,102 @@
+# SIMULATED mock tool manifest (V0.8 spa/travel packs). live_writes_locked: true. Port mapped to the closest existing enum value; extension requested (see industry pack README).
+id: tour.inventory_search
+version: 0.1.0
+transport: mock
+provider: mock-tour
+port: ReportPort
+method: searchInventory
+description: "Search tour departures, remaining seats, supplier prices and itinerary text with sourceRef (SIMULATED supplier feed; read-only). Port enum extension requested: TourInventoryPort."
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    properties:
+      destination:
+        type: string
+        pattern: ^[a-z0-9-]+$
+      fromDate: &a1
+        type: string
+        pattern: ^\d{4}-\d{2}-\d{2}$
+        description: local date YYYY-MM-DD
+      toDate: *a1
+      adults:
+        type: integer
+        minimum: 1
+      children:
+        type: integer
+        minimum: 0
+  output:
+    type: object
+    required:
+      - agencyId
+      - currency
+      - asOf
+      - options
+    properties:
+      agencyId:
+        type: string
+      currency:
+        type: string
+        pattern: ^[A-Z]{3}$
+        description: ISO 4217
+      asOf:
+        type: string
+      options:
+        type: array
+        items:
+          type: object
+          required:
+            - productId
+            - departureId
+            - date
+            - remainingSeats
+            - adultPriceMinor
+            - sourceRef
+          properties:
+            productId:
+              type: string
+            name:
+              type: string
+            destination:
+              type: string
+            departureId:
+              type: string
+            date: *a1
+            supplierId:
+              type: string
+            remainingSeats:
+              type: integer
+              minimum: 0
+            fitsParty:
+              type: boolean
+            adultPriceMinor: &a2
+              type: integer
+              description: integer minor units (VND exponent 0)
+            childPriceMinor: *a2
+            sourceRef:
+              type: string
+            itinerary:
+              type: array
+scopes:
+  - tour.inventory.read
+side_effect: read
+risk_level: R1
+idempotency:
+  required: false
+timeout_ms: 5000
+rate_limit:
+  per_minute: 120
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - destination
+status: mock
+live_writes_locked: true

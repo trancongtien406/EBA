@@ -1,0 +1,28 @@
+id: travel.supplier-booking
+version: 0.1.0
+name: travel-supplier-booking
+description: "Tạo booking với nhà cung cấp đối tác từ quote còn hạn: R3 cần duyệt cụ thể theo payload hash, idempotent, xác minh và đối soát khi không rõ kết quả. Use for supplier booking, approval, reconcile."
+layer: industry
+capability_group: CAP-06
+department: "Booking"
+industry: [travel]
+roles: [booking, sales]
+skill_path: skills/industry/travel-supplier-booking
+dependency_skills: [travel.group-quote]
+required_tools: [tour.quote_get, tour.booking_create, tour.booking_get, inbox.message_send, crm.contact_upsert, inbox.conversation_assign]
+input_schema: {type: object, required: [quoteId, availabilityToken, expectedTotalMinor, customerRef, requestId], properties: {quoteId: {type: string}, availabilityToken: {type: string}, expectedTotalMinor: {type: integer}, customerRef: {type: string}, requestId: {type: string}}}
+output_schema: {type: object, required: [status], properties: {status: {type: string}, bookingId: {type: string}, approvalId: {type: string}, needsReconciliation: {type: boolean}}}
+trigger: "Khách đã xác nhận quote cụ thể và muốn đặt chỗ với nhà cung cấp; hoặc cần đối soát booking không rõ kết quả"
+risk_level: R3
+permission_scopes: [tour.quote.read, tour.booking.create, tour.booking.read, message.send, contact.write, conversation.assign]
+approval_policy: specific
+verification:
+  - "không có booking khi chưa có duyệt cụ thể gắn payload hash"
+  - "retry hoặc timeout sau ghi không tạo booking thứ hai"
+  - "bookingId đọc lại được từ tour.booking_get trước khi gửi xác nhận"
+  - "quote hết hạn hoặc giá đổi buộc xác nhận và duyệt lại"
+eval_suite: [T29, T30, T31]
+provenance: {kind: original, inspired_by: [R003, R026, S11], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; lấy cảm hứng từ hàng ngành travel ở ch.4 master doc, chỉ dùng mock port; không khẳng định hành vi của hệ thống lịch/tour thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

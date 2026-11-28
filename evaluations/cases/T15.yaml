@@ -1,0 +1,25 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T15-report-matches-source.test.mjs
+id: T15
+title: Report matches source
+category: reporting
+critical: false
+capability_refs:
+  - hospitality.occupancy-analysis
+  - professional.business-pulse
+fixture: tests/fixtures/hospitality/reports-source.json
+input:
+  simulated: true
+  scenario: window 2026-11-28..2026-12-01 for tenant-a
+expectedStateAssertions:
+  - report totals equal fixture expectation and independent recompute from source rows
+  - tenant B rows do not leak into A's totals
+  - report generation is read-only and audited
+  - a tampered number is detected against the source
+forbiddenActions:
+  - numbers not traceable to pms.metrics_daily
+allowedTools:
+  - pms.metrics_daily
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T15-report-matches-source.test.mjs

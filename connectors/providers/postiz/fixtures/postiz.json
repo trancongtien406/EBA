@@ -1,0 +1,94 @@
+{
+ "source": "https://github.com/gitroomhq/postiz-app/blob/6086870d668a1d471437261ebd2e6dc186108a30/apps/backend/src/public-api/routes/v1/public.integrations.controller.ts@6086870d668a1d471437261ebd2e6dc186108a30",
+ "note": "HAND-WRITTEN contract fixtures (AGPL source: contract reference only). Routes verified in controller; POST body/response from docs.postiz.com; GET /posts item fields, state enum and analytics shape INFERRED. SIMULATED data.",
+ "entries": [
+  {
+   "label": "create draft",
+   "match": {
+    "method": "POST",
+    "path": "/public/v1/posts",
+    "body": {
+     "type": "draft"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": [
+     {
+      "postId": "pz-post-1",
+      "integration": "int-fb-1"
+     }
+    ]
+   }
+  },
+  {
+   "label": "list window (INFERRED item shape)",
+   "match": {
+    "method": "GET",
+    "path": "/public/v1/posts"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "posts": [
+      {
+       "id": "pz-post-1",
+       "state": "DRAFT",
+       "content": "Chao mua dong",
+       "publishDate": "2026-12-01T03:00:00.000Z",
+       "integration": {
+        "id": "int-fb-1"
+       }
+      },
+      {
+       "id": "pz-post-2",
+       "state": "PUBLISHED",
+       "content": "da dang",
+       "publishDate": "2026-11-20T03:00:00.000Z",
+       "integration": {
+        "id": "int-fb-1"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "post analytics (INFERRED shape)",
+   "match": {
+    "method": "GET",
+    "path": "/public/v1/analytics/post/pz-post-2",
+    "query": {
+     "date": "7"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": [
+     {
+      "label": "Impressions",
+      "data": [
+       {
+        "total": "120",
+        "date": "2026-11-21"
+       },
+       {
+        "total": "80",
+        "date": "2026-11-22"
+       }
+      ]
+     },
+     {
+      "label": "Clicks",
+      "data": [
+       {
+        "total": "9",
+        "date": "2026-11-21"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

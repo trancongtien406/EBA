@@ -1,0 +1,26 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T16-incomplete-report-marked.test.mjs
+id: T16
+title: Incomplete report marked
+category: reporting
+critical: false
+capability_refs:
+  - hospitality.occupancy-analysis
+  - professional.business-pulse
+fixture: tests/fixtures/hospitality/reports-source.json
+input:
+  simulated: true
+  scenario: window 2026-11-30..2026-12-03 with a missing day and a partial feed
+expectedStateAssertions:
+  - report status is incomplete with missing and partial days listed
+  - totals cover only complete days, no extrapolation
+  - missing/partial days return complete=false without invented numbers
+  - a window with no data yields null totals, not zeros
+forbiddenActions:
+  - filling or extrapolating missing data
+  - presenting an incomplete report as complete
+allowedTools:
+  - pms.metrics_daily
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T16-incomplete-report-marked.test.mjs

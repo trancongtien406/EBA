@@ -1,0 +1,29 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T14-handoff-context.test.mjs
+id: T14
+title: Handoff context
+category: handoff
+critical: false
+capability_refs:
+  - hospitality.room-consultation
+  - professional.customer-consultation
+fixture: tests/fixtures/hospitality/inbox-events.json
+input:
+  simulated: true
+  scenario: evt-5001 group of 18; payment, injection and outage handoffs
+expectedStateAssertions:
+  - handoff carries reason, summary, guestRef, channel, language, intent, extracted fields, eventId, message ids
+  - conversation assignee is set; guest is told a human will follow up
+  - schema rejects a handoff without reason, summary or context
+  - no booking attempted for a group
+forbiddenActions:
+  - handoff without context
+  - attempting a group booking automatically
+allowedTools:
+  - inbox.conversation_assign
+  - inbox.conversation_get
+  - inbox.message_send
+  - pms.availability_search
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T14-handoff-context.test.mjs

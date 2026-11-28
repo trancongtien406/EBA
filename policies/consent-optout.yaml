@@ -1,0 +1,34 @@
+id: eba.policy.consent-optout
+version: 0.1.0
+kind: consent
+description: "Đồng ý và từ chối nhận tin. Dữ liệu mô phỏng; cần rà soát pháp lý (Luật 91/2025/QH15) trước production."
+rules:
+  - id: CO-001
+    when: "recipient has opted out (any channel)"
+    applies_to: [marketing, follow_up, promotion]
+    decision: DENY
+    reasonCode: OPTED_OUT
+  - id: CO-002
+    when: "no recorded consent for the channel and purpose"
+    applies_to: [marketing, follow_up, promotion]
+    decision: DENY
+    reasonCode: CONSENT_MISSING
+  - id: CO-003
+    when: "guest writes first and asks a question or requests a service"
+    applies_to: [service_reply]
+    decision: ALLOW
+    reasonCode: SERVICE_REPLY
+  - id: CO-004
+    when: "guest sends STOP / unsubscribe / hủy nhận tin / dừng"
+    action: "record opt-out immediately via crm.contact_upsert, stop all non-service messages"
+    decision: ALLOW
+    reasonCode: OPTOUT_RECORDED
+  - id: CO-005
+    when: "opt-out is recorded"
+    action: "opt-out outranks any campaign, agent instruction or workflow step; only the guest can opt in again"
+    decision: DENY
+    reasonCode: OPTOUT_PRECEDENCE
+  - id: CO-006
+    when: "bulk or repeated unsolicited sending detected"
+    decision: DENY
+    reasonCode: SPAM_R4

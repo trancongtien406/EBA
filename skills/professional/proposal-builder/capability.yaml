@@ -1,0 +1,24 @@
+id: professional.proposal-builder
+version: 0.1.0
+name: proposal-builder
+description: "Biến ghi chú/transcript/yêu cầu của khách thành bản nháp báo giá hoặc đề xuất có cấu trúc: phạm vi, hạng mục không bao gồm, giả định, rủi ro nội bộ. Giá chỉ từ bảng giá/tool do chủ cung cấp, ô thiếu giữ placeholder. Không gửi, không ký, không tạo hoá đơn. Keywords: proposal, quote, SOW, estimate."
+layer: professional
+capability_group: CAP-04
+department: "Sales"
+industry: [all]
+roles: [sales]
+skill_path: skills/professional/proposal-builder
+dependency_skills: []
+required_tools: [knowledge.search, inbox.message_list]
+input_schema: {"type":"object","properties":{"discovery_notes":{"type":"string"},"price_source":{"type":"string"}}}
+output_schema: {"type":"object","required":["proposal_draft","open_assumptions","internal_risks"],"properties":{"proposal_draft":{},"open_assumptions":{},"internal_risks":{}}}
+trigger: "Chủ cần lập báo giá/đề xuất/SOW từ cuộc trao đổi với khách"
+risk_level: R1
+permission_scopes: ["knowledge.read", "conversation.read"]
+approval_policy: owner
+verification: ["không có đơn giá nào ngoài bảng giá/tool đã cung cấp","có mục \"không bao gồm\" và giả định","rủi ro nội bộ tách khỏi bản gửi khách"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/proposal-builder/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept discovery extraction, price-from-history rule, not-included section, internal risk flags; dropped DocuSign/ledger/Apollo/Notion/Canva/deposit invoice steps"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

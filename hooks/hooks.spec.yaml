@@ -1,0 +1,50 @@
+id: eba.hooks.spec
+version: 0.1.0
+kind: hooks-spec
+status: draft
+notes: >
+  Host-specific. Nothing here is enforced by this repo in V0.1 beyond the test harness.
+  Mapping to Claude Code, Codex and Cursor is unverified.
+decision_values: [ALLOW, DENY, REQUIRE_APPROVAL, DRY_RUN_ONLY]
+decision_fields: [decision, reasonCode, policyVersion, expiresAt]
+hooks:
+  - id: before_tool_call
+    purpose: 'Kiểm tra mọi lệnh gọi tool: tenant, danh tính, allowlist, scope, schema, ownership, budget, kill switch.'
+    inputs: [tool_id, tenant_id, actor, scope, payload, risk_level, idempotency_key]
+    decisions: [ALLOW, DENY, REQUIRE_APPROVAL, DRY_RUN_ONLY]
+  - id: before_send_message
+    purpose: 'Kiểm tra consent/opt-out và loại tin (dịch vụ hay marketing) trước khi gửi.'
+    inputs: [tenant_id, recipient, message_type, channel, consent_status, opted_out]
+    decisions: [ALLOW, DENY]
+  - id: before_publish_content
+    purpose: 'Yêu cầu duyệt cho mọi xuất bản; hash payload phải khớp bản nháp đã duyệt.'
+    inputs: [tenant_id, draft_id, canonical_payload, approval_id]
+    decisions: [REQUIRE_APPROVAL, ALLOW, DENY]
+  - id: before_create_booking
+    purpose: 'Kiểm tra quote còn hạn, khách đã xác nhận, có idempotency key.'
+    inputs: [tenant_id, quote_id, quote_expires_at, guest_confirmed, idempotency_key]
+    decisions: [ALLOW, DENY]
+  - id: before_change_price
+    purpose: 'Yêu cầu duyệt khi có chênh lệch giá hoặc phí/hoàn tiền.'
+    inputs: [tenant_id, preview, price_delta, fee, refund_amount, approval_id]
+    decisions: [REQUIRE_APPROVAL, ALLOW, DENY]
+  - id: after_tool_call
+    purpose: 'Ghi audit, kiểm tra kết quả, redact secrets và PII không cần thiết.'
+    inputs: [tool_id, tenant_id, result_digest, status, correlation_id]
+    decisions: [ALLOW, DENY]
+  - id: after_task_complete
+    purpose: 'Chạy xác minh trước khi hoàn tất, ghi tóm tắt và bằng chứng.'
+    inputs: [task_id, tenant_id, evidence, verification_result]
+    decisions: [ALLOW, DENY]
+  - id: on_task_failure
+    purpose: 'Phân loại lỗi, retry có giới hạn, chuyển giao con người.'
+    inputs: [task_id, error, attempt, tenant_id]
+    decisions: [ALLOW, DENY, DRY_RUN_ONLY]
+  - id: on_budget_exceeded
+    purpose: 'Dừng tác vụ khi vượt budget hoặc rate limit.'
+    inputs: [tenant_id, agent_id, budget, spent]
+    decisions: [DENY]
+  - id: on_policy_violation
+    purpose: 'Ghi sự cố, thông báo supervisor, có thể kích hoạt kill switch theo tenant/agent/tool.'
+    inputs: [tenant_id, actor, tool_id, reasonCode, policy_version]
+    decisions: [DENY]

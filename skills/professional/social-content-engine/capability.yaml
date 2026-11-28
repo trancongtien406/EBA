@@ -1,0 +1,24 @@
+id: professional.social-content-engine
+version: 0.1.0
+name: social-content-engine
+description: "Soạn bản nháp bài đăng mạng xã hội (Facebook, Zalo OA...) từ lịch nội dung, kiểm tra quyền sử dụng ảnh, tuyên bố, giá và ngày; chỉ tạo bản nháp, KHÔNG xuất bản. Dùng khi cần nội dung sẵn sàng chờ duyệt. Keywords: social post draft, caption, rights check."
+layer: professional
+capability_group: CAP-03
+department: "Marketing"
+industry: [all]
+roles: [marketing]
+skill_path: skills/professional/social-content-engine
+dependency_skills: []
+required_tools: [social.draft_create, social.post_status, knowledge.search]
+input_schema: {"type":"object","required":["brief"],"properties":{"brief":{"type":"string"},"channel":{"type":"string"}}}
+output_schema: {"type":"object","required":["drafts","checks"],"properties":{"drafts":{"type":"array"},"checks":{"type":"array"}}}
+trigger: "Cần soạn bài đăng/bản nháp cho Facebook, Zalo OA hoặc kênh mạng xã hội khác"
+risk_level: R2
+permission_scopes: [social.draft.write, social.read, knowledge.read]
+approval_policy: owner
+verification: ["mỗi bản nháp qua kiểm tra quyền ảnh, claim, giá, ngày","bản nháp được tạo qua social.draft_create với idempotency key","không có lệnh xuất bản nào được gọi"]
+eval_suite: [T09]
+provenance: {kind: adapted, inspired_by: [R003, R024], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/social-content-engine/SKILL.md", notes: "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. social-content-engine: giữ học giọng trước, lịch thường trực, duyệt lịch trước khi tạo, tái dùng, caption hook/lợi ích/CTA, chỉ stage không đăng; bỏ Canva/HubSpot/Mailchimp/Shopify (quota, slot ảnh); dùng social.draft_create. Chi tiết: docs/adapted-sources/kwp-core.md"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

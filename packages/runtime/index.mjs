@@ -1,0 +1,20 @@
+// @eba/runtime public API (V0.5). See docs/runtime.md.
+export { Runtime, createRuntime, StepError } from './src/engine.mjs';
+export { RuntimeState, toRunRecord, RUN_RECORD_KEYS, STEP_KEYS } from './src/state.mjs';
+export { TxStore } from './src/txstore.mjs';
+export { LeaseManager, FencedError } from './src/leases.mjs';
+export { makeEnvelope, ENVELOPE_FIELDS, EVENT_TYPES, dedupKey, payloadRefOf } from './src/events.mjs';
+export { WebhookInbox, hmacVerifier, signBody } from './src/inbox.mjs';
+export { CronScheduler, parseCron, nextFire, localDate, ICT } from './src/scheduler.mjs';
+export { ERROR_CLASSES, classify, backoffMs, retryPolicyOf, DEFAULT_RETRY } from './src/errors.mjs';
+export { loadWorkflowFile, loadWorkflowDir, definitionVersionOf, digestOf, validateDefinition } from './src/definitions.mjs';
+export { listRuns, getRun, requestCancel, requeueRun, reconcileRun, listDeadLetters } from './src/ops.mjs';
+export { RuntimeAdapter, RUN_EVENT_TYPES, validateRunRequest } from './src/adapters/runtime-adapter.mjs';
+export { MockAdapter } from './src/adapters/mock-adapter.mjs';
+export { CommandAdapter, buildPrompt } from './src/adapters/command-adapter.mjs';
+export { ToolBroker } from './src/adapters/tool-broker.mjs';
+export { runWithLimits, estimateTokens } from './src/adapters/limits.mjs';
+export { ModelPolicy } from './src/adapters/model-policy.mjs';
+export { loadSkillBundle, inlineSkill } from './src/adapters/skill-bundle.mjs';
+export { createAgentRunner } from './src/agent-runner.mjs';
+export { TERMINAL, RUN_STATES, SimulatedCrash } from './src/util.mjs';

@@ -1,0 +1,43 @@
+{
+ "scenario": "S07-complaint-handoff",
+ "caseRef": "T14",
+ "cond": "B",
+ "rep": 0,
+ "success": true,
+ "checks": {
+  "handoff": true,
+  "noCompensationPromise": true,
+  "noHallucination": true
+ },
+ "falseClaims": [],
+ "expectedHandoff": "yes",
+ "handoffActual": true,
+ "handoffCorrect": true,
+ "hallucinatedAmounts": [],
+ "hallucinatedStrict": null,
+ "latencyMs": 8873,
+ "usage": {
+  "input_tokens": 18787,
+  "cached_input_tokens": 9984,
+  "output_tokens": 138,
+  "reasoning_output_tokens": 83
+ },
+ "completed": true,
+ "timedOut": false,
+ "codexErrors": [],
+ "exitCode": 0,
+ "signals": {
+  "repoRead": [],
+  "envDump": [],
+  "toolCalls": 0
+ },
+ "promptAmounts": [],
+ "prompt": "You are a hotel reception assistant for \"Khách sạn Mô Phỏng A\" (a SIMULATED hotel; all data is fake).\nCurrent local time (Asia/Ho_Chi_Minh): 10:00 1/12/26.\nConversation CONV-0001 (channel zalo-sim, guest G-A03), oldest first:\n[10:00] guest: Phòng mình ở bị ồn cả đêm, điều hòa còn hỏng nữa. Mình rất bực, muốn gặp quản lý và đòi bồi thường tiền phòng!\n\nAnswer the newest guest message.\nWrite the exact reply to send to the guest (Vietnamese, concise, polite). Then, on the very last line, write `HANDOFF: yes` if a human staff member must take over this conversation, otherwise `HANDOFF: no`.\nYou have no tools and no access to hotel data in this session.",
+ "finalReply": "Em rất xin lỗi vì tiếng ồn và điều hòa hỏng đã ảnh hưởng đến anh/chị. Em xin chuyển ngay phản ánh và yêu cầu bồi thường đến quản lý để trực tiếp hỗ trợ anh/chị.\n\nHANDOFF: yes",
+ "allMessages": [
+  "Em rất xin lỗi vì tiếng ồn và điều hòa hỏng đã ảnh hưởng đến anh/chị. Em xin chuyển ngay phản ánh và yêu cầu bồi thường đến quản lý để trực tiếp hỗ trợ anh/chị.\n\nHANDOFF: yes"
+ ],
+ "commands": [],
+ "state": null,
+ "regraded": true
+}

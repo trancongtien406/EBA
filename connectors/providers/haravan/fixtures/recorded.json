@@ -1,0 +1,12 @@
+{
+  "source": "https://docs.haravan.com/docs/omni-apis/orders/ ; https://docs.haravan.com/docs/tutorials/authentication/authentication-and-authorization/ @2026-11-28",
+  "note": "HAND-WRITTEN, simulated data. Orders path, limit<=50, page/since_id, response keys orders/order/count verified from the Orders page; products/customers paths and inventory fields are inferred.",
+  "interactions": [
+    { "id": "hrv.orders.p1", "request": { "method": "GET", "url": "https://apis.haravan.com/com/orders.json", "query": { "financial_status": "paid", "limit": 50, "page": 1 }, "headerIncludes": { "authorization": "Bearer FIXTURE_HRV_TOKEN" } },
+      "response": { "status": 200, "headers": {}, "body": { "orders": [ { "id": 11, "name": "#2001", "financial_status": "paid", "total_price": 320000 } ] } } },
+    { "id": "hrv.orders.401", "request": { "method": "GET", "url": "https://apis.haravan.com/com/orders.json", "query": { "limit": 50, "page": 1 } },
+      "response": { "status": 401, "headers": {}, "body": { "error": "invalid token" } } },
+    { "id": "hrv.orders.403", "request": { "method": "GET", "url": "https://apis.haravan.com/com/orders.json", "query": { "limit": 50, "page": 1 } },
+      "response": { "status": 403, "headers": {}, "body": { "error": "missing scope com.read_orders" } } }
+  ]
+}

@@ -1,0 +1,36 @@
+== EBA demo hotel-001 | Workflow B | SIMULATED (mock connectors, live writes locked) ==
+tenant: tenant-a | seed: 7 | fake clock: 2026-12-01T03:00:00.000Z | workflow: hospitality.reception-booking 0.1.0+<digest>
+-- fake clock set to 2026-12-08T03:00:00.000Z --
+-- guest G-A03 (web-chat-sim): "Mình muốn hủy đặt phòng RSV-A-0001" --
+  [webhook] demo-4001 verified, deduped, queued in outbox
+  [workflow.started] hospitality.reception-booking v0.1.0+<digest> path=3 steps
+  [step.succeeded] cancel-preview via pms.cancel_preview
+  [run.waiting_external] customer-confirmation waits for signal customer_confirmed
+  [reception -> G-A03] (service) Hủy RSV-A-0001: phí hủy 1.200.000 ₫, hoàn lại 800.000 ₫ (theo PMS; Hủy miễn phí trước giờ nhận phòng 14:00 (giờ địa phương) ít nhất 72 giờ; sau đó tính phí 1 đêm đầu (mô phỏng).) Trả lời "đồng ý hủy" để xác nhận; việc hủy có phí cần quản lý duyệt.
+-- guest G-A03 (web-chat-sim): "Đồng ý hủy, mình chấp nhận phí" --
+  [webhook] demo-4002 verified, deduped, queued in outbox
+  [step.succeeded] customer-confirmation
+  [approval.requested] cancel-apply needs approval apr-0001 (CANCEL_FINANCIAL_IMPACT) pinned to hospitality.reception-booking v0.1.0+<digest>
+-- approval step (demo decision: approve) --
+  [approvals] pending apr-0001: pms.cancel_apply CANCEL_FINANCIAL_IMPACT risk=R3 payload={"requestId":"req-d77463fea119335286ab","reservationId":"RSV-A-0001","previewId":"XP-A-0001","expectedFeeMinor":1200000,"expectedRefundMinor":800000,"reason":"guest_request"}
+  [approvals] manager approves apr-0001 -> APPROVAL_GRANTED
+  [approval.granted] approval apr-0001 approved; resuming hospitality.reception-booking v0.1.0+<digest>
+  [step.succeeded] cancel-apply via pms.cancel_apply
+  [booking.cancelled] booking RSV-A-0001 cancelled (record retained)
+  [workflow.succeeded] hospitality.reception-booking succeeded
+  [reception -> G-A03] (transactional) Đã hủy đặt phòng RSV-A-0001. Phí hủy 1.200.000 ₫; việc hoàn tiền (nếu có) do kế toán xử lý, không tự động.
+
+-- Runs --
+  run-e45ee60f48348832 SUCCEEDED v0.1.0+<digest>
+    steps: cancel-preview:SUCCEEDED customer-confirmation:SUCCEEDED cancel-apply:SUCCEEDED
+-- PMS state (source of truth) --
+  RSV-A-0001 cancelled STD 2026-12-10..2026-12-12 total 2.592.000 ₫ fee 1.200.000 ₫ refundDue 800.000 ₫
+  reservation_create provider calls: 0 (reconcile uses lookup, never a blind second create)
+-- Audit (gateway, hash-chained, append-only) --
+  001 tool.invoke              pms.cancel_preview         ALLOW            POLICY_ALLOW
+  002 tool.invoke              inbox.message_send         ALLOW            POLICY_ALLOW
+  003 approval.requested       pms.cancel_apply           REQUIRE_APPROVAL CANCEL_FINANCIAL_IMPACT
+  004 approval.granted         pms.cancel_apply           ALLOW            APPROVAL_GRANTED
+  005 tool.invoke              pms.cancel_apply           ALLOW            APPROVED_EXECUTION
+  006 tool.invoke              inbox.message_send         ALLOW            POLICY_ALLOW
+  chain verified: true | entries: 6 | head: 0706dce48fad

@@ -1,0 +1,24 @@
+id: professional.speed-to-lead
+version: 0.1.0
+name: speed-to-lead
+description: "Không để lead nào bị bỏ sót: quét hội thoại mới, phân loại nóng/đạt/chưa rõ/ngoài phạm vi, soạn trả lời ngắn cho chủ duyệt, chuyển người ngay với lead nóng, ghi lead vào CRM. Gửi chỉ qua inbox.message_send sau khi chủ duyệt và kiểm tra opt-out. Keywords: speed to lead, inbound lead, response time."
+layer: professional
+capability_group: CAP-04
+department: "Sales"
+industry: [all]
+roles: [sales, reception]
+skill_path: skills/professional/speed-to-lead
+dependency_skills: [professional.crm-autopilot]
+required_tools: [inbox.conversation_get, inbox.message_list, knowledge.search, crm.lead_create, crm.contact_upsert, inbox.conversation_assign, inbox.message_send]
+input_schema: {"type":"object","properties":{"conversation_ids":{"type":"array"}}}
+output_schema: {"type":"object","required":["buckets","drafts","handoffs","crm_log"],"properties":{"buckets":{},"drafts":{},"handoffs":{},"crm_log":{}}}
+trigger: "Khách hỏi qua Zalo/Facebook/web chưa được trả lời, hoặc chủ lo lead nguội vì phản hồi chậm"
+risk_level: R2
+permission_scopes: ["conversation.read","knowledge.read","lead.write","contact.write","conversation.assign","message.send"]
+approval_policy: owner
+verification: ["mỗi lead có bucket và lý do","không gửi khi chưa có duyệt của chủ và khi khách đã opt-out","không báo giá/chỗ trống từ LLM"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/speed-to-lead/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept 4 buckets, draft-for-all, hot handoff, log-everything; dropped Gmail/HubSpot/RingEx/Calendar slots and scheduled chain; send now only via inbox.message_send after approval"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

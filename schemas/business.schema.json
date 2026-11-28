@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eba/business.schema.json",
+  "title": "Business Workspace config (businesses/<id>/business.yaml) — chapter 21.5",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id","industry","locale","timezone","packs","agent_profiles","connectors","policy_overrides","model_preference","budget","simulated"],
+  "properties": {
+    "id": {"type":"string","pattern":"^[a-z0-9-]+$"},
+    "industry": {"type":"string"},
+    "locale": {"enum":["vi","en"]},
+    "timezone": {"type":"string"},
+    "simulated": {"const": true, "description":"V0.1 workspaces hold fake data only"},
+    "packs": {"type":"array","minItems":1,"items":{"type":"string"}},
+    "agent_profiles": {"type":"array","minItems":1,"items":{"type":"object","required":["id","roles"],"properties":{"id":{"type":"string"},"roles":{"type":"array","items":{"type":"string"}}}}},
+    "connectors": {"type":"object","additionalProperties":{"type":"object","required":["transport"],"properties":{"transport":{"const":"mock"}}}},
+    "policy_overrides": {"type":"object","required":["auto_publish","auto_refund","verify_price","require_booking_confirmation"],"properties":{"auto_publish":{"const":false},"auto_refund":{"const":false},"verify_price":{"const":true},"require_booking_confirmation":{"const":true}}},
+    "model_preference": {"type":"object"},
+    "budget": {"type":"object"}
+  }
+}

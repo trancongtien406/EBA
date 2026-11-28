@@ -1,0 +1,10 @@
+{
+  "name": "@eba/runtime",
+  "version": "0.5.0",
+  "private": true,
+  "description": "EBA V0.5 Runtime (master doc M05/M06): event inbox/outbox, durable workflow runs, scheduler, runtime adapters. Local, JSONL-backed, no DB server, no network.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": { ".": "./index.mjs" },
+  "engines": { "node": ">=20" }
+}

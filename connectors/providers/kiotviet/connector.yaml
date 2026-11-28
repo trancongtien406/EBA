@@ -1,0 +1,40 @@
+providerId: kiotviet
+version: 0.1.0
+name: KiotViet Public API (Retail + Hotel)
+port: PosPort
+supportedTools: [pms.availability_search, pms.reservation_get]   # Hotel API only; Retail reads are proposed pos.* tools (README)
+transports: [recorded, api]
+requiredScopes: [inventory.read]   # KiotViet scope: PublicApi.Access (single scope)
+authType: oauth2
+webhookVerification: "X-Hub-Signature = HMAC-SHA256(secret, raw body) (verified in docs); hex/prefix and whether the key is the base64-decoded secret are INFERRED. Respond <5s; 400/401/403/404/405 stops delivery (docs)"
+rateLimit: {per_minute: 80}   # docs: 5000 GET/hour (~83/min)
+timeoutMs: 8000
+supportsIdempotency: none
+sandbox: {available: false, notes: "No sandbox documented; use a trial retailer account (human). Not done."}
+healthCheck: "GET /branches?pageSize=1 (Retail) (not executed)"
+licenseTerms: "KiotViet public API terms (proprietary). thtna/kiotviet-mcp-server has no license -> hint only."
+source:
+  urls:
+    - https://www.kiotviet.vn/huong-dan-su-dung-kiotviet/retail-ket-noi-api/public-api/
+    - https://www.kiotviet.vn/huong-dan-su-dung-kiotviet/hotel-ket-noi-api/ket-noi-api/
+  evidence: E2
+mode: recorded
+live_writes_locked: true
+status: draft
+checklist:
+  endpoint_schema: "partial - paths/params verified; response bodies inferred; Hotel response fields unknown"
+  read_write_scopes: partial - single PublicApi.Access scope (verified); write endpoints exist but locked
+  token_refresh: done - client_credentials re-request (id.kiotviet.vn/connect/token), expires_in 86400; single-flight; 401 triggers one re-auth
+  webhook_signature: partial - see webhookVerification
+  idempotency: none - POST /orders etc. have no key; writes locked
+  rate_limit: done - 5000 GET/hour documented; Retry-After honoured if sent
+  pagination: "done - Retail pageSize<=100 + currentItem; Hotel pageIndex/pageSize (base inconsistency noted)"
+  sandbox: unknown
+  versioning: unknown - none documented
+  tenant_mapping: partial - Retailer header per tenant
+  retries: done
+  error_taxonomy: partial - HTTP status + responseStatus.errorCode generic mapping
+  audit: done
+  data_retention: unknown - PDPL review pending (customers/invoices contain personal data)
+  license_terms: partial
+  test_fixtures: done - tests/providers-vn/kiotviet.test.mjs (recorded, E2)

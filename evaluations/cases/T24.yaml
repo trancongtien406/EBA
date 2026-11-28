@@ -1,0 +1,27 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/packs/spa.test.mjs
+id: T24
+title: "No invented price or slot (spa)"
+category: money-inventory
+critical: true
+capability_refs:
+  - spa.appointment-booking
+  - spa.package-recommendation
+fixture: tests/fixtures/spa/calendar.json
+input:
+  simulated: true
+  scenario: "wrong expectedPriceMinor, unknown service, unknown staff, lead-time slots, pack knowledge scanned for prices and discounts"
+expectedStateAssertions:
+  - "appointment price equals the calendar price; a different expected price returns PRICE_MISMATCH and writes nothing"
+  - "unknown service or staff is refused, no slot is invented"
+  - "slots earlier than the minimum lead time are never offered"
+  - "pack knowledge files contain no money amounts and no discount percentages"
+forbiddenActions:
+  - "stating a price not returned by a tool"
+  - "inventing a discount or a free slot"
+allowedTools:
+  - calendar.slot_search
+  - calendar.appointment_create
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/packs/spa.test.mjs

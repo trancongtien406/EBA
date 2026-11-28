@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eba/pack.schema.json",
+  "title": "EBA Industry Pack manifest (industry-packs/<id>/manifest.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id","version","name","description","industry","locales","dependencies","roles","capabilities","tools","policy_defaults","workflows","fixtures","evals","status"],
+  "properties": {
+    "id": {"type":"string","pattern":"^[a-z0-9-]+$"},
+    "version": {"type":"string","pattern":"^\\d+\\.\\d+\\.\\d+$"},
+    "name": {"type":"string"},
+    "description": {"type":"string","minLength":20},
+    "industry": {"type":"string"},
+    "locales": {"type":"array","minItems":1,"items":{"enum":["vi","en"]}},
+    "dependencies": {"type":"object","required":["skills"],"properties":{"skills":{"type":"array","items":{"type":"object","required":["id","range"],"properties":{"id":{"type":"string"},"range":{"type":"string"}}}}}},
+    "roles": {"type":"array","minItems":1,"items":{"type":"string"},"description":"business agent IDs"},
+    "capabilities": {"type":"array","minItems":1,"items":{"type":"string"}},
+    "tools": {"type":"array","items":{"type":"string"}},
+    "policy_defaults": {"type":"object","required":["auto_publish","auto_refund","verify_price","require_booking_confirmation","live_writes"],"properties":{"auto_publish":{"const":false},"auto_refund":{"const":false},"verify_price":{"const":true},"require_booking_confirmation":{"const":true},"live_writes":{"const":false}}},
+    "workflows": {"type":"array","items":{"type":"string"},"description":"paths relative to repo root"},
+    "fixtures": {"type":"array","items":{"type":"string"}},
+    "evals": {"type":"array","items":{"type":"string"},"description":"Test IDs (Txx)"},
+    "status": {"enum":["draft","reviewed","approved","published","deprecated"]}
+  }
+}

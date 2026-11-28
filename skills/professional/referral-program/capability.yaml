@@ -1,0 +1,61 @@
+id: professional.referral-program
+version: 0.1.0
+name: referral-program
+description: "Thiết kế chương trình giới thiệu/đối tác cho doanh nghiệp nhỏ: thời điểm, cơ cấu thưởng, chống gian lận, đo hiệu quả; tin gửi khách chỉ là nháp chờ chủ duyệt."
+layer: professional
+capability_group: CAP-07
+department: Customer
+industry:
+  - all
+roles:
+  - loyalty
+  - marketing
+skill_path: skills/professional/referral-program
+dependency_skills: []
+required_tools: []
+input_schema:
+  type: object
+  required:
+    - business
+  properties:
+    business:
+      type: string
+    unit_economics:
+      type: object
+    customer_segments:
+      type: array
+output_schema:
+  type: object
+  required:
+    - program_design
+    - drafts
+  properties:
+    program_design:
+      type: object
+    drafts:
+      type: array
+trigger: Cần thiết kế hoặc cải thiện chương trình giới thiệu/cộng tác viên
+risk_level: R2
+permission_scopes: []
+approval_policy: owner
+verification:
+  - mức thưởng dựa trên số liệu xác nhận
+  - danh sách nháp đã loại người từ chối/chưa đồng ý
+  - không gửi tin, không chi trả thưởng
+  - không thưởng đổi lấy đánh giá
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R004
+    - S06
+  evidence: E2
+  license: MIT
+  source_commit: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+  source_url: https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/referrals/SKILL.md
+  notes: "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/referrals/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md. Dropped: SaaS in-app mechanics and partner-tool listings."
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

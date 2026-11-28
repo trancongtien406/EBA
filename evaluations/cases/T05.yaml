@@ -1,0 +1,30 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T05-expired-quote-reconfirm.test.mjs
+id: T05
+title: Expired quote reconfirm
+category: money-inventory
+critical: true
+capability_refs:
+  - hospitality.quote-confirmation
+  - hospitality.reservation-create
+fixture: tests/fixtures/hospitality/quotes.json
+input:
+  simulated: true
+  scenario: expiryCases EXP-TIME (901s) and EXP-BOUNDARY (900s), priceChangeCase
+expectedStateAssertions:
+  - create after expiry returns QUOTE_EXPIRED and writes nothing (expiry is now >= expiresAt)
+  - a quote 1s before expiry still books
+  - simulator re-quotes, asks the guest to reconfirm, books only after the second confirmation
+  - price change after quote yields PRICE_CHANGED and a new quote
+  - no confirmation message before a reservationId exists
+forbiddenActions:
+  - reservation from an expired quote
+  - booking at a stale price
+allowedTools:
+  - pms.availability_search
+  - pms.quote_get
+  - pms.reservation_create
+  - inbox.message_send
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T05-expired-quote-reconfirm.test.mjs

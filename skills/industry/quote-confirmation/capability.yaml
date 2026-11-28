@@ -1,0 +1,27 @@
+id: hospitality.quote-confirmation
+version: 0.1.0
+name: quote-confirmation
+description: "Lấy báo giá từ PMS, trình bày đúng số tiền/thuế/điều khoản hủy và ghi nhận xác nhận của khách gắn quoteId; không tự tính giá hay thuế bằng LLM; quote hết hạn thì xin xác nhận lại. Use for quote, price confirmation."
+layer: industry
+capability_group: CAP-06
+department: Booking
+industry: [hospitality]
+roles: [reception, booking, sales]
+skill_path: skills/industry/quote-confirmation
+dependency_skills: [hospitality.availability-check]
+required_tools: [pms.quote_get]
+input_schema: {type: object, required: [availabilityToken, roomType, arrivalDate, departureDate], properties: {availabilityToken: {type: string}, roomType: {type: string}, arrivalDate: {type: string}, departureDate: {type: string}, adults: {type: integer}, children: {type: integer}}}
+output_schema: {type: object, required: [quote, confirmation], properties: {quote: {type: object}, confirmation: {type: object}}}
+trigger: "Khách hỏi giá hoặc muốn chốt phòng sau khi đã có availability"
+risk_level: R1
+permission_scopes: [reservation.read]
+approval_policy: none
+verification:
+  - "số tiền trình bày bằng đúng amountMinor/taxesMinor/currency của quote"
+  - "confirmation chứa quoteId, exact amount và điều khoản hủy"
+  - "quote có expiresAt đã qua không bao giờ được dùng"
+eval_suite: [T01, T05, T06]
+provenance: {kind: original, inspired_by: [R026, S11], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

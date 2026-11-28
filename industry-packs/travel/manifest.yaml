@@ -1,0 +1,62 @@
+id: travel
+version: 0.1.0
+name: EBA Travel Pack
+description: Gói ngành du lịch/lữ hành cho EBA V0.8 - lịch trình thông tin, báo giá từ dữ liệu nhà cung cấp, đặt dịch vụ đối tác (R3); dùng lại thư viện chuẩn, chạy trên tour mock.
+industry: travel
+locales: [vi, en]
+dependencies:
+  skills:
+    - {id: travel.itinerary-planning, range: ">=0.1.0 <0.2.0"}
+    - {id: travel.group-quote, range: ">=0.1.0 <0.2.0"}
+    - {id: travel.supplier-booking, range: ">=0.1.0 <0.2.0"}
+    - {id: meta.eba-router, range: ">=0.1.0 <0.2.0"}
+    - {id: professional.customer-consultation, range: ">=0.1.0 <0.2.0"}
+    - {id: professional.grow-pipeline, range: ">=0.1.0 <0.2.0"}
+    - {id: professional.lead-intelligence, range: ">=0.1.0 <0.2.0"}
+    - {id: foundation.market-research, range: ">=0.1.0 <0.2.0"}
+    - {id: professional.content-strategy, range: ">=0.1.0 <0.2.0"}
+    - {id: foundation.verification-before-completion, range: ">=0.1.0 <0.2.0"}
+roles: [research, sales, booking, reception, loyalty, marketing, manager, supervisor]
+capabilities:
+  - travel.itinerary-planning
+  - travel.group-quote
+  - travel.supplier-booking
+  - meta.eba-router
+  - professional.customer-consultation
+  - professional.grow-pipeline
+  - professional.lead-intelligence
+  - foundation.market-research
+  - professional.content-strategy
+  - foundation.verification-before-completion
+tools:
+  - tour.inventory_search
+  - tour.quote_get
+  - tour.booking_get
+  - tour.booking_create
+  - inbox.conversation_get
+  - inbox.message_send
+  - inbox.conversation_assign
+  - crm.contact_upsert
+  - crm.lead_create
+  - crm.lead_update_stage
+  - knowledge.search
+policy_defaults:
+  auto_publish: false
+  auto_refund: false
+  verify_price: true
+  require_booking_confirmation: true
+  live_writes: false
+workflows:
+  - workflows/travel-itinerary-quote.yaml
+  - workflows/travel-supplier-booking.yaml
+fixtures:
+  - tests/fixtures/travel/tour.json
+  - tests/fixtures/travel/guests.json
+evals:
+  - T27
+  - T28
+  - T29
+  - T30
+  - T31
+  - T32
+status: reviewed

@@ -1,0 +1,40 @@
+providerId: sapo
+version: 0.1.0
+name: Sapo Web API (commerce)
+port: CommercePort
+supportedTools: [crm.contact_upsert]   # PLACEHOLDER (locked, NOT_IMPLEMENTED): no commerce.* tools exist in connectors/manifests; real reads are proposed commerce.* (README)
+transports: [recorded, api]
+requiredScopes: [read_orders, read_products, read_customers]
+authType: api-key
+webhookVerification: "Sapo OAuth redirects are verified by HMAC-SHA256+Base64 over sorted params (docs). Webhook header name X-Sapo-Hmac-Sha256 is INFERRED"
+rateLimit: {per_minute: 120}   # EBA default; official limits not confirmed
+timeoutMs: 10000
+supportsIdempotency: none
+sandbox: {available: false, notes: "Sapo partner dev store may be requestable via developers.sapo.vn; not done."}
+healthCheck: "GET /admin/store.json (not executed)"
+licenseTerms: "Sapo API terms (proprietary). nguyennguyenit/Sapo-MCP is MIT: used only as a secondary reference of the official page; no code reused."
+source:
+  urls:
+    - https://support.sapo.vn/gioi-thieu-api
+    - https://github.com/nguyennguyenit/Sapo-MCP
+  evidence: E2
+mode: recorded
+live_writes_locked: true
+status: draft
+checklist:
+  endpoint_schema: "partial - orders/products/customers list paths+limit<=250+page/since_id (via MIT reference of official page)"
+  read_write_scopes: "done - read_/write_ scopes table; adapter needs read only"
+  token_refresh: "n/a - OAuth token is permanent; private app uses key/secret (Basic via header)"
+  webhook_signature: partial - header name inferred
+  idempotency: none
+  rate_limit: partial - 429 Retry-After honoured; official numbers unknown
+  pagination: done - limit/page
+  sandbox: unknown
+  versioning: unknown
+  tenant_mapping: partial - store subdomain per tenant
+  retries: done
+  error_taxonomy: partial - generic HTTP mapping
+  audit: done
+  data_retention: unknown - PDPL review pending
+  license_terms: partial
+  test_fixtures: done - tests/providers-vn/commerce.test.mjs (recorded, E2)

@@ -1,0 +1,31 @@
+# Workspace DEMO - dữ liệu hoàn toàn giả lập (simulated). Không có khách sạn, khách hàng hay giá thật.
+id: hotel-001
+industry: hospitality
+locale: vi
+timezone: Asia/Ho_Chi_Minh
+simulated: true
+packs:
+  - hospitality
+agent_profiles:
+  - {id: guest-facing, roles: [reception, booking, sales]}
+  - {id: growth, roles: [research, marketing, loyalty]}
+  - {id: management, roles: [manager, supervisor]}
+connectors:
+  pms: {transport: mock, ref: integrations/pms.mock.yaml, credentialRef: "env:HOTEL001_PMS_TOKEN"}
+  crm: {transport: mock, ref: integrations/crm.mock.yaml, credentialRef: "env:HOTEL001_CRM_TOKEN"}
+  inbox: {transport: mock, ref: integrations/inbox.mock.yaml, credentialRef: "env:HOTEL001_INBOX_TOKEN"}
+  social: {transport: mock, ref: integrations/social.mock.yaml, credentialRef: "env:HOTEL001_SOCIAL_TOKEN"}
+policy_overrides:
+  auto_publish: false
+  auto_refund: false
+  verify_price: true
+  require_booking_confirmation: true
+  live_writes: false
+model_preference:
+  default: "host-default"
+  note: "Chọn theo host; không ghim nhà cung cấp trong V0.1."
+budget:
+  currency: VND
+  agent_cost_daily_cap_minor: 0
+  note: "Mô phỏng: không có chi phí thật. Vượt ngân sách -> dừng và báo (T17)."
+  max_tool_calls_per_task: 50

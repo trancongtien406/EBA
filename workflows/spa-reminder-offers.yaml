@@ -1,0 +1,77 @@
+id: spa.reminder-offers
+version: 0.1.0
+name: "Workflow A - Nhắc lịch và gợi ý gói (spa/salon/nail)"
+# Ch.4 hàng Spa (A: nhắc lịch; B: gợi ý gói theo nhu cầu/ưu đãi). Mô phỏng; chạy khi người dùng yêu cầu, không có scheduler trong V0.8.
+mode: interactive
+trigger:
+  type: manual
+  description: "Owner/lễ tân yêu cầu nhắc lịch cho một ngày hoặc soạn gợi ý gói cho nhóm khách."
+steps:
+  - id: load-appointments
+    actor: loyalty
+    capability: spa.appointment-reminder
+    tool: calendar.appointment_list
+    description: "Đọc lịch confirmed trong cửa sổ nhắc; lịch cancelled bị loại."
+    approval: none
+    on_error: "Calendar lỗi -> không gửi dựa trên dữ liệu cũ, báo owner."
+  - id: consent-filter
+    actor: loyalty
+    capability: spa.appointment-reminder
+    description: "Kiểm tra consent/opt-out từng khách theo chính sách consent; opt-out hoặc thiếu dữ liệu -> skippedOptOut."
+    approval: none
+    on_error: "Thiếu dữ liệu consent -> coi là không được gửi."
+  - id: send-reminders
+    actor: loyalty
+    tool: inbox.message_send
+    description: "Gửi tin nhắc (purpose followup) với requestId theo dedup key reminder:<appointmentId>:<mốc>; kèm cách STOP."
+    approval: none
+    verify: "outbox ghi nhận đúng khách, không gửi cho opt-out, không gửi trùng."
+    on_error: "OPTED_OUT/CONSENT_MISSING -> bỏ qua; lỗi tạm thời -> retry một lần cùng requestId."
+  - id: record-stop
+    actor: loyalty
+    tool: crm.contact_upsert
+    description: "Khách trả lời STOP: ghi opt-out và dừng tin nhắc/chủ động về sau."
+    approval: none
+    verify: "contact consent=opted_out trong CRM."
+  - id: recommend-package
+    actor: sales
+    capability: spa.package-recommendation
+    tool: knowledge.search
+    description: "Gợi ý gói theo nhu cầu khách nêu; giá lấy từ calendar.slot_search, ưu đãi chỉ theo chính sách trong knowledge."
+    approval: none
+    on_error: "Thiếu chính sách -> không nêu ưu đãi, nhân viên xác nhận."
+  - id: capture-lead
+    actor: sales
+    capability: professional.grow-pipeline
+    tool: crm.lead_create
+    description: "Khách quan tâm gói và đồng ý để lại liên hệ: tạo lead."
+    approval: none
+    verify: "lead tồn tại trong CRM gắn contact đúng tenant."
+    on_error: "Lỗi CRM -> ghi nhận để reconcile."
+  - id: offer-plan-approval
+    actor: manager
+    description: "Gửi hàng loạt ưu đãi cho nhóm khách: owner duyệt kế hoạch (nhóm, số người, mẫu tin) trước khi gửi."
+    approval: owner
+    on_error: "Không duyệt -> không gửi."
+timeout:
+  step_default_seconds: 60
+  tool_call_seconds: 30
+  workflow_total_seconds: 3600
+  on_timeout: "Bước gửi: kiểm tra lịch sử hội thoại trước khi gửi lại."
+retry:
+  idempotency_key: "tenant + request_id (+ step id)"
+  backoff: {strategy: exponential, jitter: true, base_seconds: 2, max_seconds: 60}
+  by_error_class:
+    TRANSIENT: {action: retry, max_attempts: 2}
+    POLICY_DENIED: {action: stop, note: "opt-out/thiếu consent: dừng, không tìm kênh khác"}
+    UNKNOWN_OUTCOME: {action: reconcile, note: "kiểm tra lịch sử hội thoại trước khi gửi lại"}
+compensation:
+  principles: "Tin đã gửi không thu hồi được; sửa bằng tin đính chính. Không xóa audit."
+  by_step:
+    send-reminders: "Nhắc nhầm: gửi đính chính ngắn và ghi nhận."
+    capture-lead: "Lead sai: cập nhật stage, giữ lịch sử."
+verification:
+  - "nhắc lịch tôn trọng opt-out và consent (T22)"
+  - "giá và ưu đãi truy được về công cụ/chính sách, không bịa (T24)"
+  - "cô lập tenant giữa các cơ sở (T25)"
+status: reviewed

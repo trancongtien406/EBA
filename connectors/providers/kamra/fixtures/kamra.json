@@ -1,0 +1,484 @@
+{
+ "source": "https://github.com/Kamra-PMS/kamra-pms/blob/91e468a18cedf44c10b1e3467720f28cffd7f798/kamra/api.py@91e468a18cedf44c10b1e3467720f28cffd7f798",
+ "note": "HAND-WRITTEN from reading api.py/pricing.py/mcp_tools.py (response keys) and docs-site/api.md (envelope {message}). SIMULATED values (fake property, USD). NOT recorded from a live Kamra. property_locale.currency verified in localization/generic.py; HTTP error bodies not modelled.",
+ "entries": [
+  {
+   "label": "locale (USD simulated tenant)",
+   "match": {
+    "method": "GET",
+    "path": "/api/method/kamra.api.property_locale",
+    "query": {
+     "property": "Kamra Demo Palace"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "currency": "USD",
+      "currency_symbol": "$",
+      "locale": "en-US",
+      "tax_label": "Tax"
+     }
+    }
+   }
+  },
+  {
+   "label": "",
+   "match": {
+    "method": "GET",
+    "path": "/api/method/kamra.api.availability_calendar",
+    "query": {
+     "property": "Kamra Demo Palace",
+     "start_date": "2026-12-10",
+     "days": "2"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "start": "2026-12-10",
+      "days": 2,
+      "dates": [
+       "2026-12-10",
+       "2026-12-11"
+      ],
+      "room_types": [
+       {
+        "room_type": "Kamra Demo Palace-DLX",
+        "room_type_name": "Deluxe",
+        "total_rooms": 5,
+        "cells": [
+         {
+          "date": "2026-12-10",
+          "available": 3,
+          "rate": 120.5
+         },
+         {
+          "date": "2026-12-11",
+          "available": 2,
+          "rate": 120.5
+         }
+        ]
+       },
+       {
+        "room_type": "Kamra Demo Palace-STD",
+        "room_type_name": "Standard",
+        "total_rooms": 8,
+        "cells": [
+         {
+          "date": "2026-12-10",
+          "available": 6,
+          "rate": 80.0
+         },
+         {
+          "date": "2026-12-11",
+          "available": 6,
+          "rate": 80.0
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "label": "",
+   "match": {
+    "method": "GET",
+    "path": "/api/method/kamra.api.get_quote",
+    "query": {
+     "property": "Kamra Demo Palace",
+     "room_type": "DLX",
+     "check_in_date": "2026-12-10",
+     "check_out_date": "2026-12-12",
+     "adults": "2"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "nights": 2,
+      "currency": "USD",
+      "amount_before_tax": 241.0,
+      "tax_percent": 12.0,
+      "tax_amount": 28.92,
+      "amount_after_tax": 269.92,
+      "cancellation": {
+       "free_now": true,
+       "free_until": "2026-12-07",
+       "fee_basis": "First Night",
+       "fee_label": "the first night",
+       "non_refundable_season": null
+      },
+      "quote_version": 1
+     }
+    }
+   }
+  },
+  {
+   "label": "first create",
+   "match": {
+    "method": "POST",
+    "path": "/api/method/kamra.api.create_booking",
+    "body": {
+     "property": "Kamra Demo Palace",
+     "room_type": "DLX",
+     "idempotency_key": "eba:tenant-a:req-create-1"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "reservation": "RES-2026-00042",
+      "room": "Kamra Demo Palace-204",
+      "guest": "GST-0001",
+      "amount_after_tax": 269.92,
+      "discount": 0,
+      "status": "Confirmed"
+     }
+    }
+   },
+   "once": true
+  },
+  {
+   "label": "native replay of same idempotency_key",
+   "match": {
+    "method": "POST",
+    "path": "/api/method/kamra.api.create_booking",
+    "body": {
+     "property": "Kamra Demo Palace",
+     "room_type": "DLX",
+     "idempotency_key": "eba:tenant-a:req-create-1"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "reservation": "RES-2026-00042",
+      "room": "Kamra Demo Palace-204",
+      "guest": "GST-0001",
+      "amount_after_tax": 269.92,
+      "discount": 0,
+      "status": "Confirmed",
+      "idempotent_replay": 1
+     }
+    }
+   }
+  },
+  {
+   "label": "",
+   "match": {
+    "method": "GET",
+    "path": "/api/method/kamra.api.reservation_detail",
+    "query": {
+     "reservation": "RES-2026-00042"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "name": "RES-2026-00042",
+      "status": "Confirmed",
+      "check_in_date": "2026-12-10",
+      "check_out_date": "2026-12-12",
+      "room_type": "Kamra Demo Palace-DLX",
+      "amount_after_tax": 269.92,
+      "advance_paid": 0,
+      "money": {
+       "total": 269.92,
+       "paid": 0,
+       "due": 269.92
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "cancel_preview reads detail",
+   "match": {
+    "method": "GET",
+    "path": "/api/method/kamra.api.reservation_detail",
+    "query": {
+     "reservation": "RES-2026-00043"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "name": "RES-2026-00043",
+      "status": "Confirmed",
+      "check_in_date": "2026-12-20",
+      "check_out_date": "2026-12-22",
+      "room_type": "Kamra Demo Palace-DLX",
+      "amount_after_tax": 300.0,
+      "advance_paid": 200.0,
+      "money": {
+       "total": 300.0,
+       "paid": 200.0,
+       "due": 100.0
+      }
+     }
+    }
+   },
+   "once": true
+  },
+  {
+   "label": "",
+   "match": {
+    "method": "GET",
+    "path": "/api/method/kamra.api.cancellation_preview",
+    "query": {
+     "reservation": "RES-2026-00043"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "days_before_arrival": 3,
+      "free_cancel_days": 7,
+      "inside_window": true,
+      "fee_basis": "First Night",
+      "tier": null,
+      "estimated_fee": 100.0
+     }
+    }
+   }
+  },
+  {
+   "label": "",
+   "match": {
+    "method": "POST",
+    "path": "/api/method/kamra.api.cancel_reservation",
+    "body": {
+     "reservation": "RES-2026-00043"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "reservation": "RES-2026-00043",
+      "cancellation_number": "CXL-2026-00001",
+      "fee": 100.0,
+      "waived": false,
+      "credit_note_voucher": null
+     }
+    }
+   }
+  },
+  {
+   "label": "after cancel",
+   "match": {
+    "method": "GET",
+    "path": "/api/method/kamra.api.reservation_detail",
+    "query": {
+     "reservation": "RES-2026-00043"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "name": "RES-2026-00043",
+      "status": "Cancelled",
+      "check_in_date": "2026-12-20",
+      "check_out_date": "2026-12-22",
+      "room_type": "Kamra Demo Palace-DLX",
+      "amount_after_tax": 300.0,
+      "advance_paid": 200.0,
+      "money": {
+       "total": 300.0,
+       "paid": 200.0,
+       "due": 100.0
+      },
+      "cancellation": {
+       "number": "CXL-2026-00001",
+       "fee": 100.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "change_preview",
+   "match": {
+    "method": "GET",
+    "path": "/api/method/kamra.api.reservation_detail",
+    "query": {
+     "reservation": "RES-2026-00044"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "name": "RES-2026-00044",
+      "status": "Confirmed",
+      "check_in_date": "2026-12-10",
+      "check_out_date": "2026-12-12",
+      "room_type": "Kamra Demo Palace-DLX",
+      "amount_after_tax": 269.92,
+      "advance_paid": 0,
+      "money": {
+       "total": 269.92,
+       "paid": 0,
+       "due": 269.92
+      }
+     }
+    }
+   },
+   "once": true
+  },
+  {
+   "label": "change_apply snapshot",
+   "match": {
+    "method": "GET",
+    "path": "/api/method/kamra.api.reservation_detail",
+    "query": {
+     "reservation": "RES-2026-00044"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "name": "RES-2026-00044",
+      "status": "Confirmed",
+      "check_in_date": "2026-12-10",
+      "check_out_date": "2026-12-12",
+      "room_type": "Kamra Demo Palace-DLX",
+      "amount_after_tax": 269.92,
+      "advance_paid": 0,
+      "money": {
+       "total": 269.92,
+       "paid": 0,
+       "due": 269.92
+      }
+     }
+    }
+   },
+   "once": true
+  },
+  {
+   "label": "",
+   "match": {
+    "method": "GET",
+    "path": "/api/method/kamra.api.amend_stay_preview",
+    "query": {
+     "reservation": "RES-2026-00044",
+     "check_in_date": "2026-12-10",
+     "check_out_date": "2026-12-13"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "current_amount": 269.92,
+      "new_amount": 404.88,
+      "difference": 134.96,
+      "auto_price": true,
+      "reprices": true,
+      "needs_confirmation": true,
+      "nights": []
+     }
+    }
+   }
+  },
+  {
+   "label": "",
+   "match": {
+    "method": "POST",
+    "path": "/api/method/kamra.api.amend_stay",
+    "body": {
+     "reservation": "RES-2026-00044",
+     "check_in_date": "2026-12-10",
+     "check_out_date": "2026-12-13",
+     "confirm_price": 1
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "ok": true,
+      "nights": 3,
+      "previous_amount": 269.92,
+      "amount_after_tax": 404.88
+     }
+    }
+   }
+  },
+  {
+   "label": "after amend",
+   "match": {
+    "method": "GET",
+    "path": "/api/method/kamra.api.reservation_detail",
+    "query": {
+     "reservation": "RES-2026-00044"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "name": "RES-2026-00044",
+      "status": "Confirmed",
+      "check_in_date": "2026-12-10",
+      "check_out_date": "2026-12-13",
+      "room_type": "Kamra Demo Palace-DLX",
+      "amount_after_tax": 404.88,
+      "advance_paid": 0,
+      "money": {
+       "total": 404.88,
+       "paid": 0,
+       "due": 404.88
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "",
+   "match": {
+    "method": "GET",
+    "path": "/api/method/kamra.api.owner_briefing",
+    "query": {
+     "property": "Kamra Demo Palace",
+     "date": "2026-12-02"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "message": {
+      "date": "2026-12-02",
+      "occupancy_pct": 62.5,
+      "rooms_occupied": 5,
+      "rooms_total": 8,
+      "arrivals_today": 2,
+      "departures_today": 1,
+      "yesterday": {
+       "room_revenue": 1840.5,
+       "adr": 368.1,
+       "revpar": 230.06,
+       "night_audit": null,
+       "agent_minutes_saved": 12.0
+      },
+      "open_tickets": [],
+      "next_7_days_availability": []
+     }
+    }
+   }
+  }
+ ]
+}

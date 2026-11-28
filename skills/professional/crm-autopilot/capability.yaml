@@ -1,0 +1,24 @@
+id: professional.crm-autopilot
+version: 0.1.0
+name: crm-autopilot
+description: "Giữ CRM luôn cập nhật mà chủ khỏi nhập tay: ghi hoạt động từ hội thoại, tạo/cập nhật contact và lead, hàng đợi bước tiếp theo, nháp follow-up cho deal im lặng, rà soát trùng lặp. Đổi giai đoạn chỉ đề xuất, chủ duyệt. Không xoá. Keywords: CRM, pipeline hygiene, follow-up."
+layer: professional
+capability_group: CAP-04
+department: "Sales"
+industry: [all]
+roles: [sales]
+skill_path: skills/professional/crm-autopilot
+dependency_skills: []
+required_tools: [inbox.conversation_get, inbox.message_list, crm.contact_upsert, crm.lead_create, crm.lead_update_stage]
+input_schema: {"type":"object","properties":{"conversation_ids":{"type":"array"},"mode":{"type":"string"}}}
+output_schema: {"type":"object","required":["activity_log","proposed_changes","next_step_queue"],"properties":{"activity_log":{},"proposed_changes":{},"next_step_queue":{}}}
+trigger: "Chủ muốn ghi/cập nhật CRM từ hội thoại, tìm lead im lặng, dọn dữ liệu trùng"
+risk_level: R2
+permission_scopes: ["conversation.read","contact.write","lead.write"]
+approval_policy: owner
+verification: ["mọi ghi CRM có mô tả và được duyệt trước khi đổi giai đoạn","không xoá, không tự tạo deal","mốc thời gian theo sự kiện thật"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/crm-autopilot/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept 4 modes (log/standing/follow-up/hygiene), contact resolution order, propose-not-write for stage; dropped HubSpot/Salesforce/Zoom/RingEx specifics and spreadsheet-CRM builder"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

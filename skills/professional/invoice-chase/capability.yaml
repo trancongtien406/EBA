@@ -1,0 +1,24 @@
+id: professional.invoice-chase
+version: 0.1.0
+name: invoice-chase
+description: "Soạn nháp nhắc công nợ quá hạn theo lịch sử thanh toán của từng khách (nhẹ nhàng/cứng rắn) từ dữ liệu công nợ do host/kế toán cung cấp (ví dụ MISA/Excel); chưa có tool kế toán EBA. Không tự gửi, chủ duyệt và tự gửi; không thu tiền. Keywords: invoice chase, collections, AR aging."
+layer: professional
+capability_group: CAP-08
+department: "Finance"
+industry: [all]
+roles: [manager]
+skill_path: skills/professional/invoice-chase
+dependency_skills: []
+required_tools: []
+input_schema: {"type":"object","properties":{"ar_aging":{"type":"array"}}}
+output_schema: {"type":"object","required":["summary_table","reminder_drafts","flags"],"properties":{"summary_table":{},"reminder_drafts":{},"flags":{}}}
+trigger: "Chủ hỏi ai còn nợ, cần nhắc công nợ quá hạn"
+risk_level: R1
+permission_scopes: []
+approval_policy: owner
+verification: ["không có số tiền nào ngoài dữ liệu công nợ đã cung cấp","khách có thanh toán gần đây được gắn \"có thể đã trả — kiểm tra\"","không có nháp nào được gửi tự động"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/invoice-chase/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept tone scoring, one-email-per-customer, possibly-paid check, no-send gate; dropped ledger/PayPal/Stripe/Airwallex/mail connectors; collections = drafts only"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

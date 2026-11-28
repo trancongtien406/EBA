@@ -1,0 +1,27 @@
+id: hospitality.occupancy-analysis
+version: 0.1.0
+name: occupancy-analysis
+description: "Báo cáo công suất phòng (occupancy) và doanh thu từ pms.metrics_daily theo múi giờ Asia/Ho_Chi_Minh; thiếu dữ liệu thì đánh dấu incomplete, bất thường kèm evidence. Use for occupancy report, revenue analysis, daily report."
+layer: industry
+capability_group: CAP-14
+department: Management
+industry: [hospitality]
+roles: [manager]
+skill_path: skills/industry/occupancy-analysis
+dependency_skills: []
+required_tools: [pms.metrics_daily]
+input_schema: {type: object, required: [periodStart, periodEnd], properties: {periodStart: {type: string, format: date}, periodEnd: {type: string, format: date}, propertyId: {type: string}}}
+output_schema: {type: object, required: [status, metrics], properties: {status: {enum: [complete, incomplete]}, metrics: {type: object}, anomalies: {type: array}, missingDates: {type: array}}}
+trigger: "Cần báo cáo occupancy/revenue theo ngày, tuần hoặc kỳ chỉ định"
+risk_level: R1
+permission_scopes: [metrics.read]
+approval_policy: none
+verification:
+  - "mọi con số trong báo cáo khớp pms.metrics_daily"
+  - "ngày thiếu dữ liệu được liệt kê và status là incomplete"
+  - "mỗi bất thường có evidence trỏ tới ngày và giá trị nguồn"
+eval_suite: [T15, T16]
+provenance: {kind: original, inspired_by: [R026, S11], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

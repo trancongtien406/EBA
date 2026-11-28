@@ -1,0 +1,27 @@
+id: hospitality.availability-check
+version: 0.1.0
+name: availability-check
+description: "Kiểm tra phòng trống theo ngày đến/ngày đi, số người lớn/trẻ em và loại phòng qua PMS; không bịa phòng, khi hết phòng chỉ đưa phương án do PMS trả về. Use for availability check, room inventory lookup."
+layer: industry
+capability_group: CAP-06
+department: Booking
+industry: [hospitality]
+roles: [reception, booking, sales]
+skill_path: skills/industry/availability-check
+dependency_skills: []
+required_tools: [pms.availability_search]
+input_schema: {type: object, required: [arrivalDate, departureDate, adults], properties: {arrivalDate: {type: string, format: date}, departureDate: {type: string, format: date}, adults: {type: integer, minimum: 1}, children: {type: integer, minimum: 0}, roomType: {type: string}}}
+output_schema: {type: object, required: [status, options], properties: {status: {enum: [available, sold_out, invalid_request, incomplete]}, options: {type: array}, availabilityToken: {type: string}}}
+trigger: "Cần xác nhận còn phòng cho một khoảng ngày cụ thể"
+risk_level: R1
+permission_scopes: [reservation.read]
+approval_policy: none
+verification:
+  - "departureDate > arrivalDate trước khi gọi tool"
+  - "mọi phương án trả về có trong kết quả pms.availability_search"
+  - "kết quả hết phòng không bị diễn đạt thành còn phòng"
+eval_suite: [T02]
+provenance: {kind: original, inspired_by: [R026, S11], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

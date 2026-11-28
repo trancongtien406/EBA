@@ -1,0 +1,39 @@
+providerId: misa
+version: 0.1.0
+name: MISA developer APIs (accounting, read-only) - DRAFT SHELL
+port: AccountingPort
+supportedTools: [crm.contact_upsert]   # PLACEHOLDER (NOT_IMPLEMENTED): no accounting.* tools exist; proposed accounting.invoice_list / voucher_list (README)
+transports: [recorded]
+requiredScopes: []
+authType: partner-approval
+webhookVerification: none
+rateLimit: {per_minute: 30}   # placeholder
+timeoutMs: 15000
+supportsIdempotency: none
+sandbox: {available: false, notes: "Requires MISA partner registration; endpoints/credentials unknown."}
+healthCheck: "unknown"
+licenseTerms: "MISA developer/partner terms (proprietary); not reviewed."
+source:
+  urls:
+    - https://developer.misa.vn/
+  evidence: E1
+mode: recorded
+live_writes_locked: true
+status: draft
+checklist:
+  endpoint_schema: "unknown - developer portal is JS-rendered and unreadable; adapter paths are config placeholders"
+  read_write_scopes: unknown
+  token_refresh: unknown - app_id/access_code token flow only RECALLED
+  webhook_signature: unknown
+  idempotency: unknown
+  rate_limit: unknown
+  pagination: unknown
+  sandbox: unknown
+  versioning: unknown
+  tenant_mapping: unknown - org company code concept recalled
+  retries: partial - generic
+  error_taxonomy: unknown
+  audit: done
+  data_retention: unknown - PDPL review pending (financial + personal data)
+  license_terms: unknown
+  test_fixtures: partial - placeholder-shape fixture, NOT from docs

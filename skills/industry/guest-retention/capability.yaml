@@ -1,0 +1,27 @@
+id: hospitality.guest-retention
+version: 0.1.0
+name: guest-retention
+description: "Chăm sóc khách cũ: phân nhóm, nhắc quay lại, ưu đãi theo chính sách; kiểm tra opt-out và consent trước mọi tin nhắn chủ động. Use for guest retention, loyalty, win-back, follow-up."
+layer: industry
+capability_group: CAP-07
+department: Loyalty
+industry: [hospitality]
+roles: [loyalty, sales]
+skill_path: skills/industry/guest-retention
+dependency_skills: []
+required_tools: [crm.contact_upsert, crm.lead_update_stage, inbox.message_send, knowledge.search]
+input_schema: {type: object, required: [segmentGoal], properties: {segmentGoal: {type: string}, contactRefs: {type: array}, offerPolicyRef: {type: string}}}
+output_schema: {type: object, required: [segments, sendPlan], properties: {segments: {type: array}, sendPlan: {type: array}, skippedOptOut: {type: array}}}
+trigger: "Cần follow-up, nhắc tái sử dụng dịch vụ hoặc gửi ưu đãi cho khách cũ"
+risk_level: R2
+permission_scopes: [crm.write, message.send, knowledge.read]
+approval_policy: none
+verification:
+  - "mỗi tin gửi đi có consent hợp lệ và không opt-out"
+  - "ưu đãi trích từ knowledge.search, không tự đặt giá"
+  - "liên hệ opt-out nằm trong skippedOptOut, không được gửi"
+eval_suite: [T18]
+provenance: {kind: original, inspired_by: [R026, S11, R003], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

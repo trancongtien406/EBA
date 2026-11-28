@@ -1,0 +1,66 @@
+# SIMULATED mock tool manifest (V0.1). live_writes_locked: true. Generated once; edit by hand afterwards.
+id: pms.cancel_preview
+version: 0.1.0
+transport: mock
+provider: mock-pms
+port: PmsPort
+method: previewCancel
+description: "Preview a cancellation: fee, refund due, terms. No state change."
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    required:
+      - reservationId
+    properties:
+      reservationId:
+        type: string
+  output:
+    type: object
+    required:
+      - previewId
+      - feeMinor
+      - refundMinor
+      - currency
+    properties:
+      previewId:
+        type: string
+      reservationId:
+        type: string
+      feeMinor: &a1
+        type: integer
+        description: integer minor units (VND exponent 0)
+      refundMinor: *a1
+      currency:
+        type: string
+        pattern: ^[A-Z]{3}$
+        description: ISO 4217
+      policyVersion:
+        type: string
+      terms:
+        type: string
+      expiresAt:
+        type: string
+scopes:
+  - reservation.read
+side_effect: read
+risk_level: R1
+idempotency:
+  required: false
+timeout_ms: 5000
+rate_limit:
+  per_minute: 120
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - reservationId
+status: mock
+live_writes_locked: true

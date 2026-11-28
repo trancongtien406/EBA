@@ -1,0 +1,24 @@
+id: professional.reactivate
+version: 0.1.0
+name: reactivate
+description: "Chiến dịch chăm lại khách đã im lặng: tìm khách trễ hơn nhịp mua của chính họ, xếp theo giá trị, soạn chuỗi 3 tin (tin đầu không chào bán), dừng khi có phàn nàn/phản hồi. Chỉ nháp, không gửi hàng loạt; khách opt-out bị loại. Keywords: reactivation, win-back, churn."
+layer: professional
+capability_group: CAP-07
+department: "Loyalty"
+industry: [all]
+roles: [loyalty]
+skill_path: skills/professional/reactivate
+dependency_skills: [professional.review-reputation, professional.crm-autopilot]
+required_tools: [inbox.conversation_get, inbox.message_list, knowledge.search, crm.contact_upsert]
+input_schema: {"type":"object","properties":{"customer_history":{"type":"array"}}}
+output_schema: {"type":"object","required":["quiet_customers","message_drafts","stop_rules"],"properties":{"quiet_customers":{},"message_drafts":{},"stop_rules":{}}}
+trigger: "Chủ hỏi khách cũ nào đã lâu không quay lại, muốn kéo khách về"
+risk_level: R2
+permission_scopes: ["conversation.read","knowledge.read","contact.write"]
+approval_policy: owner
+verification: ["khách opt-out bị loại khỏi danh sách","ưu đãi chỉ gồm điều chủ đã xác nhận","không tin nào được gửi tự động"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/reactivate/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept own-rhythm gap, rank by value, no-pitch first touch, stop on complaint/reply, offer confirmed by owner; dropped Shopify/Stripe/Mailchimp/Zoho and chain mechanics; no bulk send"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

@@ -1,0 +1,64 @@
+id: professional.outreach-compliance-email
+version: 0.1.0
+name: outreach-compliance-email
+description: Soạn bản nháp email/tin nhắn tiếp cận theo nguyên tắc tuân thủ chặt (đồng ý, từ chối, không hàng loạt); mặc định từ chối khi thiếu đồng ý; mọi lần gửi cần chủ duyệt.
+layer: professional
+capability_group: CAP-04
+department: Sales
+industry:
+  - all
+roles:
+  - sales
+  - marketing
+skill_path: skills/professional/outreach-compliance-email
+dependency_skills: []
+required_tools:
+  - knowledge.search
+input_schema:
+  type: object
+  required:
+    - recipients
+    - purpose
+  properties:
+    recipients:
+      type: array
+    purpose:
+      type: string
+    consent_evidence:
+      type: array
+output_schema:
+  type: object
+  required:
+    - drafts
+    - excluded
+  properties:
+    drafts:
+      type: array
+    excluded:
+      type: array
+trigger: Cần soạn email/tin nhắn tiếp cận khách hoặc lead và kiểm tra tuân thủ trước khi gửi
+risk_level: R2
+permission_scopes:
+  - knowledge.read
+approval_policy: owner
+verification:
+  - người từ chối/thiếu đồng ý bị loại với lý do
+  - mỗi bản nháp có thông tin đơn vị gửi và cách từ chối
+  - không có lời gọi công cụ gửi tin
+  - ghi rõ cần chủ duyệt
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R004
+    - S06
+  evidence: E2
+  license: MIT
+  source_commit: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+  source_url: https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/cold-email/SKILL.md
+  notes: "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/cold-email/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md. Stricter than source: no cold sending without consent (policies/consent-optout.yaml); dropped sending-tool/domain-warmup promotion and LinkedIn automation (ToS risk)."
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

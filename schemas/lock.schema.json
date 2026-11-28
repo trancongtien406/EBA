@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eba/lock.schema.json",
+  "title": "EBA workspace lockfile (.eba/lock.json) — V0.2 CLI, chapter 21.3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lockVersion", "generator", "packs", "capabilities", "tools"],
+  "properties": {
+    "lockVersion": {"const": 1},
+    "generator": {"type": "string"},
+    "packs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version", "digest", "capabilities", "tools"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+          "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+          "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "capabilities": {"type": "array", "items": {"type": "string"}},
+          "tools": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version", "digest", "status", "license"],
+        "properties": {
+          "id": {"type": "string"},
+          "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+          "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "status": {"enum": ["reviewed", "approved", "published"]},
+          "license": {"type": "string", "minLength": 1},
+          "skill_path": {"type": "string"}
+        }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version", "digest"],
+        "properties": {
+          "id": {"type": "string"},
+          "version": {"type": "string"},
+          "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "transport": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+Duonghn257__zalo_mcp|1f10d7c3588f2db23cb9d029c91640e8bf17f338|none-found
+HubSpot__agent-cli-skills|b310eb544776345b512163e1db99badf712068d0|                                 Apache License             
+Kamra-PMS__kamra-pms|91e468a18cedf44c10b1e3467720f28cffd7f798|                                  Apache License            
+NousResearch__hermes-agent|29bbd2d97b8e5bcda44d7e02ee2239a93afd5e58|none-found
+StacklokLabs__skills-mcp|4d7e2309c086f6d61048f125c79daa8b80fca3e8|none-found
+affaan-m__ECC|4adeee6732a12d1540f49a4d50a38ce8c97f9a53|MIT License  Copyright (c) 2026 Affaan Mustafa 
+agentscope-ai__AgentTeams|92d2adcf79756e734d44724f142107613f1246be|                                 Apache License             
+agentskills__agentskills|83021e2be457a9b6679148719c1f6074f0ad975e|                                  Apache License            
+aiecosvietnam__aiecos-social-crm|dba1bdb09dd8b65618fe1ce86153b371075099bb|MIT License  Copyright (c) 2026 AIECOS 
+anthropics__knowledge-work-plugins|5e504ae11498f2b8daa30d86b7dab97b2ecd8092|                                  Apache License            
+anthropics__skills|e4bb5d960d87126ff3b3a8af1a104b7db67560ba|none-found
+astDeniss__business-skills|208245b7066f1101b09fbfd728a53717a47837d4|none-found
+boringmarketer__boring-marketing-skills|bd5aaedab44368d76326d98d488697158b886679|MIT License  Copyright (c) 2026 Boring Marketing, LLC 
+calcom__cal-mcp|b0e6bf95b6de90c064b24824a4e73039d83bfc3b|none-found
+chatwoot__chatwoot|bbc5c8a169fb9d5195e4f1f0e217ef08029d0e43|none-found
+cisco-ai-defense__skill-scanner|c558c421157c546ec417cf23778ce81a3a8f35fd|Apache License Version 2.0, January 2004 http://www.apache.o
+coreyhaines31__marketingskills|2bf95edb4ebd37198ab7fd18b99ba95c2145ec64|MIT License  Copyright (c) 2025 Corey Haines 
+erphq__business-bench|b6e3b15c80b6f6cf11b7a35f10455e694145efe0|MIT License  Copyright (c) 2026 business-bench contributors 
+erphq__skills|eaa34a70a3bcd8a82aad118d10fbb084cdc1363a|MIT License  Copyright (c) 2026 ERP•AI 
+firecrawl__firecrawl-mcp-server|a2d9cef4e12f8192052405435e390ad1573851e1|MIT License  Copyright (c) 2025 vrknetha 
+garrytan__gstack|36a8ae067ca30f2623d6d6146d390d5190720834|MIT License  Copyright (c) 2026 Garry Tan 
+gitroomhq__postiz-agent|b4f8a1133b9b452e856251b38240612451657855|GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 200
+gitroomhq__postiz-app|6086870d668a1d471437261ebd2e6dc186108a30|                    GNU AFFERO GENERAL PUBLIC LICENSE       
+googleworkspace__cli|8e945eed02a8230af122ec6247cc218d28c1f1ce|                                  Apache License            
+larksuite__cli|c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2|MIT License  Copyright (c) 2026 Lark Technologies Pte. Ltd. 
+msitarzewski__agency-agents|8ae6164602c95ca78828b148b9052460ee426885|MIT License  Copyright (c) 2025 AgentLand Contributors 
+nguyennguyenit__Sapo-MCP|65a7af8c3b1d5fd2702d834d17fb848a9e239da5|MIT License  Copyright (c) 2026 Plateau Nguyen 
+obra__superpowers|22f0b463e7a5e579904dd6211a520321035526f7|MIT License  Copyright (c) 2025 Jesse Vincent 
+openclaw__openclaw|89ed0f799417b7b1bb8dc2fbe5e46f6461e7c6b5|MIT License  Copyright (c) 2026 OpenClaw Foundation 
+paperclipai__paperclip|9c1fd24642b7a3315070a123dd5f5a2696995d24|none-found
+promptfoo__promptfoo|8304fbf1967a46b337b571c325abb10cc17565cd|Copyright (c) Promptfoo 2025  Permission is hereby granted, 
+snyk__agent-scan|647bc879e0533318d5d527fdb8aceee743abccac|                                 Apache License             
+stacklok__toolhive-registry-server|8b7067bdb43bfb722cae5b39493fe908eb78de41|                                 Apache License             
+stacklok__toolhive|a7c83e286d9293e965744632062aaa5d1f5e9992|                                 Apache License             
+stardustai__stardust-skills|99d9090a576211d738154ae57f23bfb99b521db4|MIT License  Copyright (c) 2026 Derek 
+temporalio__sdk-typescript|8447c6928c773072a94d5f206a34465e3d9ea7df|none-found
+thtna__kiotviet-mcp-server|13958a7926ad92d0d1d2f148257d5750e67e23d9|none-found
+twentyhq__twenty|037adf06b6d4e2051fc6a4ebedc22193efbe0df9|none-found
+xianglouw__ecom-agent-skills|e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e|MIT License  Copyright (c) 2026 xianglouw 
+zalodesk__zalodesk-mcp|a000a46aef93856cbf6048907e5003861b80476f|MIT License  Copyright (c) 2026 ZaloDesk 
+zapier__AutomationBench|4a8e1061254004d9dac807054eed33fad7d1ff14|MIT License  Copyright (c) 2026 Zapier, Inc. 

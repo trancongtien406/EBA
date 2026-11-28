@@ -1,0 +1,2361 @@
+{
+  "_generated": "by scripts/build-registry.mjs — do not edit",
+  "skills": [
+    {
+      "id": "foundation.market-research",
+      "version": "0.1.0",
+      "name": "market-research",
+      "layer": "foundation",
+      "capability_group": "CAP-01",
+      "department": "Research",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "research",
+        "marketing"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/foundation/market-research",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R001",
+          "R027"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "source_url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/market-research/SKILL.md",
+        "notes": "Adapted (MIT, (c) 2026 Affaan Mustafa) from ECC skills/market-research/SKILL.md plus skills/research-ops/SKILL.md @ pinned SHA; translated to Vietnamese, condensed, EBA guardrails added (tool-sourced internal numbers, untrusted web content, R0). Dropped firecrawl MCP, investor/fund mode, ECC skill-stack references."
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:add416e8fffc7286f140c3f4cd8e7b8275f047c6a13f4be7a618e87688aec31c"
+    },
+    {
+      "id": "foundation.task-planning",
+      "version": "0.1.0",
+      "name": "task-planning",
+      "layer": "foundation",
+      "capability_group": "CAP-15",
+      "department": "Governance",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "orchestrator",
+        "manager",
+        "supervisor",
+        "research"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/foundation/task-planning",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R008"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "source_url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md",
+        "notes": "Adapted (MIT, (c) 2025 Jesse Vincent) from superpowers skills/writing-plans/SKILL.md plus brainstorming and executing-plans @ pinned SHA; retargeted from code plans to business task plans: Interfaces/Global Constraints/self-review kept as concepts; TDD, git commit, worktree and subagent steps dropped; R-levels and read-back checkpoints added."
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:788c0e1dc870f217c5684aedf6e744642d6f76bf662129540c989789e0ebb8ac"
+    },
+    {
+      "id": "foundation.verification-before-completion",
+      "version": "0.1.0",
+      "name": "verification-before-completion",
+      "layer": "foundation",
+      "capability_group": "CAP-15",
+      "department": "Governance",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "orchestrator",
+        "qa",
+        "manager",
+        "supervisor",
+        "booking",
+        "reception"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/foundation/verification-before-completion",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R008",
+          "R001"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "source_url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md",
+        "notes": "Adapted (MIT, (c) 2025 Jesse Vincent) from superpowers verification-before-completion @ pinned SHA, plus affaan-m/ECC skills/verification-loop and eval-harness (MIT, (c) 2026 Affaan Mustafa) at 4adeee67; iron law, gate function, claim-vs-evidence table kept; code build/lint phases replaced by system-state read-back and R-level checks."
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:cca834d17d02e0a01bb08e586ff77b81a91a5b7af56192d6399a85a07b985f30"
+    },
+    {
+      "id": "hospitality.availability-check",
+      "version": "0.1.0",
+      "name": "availability-check",
+      "layer": "industry",
+      "capability_group": "CAP-06",
+      "department": "Booking",
+      "industry": [
+        "hospitality"
+      ],
+      "roles": [
+        "reception",
+        "booking",
+        "sales"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/industry/availability-check",
+      "dependency_skills": [],
+      "required_tools": [
+        "pms.availability_search"
+      ],
+      "eval_suite": [
+        "T02"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R026",
+          "S11"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:5b0bdacb0b5b616740f364b0b269b96061a9847e5f0230c637a7e7cfc430d242"
+    },
+    {
+      "id": "hospitality.guest-retention",
+      "version": "0.1.0",
+      "name": "guest-retention",
+      "layer": "industry",
+      "capability_group": "CAP-07",
+      "department": "Loyalty",
+      "industry": [
+        "hospitality"
+      ],
+      "roles": [
+        "loyalty",
+        "sales"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/industry/guest-retention",
+      "dependency_skills": [],
+      "required_tools": [
+        "crm.contact_upsert",
+        "crm.lead_update_stage",
+        "inbox.message_send",
+        "knowledge.search"
+      ],
+      "eval_suite": [
+        "T18"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R026",
+          "S11",
+          "R003"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:d6344049919e83f3682cb4094b5b69045b1f71a8722ec308bf66784c95a7c9d1"
+    },
+    {
+      "id": "hospitality.occupancy-analysis",
+      "version": "0.1.0",
+      "name": "occupancy-analysis",
+      "layer": "industry",
+      "capability_group": "CAP-14",
+      "department": "Management",
+      "industry": [
+        "hospitality"
+      ],
+      "roles": [
+        "manager"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/industry/occupancy-analysis",
+      "dependency_skills": [],
+      "required_tools": [
+        "pms.metrics_daily"
+      ],
+      "eval_suite": [
+        "T15",
+        "T16"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R026",
+          "S11"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:8c99e2b984b98e188521ceac41ac6f4911fd81ab8c21e14f997af4f338424f47"
+    },
+    {
+      "id": "hospitality.quote-confirmation",
+      "version": "0.1.0",
+      "name": "quote-confirmation",
+      "layer": "industry",
+      "capability_group": "CAP-06",
+      "department": "Booking",
+      "industry": [
+        "hospitality"
+      ],
+      "roles": [
+        "reception",
+        "booking",
+        "sales"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/industry/quote-confirmation",
+      "dependency_skills": [
+        "hospitality.availability-check"
+      ],
+      "required_tools": [
+        "pms.quote_get"
+      ],
+      "eval_suite": [
+        "T01",
+        "T05",
+        "T06"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R026",
+          "S11"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:17ed46a83a3e20f6062ffd4e8d763eb8393c1b6c1738d444b7ab805ad28d17e9"
+    },
+    {
+      "id": "hospitality.reservation-cancel",
+      "version": "0.1.0",
+      "name": "reservation-cancel",
+      "layer": "industry",
+      "capability_group": "CAP-06",
+      "department": "Booking",
+      "industry": [
+        "hospitality"
+      ],
+      "roles": [
+        "reception",
+        "booking",
+        "manager"
+      ],
+      "risk_level": "R3",
+      "status": "reviewed",
+      "skill_path": "skills/industry/reservation-cancel",
+      "dependency_skills": [
+        "hospitality.reservation-create"
+      ],
+      "required_tools": [
+        "pms.reservation_get",
+        "pms.cancel_preview",
+        "pms.cancel_apply"
+      ],
+      "eval_suite": [
+        "T08",
+        "T19"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R026",
+          "S11"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:abc1db9a28485e5e7bf3eede3b1eeda50fa6d9b4da18f8ca35fe457136684744"
+    },
+    {
+      "id": "hospitality.reservation-create",
+      "version": "0.1.0",
+      "name": "reservation-create",
+      "layer": "industry",
+      "capability_group": "CAP-06",
+      "department": "Booking",
+      "industry": [
+        "hospitality"
+      ],
+      "roles": [
+        "reception",
+        "booking"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/industry/reservation-create",
+      "dependency_skills": [
+        "hospitality.quote-confirmation",
+        "hospitality.availability-check"
+      ],
+      "required_tools": [
+        "pms.reservation_create",
+        "pms.reservation_get",
+        "crm.contact_upsert",
+        "crm.lead_update_stage",
+        "inbox.message_send"
+      ],
+      "eval_suite": [
+        "T02",
+        "T03",
+        "T04",
+        "T07"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R026",
+          "S11"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:a7dafdca2440d5fee4d2bcd82b91e435abc216a08cef5cd267b1236f0bdeb47e"
+    },
+    {
+      "id": "hospitality.reservation-modify",
+      "version": "0.1.0",
+      "name": "reservation-modify",
+      "layer": "industry",
+      "capability_group": "CAP-06",
+      "department": "Booking",
+      "industry": [
+        "hospitality"
+      ],
+      "roles": [
+        "reception",
+        "booking"
+      ],
+      "risk_level": "R3",
+      "status": "reviewed",
+      "skill_path": "skills/industry/reservation-modify",
+      "dependency_skills": [
+        "hospitality.availability-check",
+        "hospitality.quote-confirmation"
+      ],
+      "required_tools": [
+        "pms.reservation_get",
+        "pms.change_preview",
+        "pms.change_apply"
+      ],
+      "eval_suite": [
+        "T01",
+        "T09"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R026",
+          "S11"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:718dd797d74aec8938ece50946ebb928d48d7cb2a9bc1eff424aa7ea69f03f6a"
+    },
+    {
+      "id": "hospitality.room-consultation",
+      "version": "0.1.0",
+      "name": "room-consultation",
+      "layer": "industry",
+      "capability_group": "CAP-04",
+      "department": "Reception",
+      "industry": [
+        "hospitality"
+      ],
+      "roles": [
+        "reception",
+        "booking",
+        "sales"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/industry/room-consultation",
+      "dependency_skills": [
+        "hospitality.availability-check"
+      ],
+      "required_tools": [
+        "knowledge.search",
+        "pms.availability_search"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R026",
+          "S11",
+          "R003"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:4884f88982a77566c6c588083aef4d2452245dd4dd379acbcf14be87f891bd90"
+    },
+    {
+      "id": "meta.agent-builder",
+      "version": "0.1.0",
+      "name": "agent-builder",
+      "layer": "meta",
+      "capability_group": "CAP-15",
+      "department": "Governance",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "skill-engineer",
+        "orchestrator",
+        "security-reviewer"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/meta/agent-builder",
+      "dependency_skills": [
+        "meta.library-guide"
+      ],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003",
+          "R009"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/build-agent/SKILL.md",
+        "notes": "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. build-agent + build-connector (skills/build-connector/SKILL.md, cùng SHA): giữ tách cố định/thay đổi/phán đoán, cổng duyệt, chạy thử ca đã biết; thay router-registration/Zapier bằng agent.schema + connector.schema, mock/recorded, live_writes_locked; bỏ Zapier/Claude connector directory. Chi tiết: docs/adapted-sources/kwp-core.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:6575ec4575cf9bc855496b50e1e444b8ace68ff35749e329a8af1745577facff"
+    },
+    {
+      "id": "meta.agent-ops",
+      "version": "0.1.0",
+      "name": "agent-ops",
+      "layer": "meta",
+      "capability_group": "CAP-15",
+      "department": "Governance",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "security-reviewer",
+        "orchestrator",
+        "supervisor",
+        "qa"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/meta/agent-ops",
+      "dependency_skills": [
+        "foundation.verification-before-completion"
+      ],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "S01",
+          "R001"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "source_url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/enterprise-agent-ops/SKILL.md",
+        "notes": "Adapted (MIT, (c) 2026 Affaan Mustafa) from ECC skills/enterprise-agent-ops/SKILL.md @ pinned SHA (Source Audit S01); source is a short outline (4 domains, baseline controls, metrics, 6-step incident pattern), expanded into EBA go-live checklist and incident flow; PM2/systemd/container parts dropped as not applicable to V0.x mock."
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:94f648f637a3724544e285ae69e7086ddef05e881bce07d691d02ef1d099d101"
+    },
+    {
+      "id": "meta.eba-router",
+      "version": "0.1.0",
+      "name": "eba-router",
+      "layer": "meta",
+      "capability_group": "CAP-15",
+      "department": "Governance",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "orchestrator",
+        "manager",
+        "supervisor",
+        "skill-engineer"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/meta/eba-router",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "S03",
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/smb-router/SKILL.md",
+        "notes": "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. smb-router: ý định->một đề xuất, connector-aware, cặp lệnh/skill; bỏ /command, artifact catalog, connector-map; giữ bộ lọc cứng xác định của EBA. Chi tiết: docs/adapted-sources/kwp-core.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:f9baff86e10ee399a57de3948bfef03496f8741fc3ce029d07923a589280a52e"
+    },
+    {
+      "id": "meta.library-guide",
+      "version": "0.1.0",
+      "name": "library-guide",
+      "layer": "meta",
+      "capability_group": "CAP-15",
+      "department": "Governance",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "orchestrator",
+        "skill-engineer",
+        "qa",
+        "manager"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/meta/library-guide",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R001"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "source_url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/commands/ecc-guide.md",
+        "notes": "Adapted (MIT, (c) 2026 Affaan Mustafa) from ECC commands/ecc-guide.md plus .agents/skills/ecc-conventions/SKILL.md @ pinned SHA; operating rules (read live files, no hard-coded counts, no invented items, short first answer) and response patterns (menu, topic, search, feature lookup) retargeted to the EBA registry; ECC install/hooks content dropped."
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:e9d021b159b6dd8501467ae4e1f6efe31fe183e6232ca2aa5e74e6aecbfe064a"
+    },
+    {
+      "id": "organization.business-onboarding",
+      "version": "0.1.0",
+      "name": "business-onboarding",
+      "layer": "organization",
+      "capability_group": "CAP-14",
+      "department": "Management",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "manager",
+        "orchestrator",
+        "supervisor"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/organization/business-onboarding",
+      "dependency_skills": [
+        "foundation.verification-before-completion"
+      ],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "S05",
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/smb-onboard/SKILL.md",
+        "notes": "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. smb-onboard: giữ vòng hỏi từng câu, lưu bối cảnh sau duyệt, bộ skill khởi đầu, nhịp tuần, đường khách quay lại; đổi sang business.yaml+knowledge provenance; bỏ brand-style, welcome artifact, connector-neutrality refs. Chi tiết: docs/adapted-sources/kwp-core.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:ff8e51f97a57896c80537f35412a7f28b6663e5fc538a9917d7fef50104b23f7"
+    },
+    {
+      "id": "professional.ab-test-setup",
+      "version": "0.1.0",
+      "name": "ab-test-setup",
+      "layer": "professional",
+      "capability_group": "CAP-02",
+      "department": "Marketing",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing",
+        "manager"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/professional/ab-test-setup",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R004",
+          "S06"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+        "source_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/ab-testing/SKILL.md",
+        "notes": "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/ab-testing/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:2f62f9a405b42d2c4225cd86d9de0602fafa3447e48afed705a703d1fd028b9d"
+    },
+    {
+      "id": "professional.ai-seo",
+      "version": "0.1.0",
+      "name": "ai-seo",
+      "layer": "professional",
+      "capability_group": "CAP-02",
+      "department": "Marketing",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing",
+        "research"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/professional/ai-seo",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R004",
+          "S06"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+        "source_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/ai-seo/SKILL.md",
+        "notes": "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/ai-seo/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md. Dropped: vendor-specific tool promotion, long platform-stat tables."
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:776e6cbe0edc9cc074c6a0ae6d63d9a0ef4eaf92dbc97d7614c7275315cf0a29"
+    },
+    {
+      "id": "professional.analytics-tracking",
+      "version": "0.1.0",
+      "name": "analytics-tracking",
+      "layer": "professional",
+      "capability_group": "CAP-02",
+      "department": "Marketing",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing",
+        "manager"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/professional/analytics-tracking",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R004",
+          "S06"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+        "source_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/analytics/SKILL.md",
+        "notes": "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/analytics/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:608811a3f635f482ba642665c8b70882581b45921cc7b4a8993ec03f0f43bf19"
+    },
+    {
+      "id": "professional.business-pulse",
+      "version": "0.1.0",
+      "name": "business-pulse",
+      "layer": "professional",
+      "capability_group": "CAP-14",
+      "department": "Management",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "manager",
+        "research"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/business-pulse",
+      "dependency_skills": [],
+      "required_tools": [
+        "knowledge.search",
+        "pms.metrics_daily"
+      ],
+      "eval_suite": [
+        "T15",
+        "T16"
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "S04",
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/business-pulse/SKILL.md",
+        "notes": "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. business-pulse: giữ một trang, số trước lời, delta, rủi ro đích danh, ưu tiên số 1, preset Monday/Friday, đường không-connector; bỏ QuickBooks/HubSpot/Gmail/Slack/artifact/thresholds. Chi tiết: docs/adapted-sources/kwp-core.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:2f37585ae290a706836401a905f26a286fe9e9ad772b2f3fe0308bc1cdb49ff4"
+    },
+    {
+      "id": "professional.churn-prevention",
+      "version": "0.1.0",
+      "name": "churn-prevention",
+      "layer": "professional",
+      "capability_group": "CAP-07",
+      "department": "Customer",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "loyalty",
+        "manager"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/professional/churn-prevention",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R004",
+          "S06"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+        "source_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/churn-prevention/SKILL.md",
+        "notes": "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/churn-prevention/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md. Dropped: SaaS billing-provider (Stripe etc.) setup and cancel-flow UI patterns."
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:123086d7be0798ad802d3d1ba030da6806def7cfbe9b5bb47dee969ae8b83bf4"
+    },
+    {
+      "id": "professional.content-strategy",
+      "version": "0.1.0",
+      "name": "content-strategy",
+      "layer": "professional",
+      "capability_group": "CAP-02",
+      "department": "Marketing",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing",
+        "research"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/content-strategy",
+      "dependency_skills": [],
+      "required_tools": [
+        "knowledge.search"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003",
+          "S06"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/content-strategy/SKILL.md",
+        "notes": "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. content-strategy: giữ làm rõ thước đo, top/slow movers, mùa vụ, brief 30 ngày đẩy-giữ-tạm dừng, duyệt trước khi sang social-content-engine; bỏ QuickBooks/PayPal/Square/Shopify/Stripe và pre-flight profile; thêm trụ cột/lịch gợi ý, mùa vụ Việt Nam. Chi tiết: docs/adapted-sources/kwp-core.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:ea81a58bbd7918e65a3424e7f1d07a914100fe79a23e0f6330d489825ad9ecae"
+    },
+    {
+      "id": "professional.copywriting",
+      "version": "0.1.0",
+      "name": "copywriting",
+      "layer": "professional",
+      "capability_group": "CAP-02",
+      "department": "Marketing",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/professional/copywriting",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R004",
+          "S06"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+        "source_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/copywriting/SKILL.md",
+        "notes": "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/copywriting/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:9eaedc77088e21802729b1f51ce76b5caa36302ca302526b5ee8e5b7ce301388"
+    },
+    {
+      "id": "professional.crm-autopilot",
+      "version": "0.1.0",
+      "name": "crm-autopilot",
+      "layer": "professional",
+      "capability_group": "CAP-04",
+      "department": "Sales",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "sales"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/professional/crm-autopilot",
+      "dependency_skills": [],
+      "required_tools": [
+        "inbox.conversation_get",
+        "inbox.message_list",
+        "crm.contact_upsert",
+        "crm.lead_create",
+        "crm.lead_update_stage"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/crm-autopilot/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept 4 modes (log/standing/follow-up/hygiene), contact resolution order, propose-not-write for stage; dropped HubSpot/Salesforce/Zoom/RingEx specifics and spreadsheet-CRM builder"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:d9a73fb1f4574ee4e3156d52f16942849089948430d1a3a5404ef996dc4e867e"
+    },
+    {
+      "id": "professional.customer-consultation",
+      "version": "0.1.0",
+      "name": "customer-consultation",
+      "layer": "professional",
+      "capability_group": "CAP-05",
+      "department": "Customer Service",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "reception",
+        "sales"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/customer-consultation",
+      "dependency_skills": [],
+      "required_tools": [
+        "inbox.conversation_get",
+        "knowledge.search",
+        "inbox.conversation_assign"
+      ],
+      "eval_suite": [
+        "T11",
+        "T14"
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/ticket-deflector/SKILL.md",
+        "notes": "Original EBA skill improved with ideas adapted from small-business/skills/ticket-deflector (policy-grounded replies, never promise off-policy remedy, untrusted message content, triage of at-risk conversations) and inbox-manager (consequence ranking, extract ask/deadline/prior promises, handoff line). Source is Apache-2.0, attribution kept; tools and evals T11/T14 unchanged."
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:4e3d49f136c19026c0745e4ec05bfb4906f4f4a301752b4838322d679f138ead"
+    },
+    {
+      "id": "professional.ecommerce-listing",
+      "version": "0.1.0",
+      "name": "ecommerce-listing",
+      "layer": "professional",
+      "capability_group": "CAP-13",
+      "department": "E-commerce",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/professional/ecommerce-listing",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R012"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e",
+        "source_url": "https://github.com/xianglouw/ecom-agent-skills/blob/e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e/skills/ecom-rules-fee/SKILL.md",
+        "notes": "Adapted principles only (source-cited rules, quarantine instead of silent drop) from ecom-agent-skills skills/ecom-rules-fee and skills/ecom-data-prep; MIT, Copyright (c) 2026 xianglouw, attribution retained. Pinned SHA e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e. The source has no listing-writing skill: the listing content procedure is EBA-original text. Details: docs/adapted-sources/marketing-ecom.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:4420e50f01cc6230ecf908acabe6de591af73f175c6d65ed967d1510a2f1b5a3"
+    },
+    {
+      "id": "professional.ecommerce-product-research",
+      "version": "0.1.0",
+      "name": "ecommerce-product-research",
+      "layer": "professional",
+      "capability_group": "CAP-13",
+      "department": "E-commerce",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing",
+        "manager"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/ecommerce-product-research",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R012"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e",
+        "source_url": "https://github.com/xianglouw/ecom-agent-skills/blob/e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e/skills/ecom-selection-profit/SKILL.md",
+        "notes": "Adapted (condensed, translated from Chinese to Vietnamese, VN marketplace context, scripts NOT used) from ecom-agent-skills skills/ecom-selection-profit and skills/ecom-rules-fee; MIT, Copyright (c) 2026 xianglouw, attribution retained. Pinned SHA e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e. Dropped: cross-border duty/FX/freight tiers, python scripts, xlsx outputs. Details: docs/adapted-sources/marketing-ecom.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:245641efa1e2ac4c9e3c06e6988a24dc044341adbaaa1ffaab99d283b80e6b7a"
+    },
+    {
+      "id": "professional.grow-pipeline",
+      "version": "0.1.0",
+      "name": "grow-pipeline",
+      "layer": "professional",
+      "capability_group": "CAP-04",
+      "department": "Sales",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "sales",
+        "marketing"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/professional/grow-pipeline",
+      "dependency_skills": [],
+      "required_tools": [
+        "crm.lead_create",
+        "crm.lead_update_stage",
+        "knowledge.search"
+      ],
+      "eval_suite": [
+        "T18"
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003",
+          "R042"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/grow-pipeline/SKILL.md",
+        "notes": "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. grow-pipeline: giữ chuỗi thị trường->danh sách->soạn tin->ghi CRM với cổng riêng, không padding; thêm chấm điểm triage + opt-out/idempotency của EBA; bỏ Apollo/Clay/HubSpot/Zoom/artifact. Chi tiết: docs/adapted-sources/kwp-core.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:f34004177d88c6570a1e919b200fe9485c2096359db05a8dd55b0eaa0994fd0a"
+    },
+    {
+      "id": "professional.growth-pulse",
+      "version": "0.1.0",
+      "name": "growth-pulse",
+      "layer": "professional",
+      "capability_group": "CAP-14",
+      "department": "Management",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "manager",
+        "marketing"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/growth-pulse",
+      "dependency_skills": [],
+      "required_tools": [
+        "knowledge.search",
+        "social.metrics_get"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/growth-pulse/SKILL.md",
+        "notes": "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. growth-pulse: giữ 5 góc nhìn, câu chuyện nối, đúng 3 hành động, chống tính trùng/attribution bịa; bỏ HubSpot/Stripe/Shopify/Mailchimp/TikTok Ads/artifact. Chi tiết: docs/adapted-sources/kwp-core.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:2f64697866d7e2864d19c62d337f4c94226ae0a40b20c3c7a872e111679b357b"
+    },
+    {
+      "id": "professional.inbox-manager",
+      "version": "0.1.0",
+      "name": "inbox-manager",
+      "layer": "professional",
+      "capability_group": "CAP-05",
+      "department": "Customer Service",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "reception"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/professional/inbox-manager",
+      "dependency_skills": [],
+      "required_tools": [
+        "inbox.conversation_get",
+        "inbox.message_list",
+        "knowledge.search",
+        "inbox.conversation_assign"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/inbox-manager/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept 3-bucket model, rank by consequence, ask-extraction, handoff-with-line-in-digest; dropped Gmail/M365/Slack, ap-processor, filing/archiving; channel is EBA inbox (Zalo/Facebook)"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:f6016ae822446f11e112f8d54f77a564f511833fc736b049880b8c5b7e025fb0"
+    },
+    {
+      "id": "professional.inventory-planner",
+      "version": "0.1.0",
+      "name": "inventory-planner",
+      "layer": "professional",
+      "capability_group": "CAP-12",
+      "department": "Operations",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "manager"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/inventory-planner",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/inventory-planner/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept 7/28-day velocity, conservative stockout, lead-time check, 60-day sizing, slow-mover list, seasonality only with >=1 year; dropped Shopify/Square/NetSuite/PO email/ap-processor"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:26a66dbab953140938f79ae3cd2a4ad770d28b38eb915910e2b2a95930376dfe"
+    },
+    {
+      "id": "professional.invoice-chase",
+      "version": "0.1.0",
+      "name": "invoice-chase",
+      "layer": "professional",
+      "capability_group": "CAP-08",
+      "department": "Finance",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "manager"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/invoice-chase",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/invoice-chase/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept tone scoring, one-email-per-customer, possibly-paid check, no-send gate; dropped ledger/PayPal/Stripe/Airwallex/mail connectors; collections = drafts only"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:59d530c1c92ca7d320fc3adb597c57910a468d2aebb94aa5a687651cad53013f"
+    },
+    {
+      "id": "professional.job-post-builder",
+      "version": "0.1.0",
+      "name": "job-post-builder",
+      "layer": "professional",
+      "capability_group": "CAP-10",
+      "department": "HR",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "manager"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/job-post-builder",
+      "dependency_skills": [],
+      "required_tools": [
+        "knowledge.search"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/job-post-builder/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept intake->post->interview guide->rubric->offer template flow and checkable-requirement rule; dropped DocuSign/browser routing, docx, web comparable research, US clauses (at-will, 401k)"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:e4e112d4645d05355ebff7f00071941f11c4dfbbbbc2deafa1d1f0b9bb795028"
+    },
+    {
+      "id": "professional.lead-intelligence",
+      "version": "0.1.0",
+      "name": "lead-intelligence",
+      "layer": "professional",
+      "capability_group": "CAP-04",
+      "department": "Sales",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "sales",
+        "research"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/lead-intelligence",
+      "dependency_skills": [],
+      "required_tools": [
+        "knowledge.search"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R001",
+          "S01"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+        "source_url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/lead-intelligence/SKILL.md",
+        "notes": "Adapted (condensed, Vietnamese, B2B SMB framing) from ECC skills/lead-intelligence; MIT, Copyright (c) 2026 Affaan Mustafa, attribution retained. Pinned SHA 4adeee6732a12d1540f49a4d50a38ce8c97f9a53. Dropped: X API/Exa/LinkedIn automation, auto-send, social-graph scraping; kept: scoring, warm-path ordering, untrusted-source rules, draft-first. Details: docs/adapted-sources/marketing-ecom.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:b5c0e09fcf37f8f17680b1142e606dd29771920b83cdcf4ef7619e863554784f"
+    },
+    {
+      "id": "professional.lead-triage",
+      "version": "0.1.0",
+      "name": "lead-triage",
+      "layer": "professional",
+      "capability_group": "CAP-04",
+      "department": "Sales",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "sales"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/lead-triage",
+      "dependency_skills": [],
+      "required_tools": [
+        "inbox.conversation_get",
+        "inbox.message_list",
+        "knowledge.search"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/lead-triage/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). 4-factor scoring and flat-score guard kept; dropped HubSpot/Apollo/Calendar/artifact steps"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:a05175430313409a12ad800f4f18c83b5469092685bf092eff342bf74bff9389"
+    },
+    {
+      "id": "professional.local-business-marketing",
+      "version": "0.1.0",
+      "name": "local-business-marketing",
+      "layer": "professional",
+      "capability_group": "CAP-02",
+      "department": "Marketing",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/professional/local-business-marketing",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R007"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "bd5aaedab44368d76326d98d488697158b886679",
+        "source_url": "https://github.com/boringmarketer/boring-marketing-skills/blob/bd5aaedab44368d76326d98d488697158b886679/skills/google-business-profile/SKILL.md",
+        "notes": "Adapted (merged and condensed, Vietnamese, VN local context) from boring-marketing-skills skills/google-business-profile, skills/reviews, skills/local-seo-plan; MIT, Copyright (c) 2026 Boring Marketing, LLC, attribution retained. Pinned SHA bd5aaedab44368d76326d98d488697158b886679. Dropped: python brand_context.py script calls, US FTC specifics, author's promotional 'offer line'. Details: docs/adapted-sources/marketing-ecom.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:9bf4120cc1ebd826919e1c3f13b0df80a86108d6df5377a7d7b7fad2085cc364"
+    },
+    {
+      "id": "professional.monday-brief",
+      "version": "0.1.0",
+      "name": "monday-brief",
+      "layer": "professional",
+      "capability_group": "CAP-14",
+      "department": "Management",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "manager"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/monday-brief",
+      "dependency_skills": [
+        "professional.business-pulse",
+        "professional.report-builder"
+      ],
+      "required_tools": [
+        "pms.metrics_daily",
+        "social.metrics_get",
+        "knowledge.search"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/monday-brief/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept chain idea (snapshot + saved reports + week ahead) merged into one page, one-thing close; dropped Calendar/Gmail/Slack/Drive saving and posting"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:a6e50e7308c9f0b9ffd2e3931712276c78201582ef4339cd08e69e71fc654f00"
+    },
+    {
+      "id": "professional.outreach-compliance-email",
+      "version": "0.1.0",
+      "name": "outreach-compliance-email",
+      "layer": "professional",
+      "capability_group": "CAP-04",
+      "department": "Sales",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "sales",
+        "marketing"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/professional/outreach-compliance-email",
+      "dependency_skills": [],
+      "required_tools": [
+        "knowledge.search"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R004",
+          "S06"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+        "source_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/cold-email/SKILL.md",
+        "notes": "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/cold-email/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md. Stricter than source: no cold sending without consent (policies/consent-optout.yaml); dropped sending-tool/domain-warmup promotion and LinkedIn automation (ToS risk)."
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:8b1b406f94e2767fafb5f13fb1365cf803a5c665fda6dcde87c23092ac527dcf"
+    },
+    {
+      "id": "professional.paid-ads",
+      "version": "0.1.0",
+      "name": "paid-ads",
+      "layer": "professional",
+      "capability_group": "CAP-02",
+      "department": "Marketing",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing",
+        "manager"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/paid-ads",
+      "dependency_skills": [],
+      "required_tools": [
+        "knowledge.search"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R004",
+          "S06"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+        "source_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/ads/SKILL.md",
+        "notes": "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/ads/SKILL.md and skills/ad-creative/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md. Dropped: account-management/optimization actions (R3, forbidden to execute)."
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:c8c76670ce6beda91142986f5f7bd647d0e2cb3b3bcc982dfbdc5f59ba0eeeb8"
+    },
+    {
+      "id": "professional.proposal-builder",
+      "version": "0.1.0",
+      "name": "proposal-builder",
+      "layer": "professional",
+      "capability_group": "CAP-04",
+      "department": "Sales",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "sales"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/proposal-builder",
+      "dependency_skills": [],
+      "required_tools": [
+        "knowledge.search",
+        "inbox.message_list"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/proposal-builder/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept discovery extraction, price-from-history rule, not-included section, internal risk flags; dropped DocuSign/ledger/Apollo/Notion/Canva/deposit invoice steps"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:4577d853f3351e7b0d421d3a87706513c035f2ae3c3d659afce0bafe0f0ec07c"
+    },
+    {
+      "id": "professional.reactivate",
+      "version": "0.1.0",
+      "name": "reactivate",
+      "layer": "professional",
+      "capability_group": "CAP-07",
+      "department": "Loyalty",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "loyalty"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/professional/reactivate",
+      "dependency_skills": [
+        "professional.review-reputation",
+        "professional.crm-autopilot"
+      ],
+      "required_tools": [
+        "inbox.conversation_get",
+        "inbox.message_list",
+        "knowledge.search",
+        "crm.contact_upsert"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/reactivate/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept own-rhythm gap, rank by value, no-pitch first touch, stop on complaint/reply, offer confirmed by owner; dropped Shopify/Stripe/Mailchimp/Zoho and chain mechanics; no bulk send"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:892021ea9215e3e7372c40013c97c34d43008a9b618f2c0942dfdda4afd34013"
+    },
+    {
+      "id": "professional.referral-program",
+      "version": "0.1.0",
+      "name": "referral-program",
+      "layer": "professional",
+      "capability_group": "CAP-07",
+      "department": "Customer",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "loyalty",
+        "marketing"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/professional/referral-program",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R004",
+          "S06"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+        "source_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/referrals/SKILL.md",
+        "notes": "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/referrals/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md. Dropped: SaaS in-app mechanics and partner-tool listings."
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:fd01830942e213cb65041d790d0e2386e3c6a0227935e4c5efe19a65d28b02a9"
+    },
+    {
+      "id": "professional.report-builder",
+      "version": "0.1.0",
+      "name": "report-builder",
+      "layer": "professional",
+      "capability_group": "CAP-14",
+      "department": "Management",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "manager"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/report-builder",
+      "dependency_skills": [],
+      "required_tools": [
+        "pms.metrics_daily",
+        "social.metrics_get",
+        "knowledge.search"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/report-builder/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept spec-first approach, confirm-once, sanity checks (partial period, double count, empty groups, totals tie), n/a rule; dropped ledger/HubSpot/Shopify/XLSX/saved-file steps"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:25a2ddcedd527f6df60c650f56e3e2a15699f6b33c2939cd12e9fcaeaeb664b2"
+    },
+    {
+      "id": "professional.review-reputation",
+      "version": "0.1.0",
+      "name": "review-reputation",
+      "layer": "professional",
+      "capability_group": "CAP-03",
+      "department": "Marketing",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing",
+        "manager"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/professional/review-reputation",
+      "dependency_skills": [],
+      "required_tools": [
+        "inbox.message_list",
+        "social.metrics_get",
+        "social.post_status",
+        "knowledge.search"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/review-reputation/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept theme+verbatim quotes, reply patterns by review type, quiet-customer ranking by value; dropped Yelp/Shopify/payments disputes/Mailchimp; replies drafted only"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:9f032fbe9e57125a017c2e10149c121d3b6c69b356b7a26396d3e8489d597341"
+    },
+    {
+      "id": "professional.schema-markup",
+      "version": "0.1.0",
+      "name": "schema-markup",
+      "layer": "professional",
+      "capability_group": "CAP-02",
+      "department": "Marketing",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/professional/schema-markup",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R004",
+          "S06"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+        "source_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/schema/SKILL.md",
+        "notes": "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/schema/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md. Note: Google feature-support statements (FAQ/HowTo) are as of the pinned source date; skill tells users to re-check Google docs."
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:04c910abedd35092f132382e6a9dabd5c5db8b2d87d8f6fd86b6a571de123fc8"
+    },
+    {
+      "id": "professional.seo-audit",
+      "version": "0.1.0",
+      "name": "seo-audit",
+      "layer": "professional",
+      "capability_group": "CAP-02",
+      "department": "Marketing",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing",
+        "research"
+      ],
+      "risk_level": "R0",
+      "status": "reviewed",
+      "skill_path": "skills/professional/seo-audit",
+      "dependency_skills": [],
+      "required_tools": [],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R004",
+          "S06"
+        ],
+        "evidence": "E2",
+        "license": "MIT",
+        "source_commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+        "source_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/seo-audit/SKILL.md",
+        "notes": "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/seo-audit/SKILL.md (+ skills/ai-seo, skills/schema as reference sections); MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:a7c87b5e44a76b64f823bb7423fb8e9900baac780d343ac92938499ce0e65276"
+    },
+    {
+      "id": "professional.social-content-engine",
+      "version": "0.1.0",
+      "name": "social-content-engine",
+      "layer": "professional",
+      "capability_group": "CAP-03",
+      "department": "Marketing",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "marketing"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/professional/social-content-engine",
+      "dependency_skills": [],
+      "required_tools": [
+        "social.draft_create",
+        "social.post_status",
+        "knowledge.search"
+      ],
+      "eval_suite": [
+        "T09"
+      ],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003",
+          "R024"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/social-content-engine/SKILL.md",
+        "notes": "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. social-content-engine: giữ học giọng trước, lịch thường trực, duyệt lịch trước khi tạo, tái dùng, caption hook/lợi ích/CTA, chỉ stage không đăng; bỏ Canva/HubSpot/Mailchimp/Shopify (quota, slot ảnh); dùng social.draft_create. Chi tiết: docs/adapted-sources/kwp-core.md"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:f09c9041e66afc71b2d55bd5963c85782a326abbdbf41dcd0eea8f27bad2fdf2"
+    },
+    {
+      "id": "professional.speed-to-lead",
+      "version": "0.1.0",
+      "name": "speed-to-lead",
+      "layer": "professional",
+      "capability_group": "CAP-04",
+      "department": "Sales",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "sales",
+        "reception"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/professional/speed-to-lead",
+      "dependency_skills": [
+        "professional.crm-autopilot"
+      ],
+      "required_tools": [
+        "inbox.conversation_get",
+        "inbox.message_list",
+        "knowledge.search",
+        "crm.lead_create",
+        "crm.contact_upsert",
+        "inbox.conversation_assign",
+        "inbox.message_send"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/speed-to-lead/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept 4 buckets, draft-for-all, hot handoff, log-everything; dropped Gmail/HubSpot/RingEx/Calendar slots and scheduled chain; send now only via inbox.message_send after approval"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:0281ee18cd3c510c775c9a9a76507230c2c673f5d6ce685d6f1220183ad9fdc9"
+    },
+    {
+      "id": "professional.ticket-deflector",
+      "version": "0.1.0",
+      "name": "ticket-deflector",
+      "layer": "professional",
+      "capability_group": "CAP-05",
+      "department": "Customer Service",
+      "industry": [
+        "all"
+      ],
+      "roles": [
+        "reception",
+        "supervisor"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/professional/ticket-deflector",
+      "dependency_skills": [
+        "professional.customer-consultation"
+      ],
+      "required_tools": [
+        "inbox.conversation_get",
+        "inbox.message_list",
+        "knowledge.search",
+        "inbox.conversation_assign",
+        "inbox.message_send"
+      ],
+      "eval_suite": [],
+      "provenance": {
+        "kind": "adapted",
+        "inspired_by": [
+          "R003"
+        ],
+        "evidence": "E2",
+        "license": "Apache-2.0",
+        "source_commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+        "source_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/ticket-deflector/SKILL.md",
+        "notes": "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept policy-grounded reply, never promise off-policy remedy, proactive triage idea (as list of stale conversations); dropped payments/Shopify/Stripe/Zoho Desk/JSM and the refund-issuance gate (out of scope)"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:cc2afc31183c42b8813a213edfcb7bc30f1a6b630028297f91025344bc577584"
+    },
+    {
+      "id": "spa.appointment-booking",
+      "version": "0.1.0",
+      "name": "spa-appointment-booking",
+      "layer": "industry",
+      "capability_group": "CAP-06",
+      "department": "Booking",
+      "industry": [
+        "spa"
+      ],
+      "roles": [
+        "reception",
+        "booking"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/industry/spa-appointment-booking",
+      "dependency_skills": [
+        "spa.service-consultation"
+      ],
+      "required_tools": [
+        "calendar.slot_search",
+        "calendar.appointment_list",
+        "calendar.appointment_create",
+        "calendar.appointment_cancel",
+        "inbox.message_send",
+        "crm.contact_upsert"
+      ],
+      "eval_suite": [
+        "T21",
+        "T23",
+        "T24",
+        "T25"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R039",
+          "R026",
+          "S11"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; lấy cảm hứng từ hàng ngành spa ở ch.4 master doc, chỉ dùng mock port; không khẳng định hành vi của hệ thống lịch/tour thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:7f1789114cbc7193df462a8e6b8d236a8c6683046164a439c1831a02693b5065"
+    },
+    {
+      "id": "spa.appointment-reminder",
+      "version": "0.1.0",
+      "name": "spa-appointment-reminder",
+      "layer": "industry",
+      "capability_group": "CAP-07",
+      "department": "Loyalty",
+      "industry": [
+        "spa"
+      ],
+      "roles": [
+        "loyalty",
+        "reception"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/industry/spa-appointment-reminder",
+      "dependency_skills": [
+        "spa.appointment-booking"
+      ],
+      "required_tools": [
+        "calendar.appointment_list",
+        "inbox.message_send",
+        "crm.contact_upsert",
+        "knowledge.search"
+      ],
+      "eval_suite": [
+        "T22"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R003",
+          "S11",
+          "R026"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; lấy cảm hứng từ hàng ngành spa ở ch.4 master doc, chỉ dùng mock port; không khẳng định hành vi của hệ thống lịch/tour thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:7a5fcdb1114fc1c79c298cff9f834e2d5e5e28e816539a02e5fce69d89b6532b"
+    },
+    {
+      "id": "spa.package-recommendation",
+      "version": "0.1.0",
+      "name": "spa-package-recommendation",
+      "layer": "industry",
+      "capability_group": "CAP-04",
+      "department": "Sales",
+      "industry": [
+        "spa"
+      ],
+      "roles": [
+        "sales",
+        "reception"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/industry/spa-package-recommendation",
+      "dependency_skills": [
+        "spa.service-consultation"
+      ],
+      "required_tools": [
+        "knowledge.search",
+        "calendar.slot_search",
+        "crm.lead_create"
+      ],
+      "eval_suite": [
+        "T24"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R039",
+          "R003",
+          "S11"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; lấy cảm hứng từ hàng ngành spa ở ch.4 master doc, chỉ dùng mock port; không khẳng định hành vi của hệ thống lịch/tour thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:be620d52ea0217c34387535487a9f8980328130b726f3785e06d8f8937540a74"
+    },
+    {
+      "id": "spa.service-consultation",
+      "version": "0.1.0",
+      "name": "spa-service-consultation",
+      "layer": "industry",
+      "capability_group": "CAP-05",
+      "department": "Reception",
+      "industry": [
+        "spa"
+      ],
+      "roles": [
+        "reception",
+        "sales"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/industry/spa-service-consultation",
+      "dependency_skills": [
+        "professional.customer-consultation"
+      ],
+      "required_tools": [
+        "knowledge.search",
+        "inbox.conversation_get",
+        "inbox.conversation_assign"
+      ],
+      "eval_suite": [
+        "T26"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R039",
+          "R003",
+          "S11"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; lấy cảm hứng từ hàng ngành spa ở ch.4 master doc, chỉ dùng mock port; không khẳng định hành vi của hệ thống lịch/tour thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:7ec6c014eada1eec0527dd8a660931a3305a378f3b4bd82ae3e1b91d00deb43c"
+    },
+    {
+      "id": "travel.group-quote",
+      "version": "0.1.0",
+      "name": "travel-group-quote",
+      "layer": "industry",
+      "capability_group": "CAP-04",
+      "department": "Sales",
+      "industry": [
+        "travel"
+      ],
+      "roles": [
+        "sales"
+      ],
+      "risk_level": "R2",
+      "status": "reviewed",
+      "skill_path": "skills/industry/travel-group-quote",
+      "dependency_skills": [
+        "travel.itinerary-planning"
+      ],
+      "required_tools": [
+        "tour.inventory_search",
+        "tour.quote_get",
+        "inbox.message_send",
+        "inbox.conversation_assign",
+        "crm.lead_create"
+      ],
+      "eval_suite": [
+        "T28",
+        "T32"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R003",
+          "R026",
+          "S11"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; lấy cảm hứng từ hàng ngành travel ở ch.4 master doc, chỉ dùng mock port; không khẳng định hành vi của hệ thống lịch/tour thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:ad95707d1d58fe82fd11de885c181e9c5354833fea7af5df5cf9d67cfdd3ce8b"
+    },
+    {
+      "id": "travel.itinerary-planning",
+      "version": "0.1.0",
+      "name": "travel-itinerary-planning",
+      "layer": "industry",
+      "capability_group": "CAP-05",
+      "department": "Tour Planning",
+      "industry": [
+        "travel"
+      ],
+      "roles": [
+        "sales",
+        "reception"
+      ],
+      "risk_level": "R1",
+      "status": "reviewed",
+      "skill_path": "skills/industry/travel-itinerary-planning",
+      "dependency_skills": [
+        "professional.customer-consultation"
+      ],
+      "required_tools": [
+        "tour.inventory_search",
+        "knowledge.search",
+        "inbox.message_send"
+      ],
+      "eval_suite": [
+        "T27",
+        "T31"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R003",
+          "S11",
+          "R039"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; lấy cảm hứng từ hàng ngành travel ở ch.4 master doc, chỉ dùng mock port; không khẳng định hành vi của hệ thống lịch/tour thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:ee44821c1c96704ef569fb5b2e5dd30727823a1bd198d23aeec25520b9503f1b"
+    },
+    {
+      "id": "travel.supplier-booking",
+      "version": "0.1.0",
+      "name": "travel-supplier-booking",
+      "layer": "industry",
+      "capability_group": "CAP-06",
+      "department": "Booking",
+      "industry": [
+        "travel"
+      ],
+      "roles": [
+        "booking",
+        "sales"
+      ],
+      "risk_level": "R3",
+      "status": "reviewed",
+      "skill_path": "skills/industry/travel-supplier-booking",
+      "dependency_skills": [
+        "travel.group-quote"
+      ],
+      "required_tools": [
+        "tour.quote_get",
+        "tour.booking_create",
+        "tour.booking_get",
+        "inbox.message_send",
+        "crm.contact_upsert",
+        "inbox.conversation_assign"
+      ],
+      "eval_suite": [
+        "T29",
+        "T30",
+        "T31"
+      ],
+      "provenance": {
+        "kind": "original",
+        "inspired_by": [
+          "R003",
+          "R026",
+          "S11"
+        ],
+        "evidence": "E0",
+        "license": "LicenseRef-EBA-Proprietary",
+        "source_commit": "n/a",
+        "source_url": "n/a",
+        "notes": "Clean-room; lấy cảm hứng từ hàng ngành travel ở ch.4 master doc, chỉ dùng mock port; không khẳng định hành vi của hệ thống lịch/tour thật"
+      },
+      "locales": [
+        "vi",
+        "en"
+      ],
+      "content_digest": "sha256:d511eac3b28117831e619fb6cb71f18dfc1c2255cbb7ee9f91d138a57adce8bd"
+    }
+  ]
+}

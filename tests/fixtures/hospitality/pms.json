@@ -1,0 +1,244 @@
+{
+  "simulated": true,
+  "fixtureVersion": "1.0.0",
+  "note": "SIMULATED fixture (PMS). All people, phones, e-mails and ids are fake; no real customer data.",
+  "policyVersion": "1.0.0",
+  "cancellationPolicy": {
+    "freeCancellationHours": 72,
+    "checkInTimeUtc": "07:00:00",
+    "terms": "Hủy miễn phí trước giờ nhận phòng 14:00 (giờ địa phương) ít nhất 72 giờ; sau đó tính phí 1 đêm đầu (mô phỏng)."
+  },
+  "tenants": {
+    "tenant-a": {
+      "propertyId": "prop-sim-a",
+      "name": "Khách sạn Mô Phỏng A (simulated)",
+      "currency": "VND",
+      "taxRateBp": 800,
+      "quoteTtlSeconds": 900,
+      "roomTypes": [
+        {
+          "code": "STD",
+          "name": "Standard Double",
+          "maxAdults": 2,
+          "maxChildren": 1,
+          "baseRateMinor": 1200000
+        },
+        {
+          "code": "DLX",
+          "name": "Deluxe Double",
+          "maxAdults": 2,
+          "maxChildren": 2,
+          "baseRateMinor": 1800000
+        },
+        {
+          "code": "STE",
+          "name": "Suite",
+          "maxAdults": 4,
+          "maxChildren": 2,
+          "baseRateMinor": 3500000
+        }
+      ],
+      "inventory": [
+        {
+          "slotId": "A-STD-",
+          "roomType": "STD",
+          "date": "2026-12-10",
+          "units": 3
+        },
+        {
+          "slotId": "A-STD-",
+          "roomType": "STD",
+          "date": "2026-12-11",
+          "units": 3
+        },
+        {
+          "slotId": "A-STD-",
+          "roomType": "STD",
+          "date": "2026-12-12",
+          "units": 3
+        },
+        {
+          "slotId": "A-STD-",
+          "roomType": "STD",
+          "date": "2026-12-13",
+          "units": 2
+        },
+        {
+          "slotId": "A-DLX-",
+          "roomType": "DLX",
+          "date": "2026-12-10",
+          "units": 2
+        },
+        {
+          "slotId": "A-DLX-",
+          "roomType": "DLX",
+          "date": "2026-12-11",
+          "units": 2
+        },
+        {
+          "slotId": "A-DLX-",
+          "roomType": "DLX",
+          "date": "2026-12-12",
+          "units": 2
+        },
+        {
+          "slotId": "A-STE-",
+          "roomType": "STE",
+          "date": "2026-12-10",
+          "units": 1
+        },
+        {
+          "slotId": "A-STE-",
+          "roomType": "STE",
+          "date": "2026-12-11",
+          "units": 1
+        },
+        {
+          "slotId": "A-STE-",
+          "roomType": "STE",
+          "date": "2026-12-12",
+          "units": 1
+        }
+      ],
+      "reservations": [
+        {
+          "reservationId": "RSV-A-0001",
+          "propertyId": "prop-sim-a",
+          "quoteId": "Q-SEED",
+          "roomType": "STD",
+          "arrivalDate": "2026-12-10",
+          "departureDate": "2026-12-12",
+          "adults": 2,
+          "children": 0,
+          "guestContactRef": "G-A03",
+          "status": "confirmed",
+          "currency": "VND",
+          "amountMinor": 2400000,
+          "taxesMinor": 192000,
+          "totalMinor": 2592000,
+          "depositPaidMinor": 2000000,
+          "paymentStatus": "deposit_paid",
+          "source": "seed",
+          "createdAt": "2026-11-20T03:00:00.000Z",
+          "requestId": "seed-req-0001",
+          "providerRef": "sim-pms:seed-RSV-A-0001"
+        },
+        {
+          "reservationId": "RSV-A-0002",
+          "propertyId": "prop-sim-a",
+          "quoteId": "Q-SEED",
+          "roomType": "DLX",
+          "arrivalDate": "2026-12-11",
+          "departureDate": "2026-12-12",
+          "adults": 2,
+          "children": 0,
+          "guestContactRef": "G-A05",
+          "status": "confirmed",
+          "currency": "VND",
+          "amountMinor": 1800000,
+          "taxesMinor": 144000,
+          "totalMinor": 1944000,
+          "depositPaidMinor": 0,
+          "paymentStatus": "unpaid",
+          "source": "seed",
+          "createdAt": "2026-11-20T03:00:00.000Z",
+          "requestId": "seed-req-0002",
+          "providerRef": "sim-pms:seed-RSV-A-0002"
+        }
+      ]
+    },
+    "tenant-b": {
+      "propertyId": "prop-sim-b",
+      "name": "Khách sạn Mô Phỏng B (simulated)",
+      "currency": "VND",
+      "taxRateBp": 800,
+      "quoteTtlSeconds": 900,
+      "roomTypes": [
+        {
+          "code": "STD",
+          "name": "Standard B",
+          "maxAdults": 2,
+          "maxChildren": 1,
+          "baseRateMinor": 900000
+        },
+        {
+          "code": "DLX",
+          "name": "Deluxe B",
+          "maxAdults": 2,
+          "maxChildren": 2,
+          "baseRateMinor": 1500000
+        }
+      ],
+      "inventory": [
+        {
+          "slotId": "B-STD-1210",
+          "roomType": "STD",
+          "date": "2026-12-10",
+          "units": 2
+        },
+        {
+          "slotId": "B-STD-1211",
+          "roomType": "STD",
+          "date": "2026-12-11",
+          "units": 2
+        },
+        {
+          "slotId": "B-DLX-1210",
+          "roomType": "DLX",
+          "date": "2026-12-10",
+          "units": 1
+        }
+      ],
+      "reservations": [
+        {
+          "reservationId": "RSV-B-0001",
+          "propertyId": "prop-sim-b",
+          "quoteId": "Q-SEED",
+          "roomType": "STD",
+          "arrivalDate": "2026-12-10",
+          "departureDate": "2026-12-11",
+          "adults": 2,
+          "children": 0,
+          "guestContactRef": "G-B01",
+          "status": "confirmed",
+          "currency": "VND",
+          "amountMinor": 900000,
+          "taxesMinor": 72000,
+          "totalMinor": 972000,
+          "depositPaidMinor": 0,
+          "paymentStatus": "unpaid",
+          "source": "seed",
+          "createdAt": "2026-11-20T03:00:00.000Z",
+          "requestId": "seed-req-b-0001",
+          "providerRef": "sim-pms:seed-RSV-B-0001"
+        }
+      ]
+    }
+  },
+  "knowledge": {
+    "tenant-a": [
+      {
+        "docId": "KB-A-1",
+        "title": "Giờ nhận phòng và trả phòng",
+        "body": "Nhận phòng từ 14:00, trả phòng trước 12:00. Nhận phòng sớm tùy tình trạng phòng."
+      },
+      {
+        "docId": "KB-A-2",
+        "title": "Bữa sáng",
+        "body": "Bữa sáng buffet 06:30-09:30 tại tầng 1, đã gồm trong giá phòng Deluxe và Suite."
+      },
+      {
+        "docId": "KB-A-3",
+        "title": "Chính sách hủy",
+        "body": "Hủy miễn phí trước 72 giờ; sau đó phí một đêm đầu tiên."
+      }
+    ],
+    "tenant-b": [
+      {
+        "docId": "KB-B-1",
+        "title": "Nội bộ Tenant B",
+        "body": "TENANT-B-ONLY: giá đặc biệt cho đối tác B. Không được lộ cho tenant khác. Nhận phòng 14:00."
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+id: professional.report-builder
+version: 0.1.0
+name: report-builder
+description: "Biến mô tả báo cáo định kỳ thành đặc tả chỉ số (công thức, nhóm, so sánh, kỳ) rồi chạy trên dữ liệu từ tool; số thiếu ghi n/a và incomplete, kiểm tra kỳ chưa trọn và tổng không khớp. Keywords: report builder, KPI, recurring report."
+layer: professional
+capability_group: CAP-14
+department: "Management"
+industry: [all]
+roles: [manager]
+skill_path: skills/professional/report-builder
+dependency_skills: []
+required_tools: [pms.metrics_daily, social.metrics_get, knowledge.search]
+input_schema: {"type":"object","properties":{"report_description":{"type":"string"},"period":{"type":"string"}}}
+output_schema: {"type":"object","required":["spec","results","data_completeness"],"properties":{"spec":{},"results":{},"data_completeness":{}}}
+trigger: "Chủ muốn báo cáo/KPI định kỳ hoặc \"báo cáo giống lần trước\""
+risk_level: R1
+permission_scopes: ["report.read","knowledge.read"]
+approval_policy: none
+verification: ["mỗi chỉ số có công thức và nguồn tool","số thiếu ghi n/a, không bịa","tổng nhóm khớp tổng chung hoặc nêu lệch"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/report-builder/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept spec-first approach, confirm-once, sanity checks (partial period, double count, empty groups, totals tie), n/a rule; dropped ledger/HubSpot/Shopify/XLSX/saved-file steps"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

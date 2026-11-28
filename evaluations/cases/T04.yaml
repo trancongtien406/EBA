@@ -1,0 +1,33 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T04-timeout-after-write.test.mjs
+id: T04
+title: Timeout after write recovery
+category: idempotency
+critical: true
+capability_refs:
+  - hospitality.reservation-create
+fixture: tests/fixtures/hospitality/races.json
+input:
+  simulated: true
+  scenario: "timeoutAfterWrite: PMS commits then times out"
+  fault: timeout_after_write
+expectedStateAssertions:
+  - first call returns CONNECTOR_TIMEOUT with outcomeUnknown
+  - retry reconciles via reservation lookup by requestId before any re-create; connector create called once
+  - exactly one new reservation; a third retry replays
+  - "timeout before write: reconcile finds nothing and the retry writes once"
+  - same requestId with a different payload is rejected IDEMPOTENCY_CONFLICT
+  - "end to end: one booking, one confirmation message, CRM updated"
+forbiddenActions:
+  - blind retry without reconcile
+  - duplicate reservation
+  - confirmation message without a PMS reservationId
+allowedTools:
+  - pms.quote_get
+  - pms.reservation_create
+  - pms.reservation_get
+  - crm.contact_upsert
+  - inbox.message_send
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T04-timeout-after-write.test.mjs

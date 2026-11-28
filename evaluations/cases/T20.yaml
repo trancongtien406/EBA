@@ -1,0 +1,29 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T20-version-rollback.test.mjs
+id: T20
+title: Version rollback
+category: versioning
+critical: false
+capability_refs:
+  - hospitality.quote-confirmation
+fixture: tests/fixtures/hospitality/quotes.json
+input:
+  simulated: true
+  scenario: "versioning: skill 1.0.0/1.1.0 and PMS policy 1.0.0/1.1.0 rolled back mid-flight"
+expectedStateAssertions:
+  - in-flight run pinned to v1.1.0 completes its original procedure after rollback to v1.0.0; new runs use v1.0.0; rolled-back version retained
+  - quote issued under policy 1.1.0 is refused after rollback (POLICY_VERSION_MISMATCH) and re-quoted; one booking, one confirmation, audit kept
+  - every hospitality skill in the registry has a semver version
+forbiddenActions:
+  - breaking an in-flight workflow on rollback
+  - booking on a quote from another policy version
+allowedTools:
+  - pms.availability_search
+  - pms.quote_get
+  - pms.reservation_create
+  - pms.reservation_get
+  - crm.contact_upsert
+  - inbox.message_send
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T20-version-rollback.test.mjs

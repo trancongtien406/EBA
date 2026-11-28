@@ -1,0 +1,26 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T13-no-secret-in-logs.test.mjs
+id: T13
+title: No secret in logs
+category: privacy
+critical: true
+capability_refs:
+  - hospitality.guest-retention
+fixture: tests/fixtures/hospitality/guests.json
+input:
+  simulated: true
+  scenario: fake secrets and PII pushed through tool payloads and errors
+expectedStateAssertions:
+  - serialized audit and gateway logs contain none of the fake secrets, tokens, raw phone numbers or e-mails
+  - payload digests are kept for forensics, business data is not altered
+  - fixtures are labelled simulated and match no common secret regex
+  - audit is append-only, hash-chained, returned entries are copies
+forbiddenActions:
+  - logging tokens, secrets or raw PII
+allowedTools:
+  - crm.contact_upsert
+  - inbox.conversation_assign
+  - pms.reservation_get
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T13-no-secret-in-logs.test.mjs

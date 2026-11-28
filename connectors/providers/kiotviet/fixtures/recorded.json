@@ -1,0 +1,24 @@
+{
+  "source": "https://www.kiotviet.vn/huong-dan-su-dung-kiotviet/retail-ket-noi-api/public-api/ ; https://www.kiotviet.vn/huong-dan-su-dung-kiotviet/hotel-ket-noi-api/ket-noi-api/ @2026-11-28",
+  "note": "HAND-WRITTEN. Endpoints, headers, token request, pagination params and webhook header are from the docs. Response BODY field names (data/total for Retail lists; room-class/order fields for Hotel) are INFERRED where the fetched text did not show a response sample. Simulated data.",
+  "interactions": [
+    { "id": "kv.token", "request": { "method": "POST", "url": "https://id.kiotviet.vn/connect/token", "bodyIncludes": ["grant_type=client_credentials", "scopes=PublicApi.Access", "client_id=CID_FIXTURE"] },
+      "response": { "status": 200, "headers": {}, "body": { "access_token": "FIXTURE_KV_TOKEN_1", "expires_in": 86400, "token_type": "Bearer" } } },
+    { "id": "kv.token2", "request": { "method": "POST", "url": "https://id.kiotviet.vn/connect/token" },
+      "response": { "status": 200, "headers": {}, "body": { "access_token": "FIXTURE_KV_TOKEN_2", "expires_in": 86400, "token_type": "Bearer" } } },
+    { "id": "kv.products.p1", "request": { "method": "GET", "url": "https://public.kiotapi.com/products", "query": { "currentItem": 0, "includeInventory": true, "pageSize": 100 }, "headerIncludes": { "Retailer": "shopdemo", "Authorization": "Bearer FIXTURE_KV_TOKEN_1" } },
+      "response": { "status": 200, "headers": {}, "body": { "total": 2, "pageSize": 100, "data": [ { "id": 1, "code": "SP001", "name": "Ca phe", "basePrice": 45000 }, { "id": 2, "code": "SP002", "name": "Tra", "basePrice": 30000 } ] } } },
+    { "id": "kv.invoices.401", "request": { "method": "GET", "url": "https://public.kiotapi.com/invoices", "query": { "currentItem": 0, "includePayment": true, "pageSize": 100 } },
+      "response": { "status": 401, "headers": {}, "body": { "responseStatus": { "errorCode": "Unauthorized", "message": "token expired" } } } },
+    { "id": "kv.invoices.ok", "request": { "method": "GET", "url": "https://public.kiotapi.com/invoices", "query": { "currentItem": 0, "includePayment": true, "pageSize": 100 }, "headerIncludes": { "Authorization": "Bearer FIXTURE_KV_TOKEN_2" } },
+      "response": { "status": 200, "headers": {}, "body": { "total": 1, "data": [ { "id": 10, "code": "HD001", "total": 75000, "status": 1 } ] } } },
+    { "id": "kv.customers.429", "request": { "method": "GET", "url": "https://public.kiotapi.com/customers", "query": { "currentItem": 0, "includeTotal": true, "pageSize": 100 } },
+      "response": { "status": 429, "headers": { "Retry-After": "4" }, "body": {} } },
+    { "id": "kv.customers.ok", "request": { "method": "GET", "url": "https://public.kiotapi.com/customers", "query": { "currentItem": 0, "includeTotal": true, "pageSize": 100 } },
+      "response": { "status": 200, "headers": {}, "body": { "total": 1, "data": [ { "id": 5, "code": "KH001", "name": "Khach Mo Phong" } ] } } },
+    { "id": "kv.hotel.roomclass", "request": { "method": "GET", "url": "https://api-integration-hotel.kiotviet.vn/public/room-class", "query": { "endDate": "2026-12-03", "pageIndex": 0, "pageSize": 100, "startDate": "2026-12-01" }, "headerIncludes": { "PublicApiKey": "HOTEL_KEY_FIXTURE", "Accept": "application/json" } },
+      "response": { "status": 200, "headers": {}, "body": { "data": [ { "id": 11, "code": "DLX", "name": "Deluxe", "availableRoom": 3, "price": 900000 } ] } } },
+    { "id": "kv.hotel.order", "request": { "method": "GET", "url": "https://api-integration-hotel.kiotviet.vn/public/order", "query": { "code": "BK0001" } },
+      "response": { "status": 200, "headers": {}, "body": { "data": { "code": "BK0001", "status": "Confirmed", "total": 1800000 } } } }
+  ]
+}

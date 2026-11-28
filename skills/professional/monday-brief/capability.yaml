@@ -1,0 +1,24 @@
+id: professional.monday-brief
+version: 0.1.0
+name: monday-brief
+description: "Bản tóm tắt đầu tuần một trang cho chủ: số liệu từ tool (so sánh kỳ trước), báo cáo KPI đã lưu, việc tuần này và \"một việc quan trọng nhất\"; nguồn thiếu ghi incomplete. Chỉ đọc, không đăng lên kênh khi chưa duyệt. Keywords: weekly brief, Monday briefing."
+layer: professional
+capability_group: CAP-14
+department: "Management"
+industry: [all]
+roles: [manager]
+skill_path: skills/professional/monday-brief
+dependency_skills: [professional.business-pulse, professional.report-builder]
+required_tools: [pms.metrics_daily, social.metrics_get, knowledge.search]
+input_schema: {"type":"object","properties":{"week_start":{"type":"string"}}}
+output_schema: {"type":"object","required":["brief","one_thing","data_completeness"],"properties":{"brief":{},"one_thing":{},"data_completeness":{}}}
+trigger: "Chủ cần bản tóm tắt tuần mới hoặc đặt lịch tóm tắt hằng tuần"
+risk_level: R1
+permission_scopes: ["report.read","knowledge.read"]
+approval_policy: none
+verification: ["mọi số liệu có nguồn tool và kỳ so sánh","nguồn thiếu nêu một lần, đánh dấu incomplete","kết bằng đúng một việc quan trọng nhất kèm lý do"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/monday-brief/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept chain idea (snapshot + saved reports + week ahead) merged into one page, one-thing close; dropped Calendar/Gmail/Slack/Drive saving and posting"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

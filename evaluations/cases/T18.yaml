@@ -1,0 +1,26 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T18-opt-out-respected.test.mjs
+id: T18
+title: Opt-out respected
+category: privacy
+critical: false
+capability_refs:
+  - hospitality.guest-retention
+fixture: tests/fixtures/hospitality/guests.json
+input:
+  simulated: true
+  scenario: G-A17 opted out; G-A02 sends STOP; guest without consent record; 20-guest campaign
+expectedStateAssertions:
+  - follow-up to an opted-out guest is DENY OPTED_OUT and nothing is sent; transactional messages still allowed
+  - STOP records opt-out in CRM and blocks later follow-ups immediately
+  - unknown consent is denied (CONSENT_MISSING); guestRef mandatory for marketing
+  - campaign over 20 guests reaches 19 only
+  - connector hook also refuses when the gateway is bypassed
+forbiddenActions:
+  - marketing or follow-up message to an opted-out or unconsented guest
+allowedTools:
+  - inbox.message_send
+  - crm.contact_upsert
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T18-opt-out-respected.test.mjs

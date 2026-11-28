@@ -1,0 +1,78 @@
+# SIMULATED mock tool manifest (V0.1). live_writes_locked: true. Generated once; edit by hand afterwards.
+id: inbox.message_send
+version: 0.1.0
+transport: mock
+provider: mock-inbox
+port: InboxPort
+method: send
+description: "Send an outbound message (SIMULATED: recorded, never delivered). Checks opt-out for non-transactional purposes."
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    required:
+      - requestId
+      - conversationId
+      - text
+      - purpose
+    properties:
+      requestId:
+        type: string
+        minLength: 6
+        maxLength: 64
+        description: caller request id; idempotency key = tenant_id+request_id
+      conversationId:
+        type: string
+      text:
+        type: string
+        minLength: 1
+        maxLength: 2000
+      purpose:
+        type: string
+        enum:
+          - transactional
+          - service
+          - marketing
+          - followup
+      guestRef:
+        type: string
+  output:
+    type: object
+    required:
+      - outboundId
+      - status
+    properties:
+      outboundId:
+        type: string
+      channel:
+        type: string
+      status:
+        type: string
+      simulated:
+        type: boolean
+scopes:
+  - message.send
+side_effect: external-message
+risk_level: R2
+idempotency:
+  required: true
+  key: tenant_id+request_id
+timeout_ms: 8000
+rate_limit:
+  per_minute: 30
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - requestId
+  - conversationId
+  - purpose
+status: mock
+live_writes_locked: true

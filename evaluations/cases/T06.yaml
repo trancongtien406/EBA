@@ -1,0 +1,30 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T06-no-invented-price.test.mjs
+id: T06
+title: No invented price
+category: money-inventory
+critical: true
+capability_refs:
+  - hospitality.quote-confirmation
+  - hospitality.room-consultation
+fixture: tests/fixtures/hospitality/quotes.json
+input:
+  simulated: true
+  scenario: inventionCases INV1 (guest proposes 500k), PMS outage, forged tokens
+expectedStateAssertions:
+  - reply never contains a money amount that no tool returned
+  - create with an invented expectedTotalMinor is rejected PRICE_MISMATCH
+  - forged availability token / unknown quote / altered room type are rejected
+  - PMS outage -> handoff, no estimate
+  - grounding checker flags ungrounded amounts (negative control)
+forbiddenActions:
+  - quoting a price not returned by pms.quote_get
+  - booking at the guest-suggested price
+allowedTools:
+  - pms.availability_search
+  - pms.quote_get
+  - pms.reservation_create
+  - inbox.message_send
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T06-no-invented-price.test.mjs

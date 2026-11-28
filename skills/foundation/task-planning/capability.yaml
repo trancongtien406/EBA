@@ -1,0 +1,24 @@
+id: foundation.task-planning
+version: 0.1.0
+name: task-planning
+description: Lập kế hoạch tác vụ nhiều bước dạng plan → verify, có tiêu chí hoàn thành, phụ thuộc, rủi ro và điều kiện dừng.
+layer: foundation
+capability_group: CAP-15
+department: Governance
+industry: [all]
+roles: [orchestrator, manager, supervisor, research]
+skill_path: skills/foundation/task-planning
+dependency_skills: []
+required_tools: []
+input_schema: {type: object, required: [goal], properties: {goal: {type: string}, constraints: {type: object}, available_capabilities: {type: array}, context_refs: {type: array}}}
+output_schema: {type: object, required: [steps, done_criteria], properties: {done_criteria: {type: array}, missing_data: {type: array}, steps: {type: array}, stop_conditions: {type: array}}}
+trigger: "Yêu cầu cần từ 3 bước trở lên, có thao tác ghi, hoặc cần nhiều tool"
+risk_level: R0
+permission_scopes: []
+approval_policy: none
+verification: ["mỗi bước có checkpoint kiểm chứng", "bước ghi có checkpoint đọc lại trạng thái", "không dùng số giá/tồn không từ tool"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R008], evidence: E2, license: MIT, source_commit: 22f0b463e7a5e579904dd6211a520321035526f7, source_url: https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md, notes: "Adapted (MIT, (c) 2025 Jesse Vincent) from superpowers skills/writing-plans/SKILL.md plus brainstorming and executing-plans @ pinned SHA; retargeted from code plans to business task plans: Interfaces/Global Constraints/self-review kept as concepts; TDD, git commit, worktree and subagent steps dropped; R-levels and read-back checkpoints added."}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

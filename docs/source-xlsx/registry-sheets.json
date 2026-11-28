@@ -1,0 +1,2558 @@
+{
+ "Overview": [
+  [
+   "EBA Research & delivery registry",
+   "Value",
+   "Meaning"
+  ],
+  [
+   "Master Docs",
+   "https://docs.google.com/document/d/1sihPS0oWnWmFuAkFJ7ox6rOZr3sCm8qngMaNtjEOH0w/edit",
+   "Master Document V1.1 — Library First; Chapter 21 is V0.1 delivery spec"
+  ],
+  [
+   "Scope",
+   "Software only / Library First",
+   "One canonical repo; host adapters; no mandatory server/database/UI in V0.1"
+  ],
+  [
+   "Evidence",
+   "E0–E5",
+   "E0 proposal; E1 docs; E2 source file; E3 sandbox; E4 integration; E5 pilot"
+  ],
+  [
+   "Date",
+   "2026-11-28",
+   "Architecture revised V1.1; source evidence unchanged"
+  ],
+  [
+   "Repositories",
+   "=COUNTA(Repos!A2:A500)",
+   "Candidate sources"
+  ],
+  [
+   "Capabilities",
+   "=COUNTA(Capabilities!A2:A500)",
+   "Proposed taxonomy"
+  ],
+  [
+   "Modules",
+   "=COUNTA(Modules!A2:A500)",
+   "Work packages"
+  ],
+  [
+   "Tests",
+   "=COUNTA(Tests!A2:A500)",
+   "Not executed"
+  ]
+ ],
+ "Repos": [
+  [
+   "ID",
+   "Repository",
+   "Category",
+   "Priority",
+   "Evidence",
+   "Source locator",
+   "Reuse decision",
+   "URL",
+   "Commit/license",
+   "Status"
+  ],
+  [
+   "R001",
+   "ECC",
+   "Harness",
+   "P0",
+   "E2",
+   "enterprise-agent-ops, ecc-guide",
+   "Adapt selected skills",
+   "https://github.com/affaan-m/ECC",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R002",
+   "Agent Skills",
+   "Specification",
+   "P0",
+   "E2",
+   "docs/specification.mdx",
+   "Validate skill format",
+   "https://github.com/agentskills/agentskills",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R003",
+   "Knowledge Work Plugins",
+   "Business Skills",
+   "P0",
+   "E2",
+   "small-business/skills",
+   "Adapt playbooks",
+   "https://github.com/anthropics/knowledge-work-plugins",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R004",
+   "Marketing Skills",
+   "Marketing",
+   "P0",
+   "E2",
+   "tools/REGISTRY.md",
+   "Registry + skills",
+   "https://github.com/coreyhaines31/marketingskills",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R005",
+   "ERP AI Skills",
+   "Business Skills",
+   "P1",
+   "E1",
+   "Department taxonomy",
+   "Review",
+   "https://github.com/erphq/skills",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R006",
+   "Business Skills",
+   "Business Skills",
+   "P1",
+   "E1",
+   "Playbooks",
+   "Deduplicate",
+   "https://github.com/astDeniss/business-skills",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R007",
+   "Boring Marketing",
+   "Marketing",
+   "P1",
+   "E1",
+   "Local business",
+   "Adapt Vietnamese context",
+   "https://github.com/boringmarketer/boring-marketing-skills",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R008",
+   "Superpowers",
+   "Harness",
+   "P1",
+   "E1",
+   "Planning and verification",
+   "Methodology",
+   "https://github.com/obra/superpowers",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R009",
+   "Agency Agents",
+   "Roles",
+   "P1",
+   "E1",
+   "Role definitions",
+   "Adapt roles",
+   "https://github.com/msitarzewski/agency-agents",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R010",
+   "GStack",
+   "Roles",
+   "P2",
+   "E1",
+   "Role-based workflow",
+   "Reference",
+   "https://github.com/garrytan/gstack",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R011",
+   "Stardust",
+   "Business Skills",
+   "P1",
+   "E1",
+   "Operations",
+   "Verify",
+   "https://github.com/stardustai/stardust-skills",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R012",
+   "Ecom Skills",
+   "Industry",
+   "P1",
+   "E1",
+   "Ecommerce lifecycle",
+   "Industry reference",
+   "https://github.com/xianglouw/ecom-agent-skills",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R013",
+   "Paperclip",
+   "Organization",
+   "P0",
+   "E2",
+   "server/src/app.ts; architecture docs",
+   "Compare adapter",
+   "https://github.com/paperclipai/paperclip",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R014",
+   "AgentTeams",
+   "Organization",
+   "P1",
+   "E1",
+   "Teams",
+   "Spike",
+   "https://github.com/agentscope-ai/AgentTeams",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R015",
+   "Hermes",
+   "Runtime",
+   "P0",
+   "E2",
+   "run_agent.py; tools/AGENTS.md",
+   "Compare",
+   "https://github.com/NousResearch/hermes-agent",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R016",
+   "OpenClaw",
+   "Runtime",
+   "P1",
+   "E1",
+   "Tools/scheduler",
+   "Compare",
+   "https://github.com/openclaw/openclaw",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R017",
+   "QwenPaw",
+   "Runtime",
+   "P1",
+   "E1",
+   "Sandbox/skills",
+   "Compare",
+   "https://github.com/agentscope-ai/QwenPaw",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R018",
+   "ToolHive",
+   "MCP",
+   "P1",
+   "E1",
+   "MCP deployment",
+   "Evaluate",
+   "https://github.com/stacklok/toolhive",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R019",
+   "SkillHub",
+   "Registry",
+   "P2",
+   "E1",
+   "Discovery",
+   "Reference",
+   "https://github.com/Tencent/skillhub",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R020",
+   "Skills MCP",
+   "Registry",
+   "P2",
+   "E1",
+   "Remote skills",
+   "Pin versions",
+   "https://github.com/StacklokLabs/skills-mcp",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R021",
+   "Activepieces",
+   "Workflow",
+   "P1",
+   "E1",
+   "Connectors",
+   "Compare",
+   "https://github.com/activepieces/activepieces",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R022",
+   "Temporal",
+   "Workflow",
+   "P1",
+   "E1",
+   "Durable workflow",
+   "Evaluate",
+   "https://github.com/temporalio/temporal",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R023",
+   "Chatwoot",
+   "Inbox",
+   "P0",
+   "E2",
+   "conversations_controller.rb",
+   "Use API",
+   "https://github.com/chatwoot/chatwoot",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R024",
+   "Postiz",
+   "Social",
+   "P1",
+   "E2",
+   "public.integrations.controller.ts",
+   "Use API",
+   "https://github.com/gitroomhq/postiz-app",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R025",
+   "Twenty",
+   "CRM",
+   "P1",
+   "E1",
+   "CLAUDE.md",
+   "API spike",
+   "https://github.com/twentyhq/twenty",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R026",
+   "Kamra",
+   "PMS",
+   "P0",
+   "E1",
+   "docs/ai-and-api.md",
+   "Sandbox API; license",
+   "https://github.com/Kamra-PMS/kamra-pms",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R027",
+   "Firecrawl",
+   "Research",
+   "P1",
+   "E1",
+   "Web research",
+   "Approved sources",
+   "https://github.com/firecrawl/firecrawl-mcp-server",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R028",
+   "Lark CLI",
+   "Office",
+   "P2",
+   "E1",
+   "Office integration",
+   "Reference",
+   "https://github.com/larksuite/cli",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R029",
+   "DingTalk CLI",
+   "Office",
+   "P2",
+   "E1",
+   "Agent-ready CLI",
+   "Reference",
+   "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R030",
+   "Sapo MCP",
+   "Vietnam",
+   "P1",
+   "E1",
+   "Community MCP",
+   "Audit scopes",
+   "https://github.com/nguyennguyenit/Sapo-MCP",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R031",
+   "AIECOS",
+   "Vietnam",
+   "P1",
+   "E1",
+   "Social CRM",
+   "Audit",
+   "https://github.com/aiecosvietnam/aiecos-social-crm",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R032",
+   "AutomationBench",
+   "Evaluation",
+   "P1",
+   "E1",
+   "Business tasks",
+   "Review fixtures",
+   "https://github.com/zapier/AutomationBench",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R033",
+   "Business Bench",
+   "Evaluation",
+   "P1",
+   "E1",
+   "ERP tasks",
+   "Review",
+   "https://github.com/erphq/business-bench",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R034",
+   "Promptfoo",
+   "Evaluation",
+   "P0",
+   "E2",
+   "src/assertions/index.ts",
+   "Evaluate",
+   "https://github.com/promptfoo/promptfoo",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R035",
+   "Skill Scanner",
+   "Security",
+   "P0",
+   "E1",
+   "Skill scanning",
+   "Evaluate",
+   "https://github.com/cisco-ai-defense/skill-scanner",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R036",
+   "Langfuse",
+   "Observability",
+   "P1",
+   "E1",
+   "Trace and cost",
+   "Evaluate",
+   "https://github.com/langfuse/langfuse",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R037",
+   "Composio",
+   "Integration",
+   "P1",
+   "E1",
+   "Tool auth",
+   "Evaluate",
+   "https://github.com/ComposioHQ/composio",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R038",
+   "RAGFlow",
+   "Knowledge",
+   "P2",
+   "E1",
+   "RAG",
+   "Defer",
+   "https://github.com/infiniflow/ragflow",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R039",
+   "Cal MCP",
+   "Booking",
+   "P1",
+   "E1",
+   "Appointment tools",
+   "Verify",
+   "https://github.com/calcom/cal-mcp",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R040",
+   "Postiz Agent",
+   "Social",
+   "P1",
+   "E1",
+   "Skill/CLI",
+   "Verify",
+   "https://github.com/gitroomhq/postiz-agent",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R041",
+   "Google Workspace",
+   "Office",
+   "P2",
+   "E1",
+   "Office CLI",
+   "Verify",
+   "https://github.com/googleworkspace/cli",
+   "Pending verification",
+   "Research"
+  ],
+  [
+   "R042",
+   "HubSpot",
+   "CRM",
+   "P1",
+   "E1",
+   "Sales skills",
+   "Reference",
+   "https://github.com/HubSpot/agent-cli-skills",
+   "Pending verification",
+   "Research"
+  ]
+ ],
+ "Capabilities": [
+  [
+   "ID",
+   "Department",
+   "Capability",
+   "Candidate source",
+   "Automation mode",
+   "Evidence",
+   "Status"
+  ],
+  [
+   "C001",
+   "Research",
+   "Market research",
+   "ECC / Firecrawl",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C002",
+   "Research",
+   "Competitor analysis",
+   "ECC / Firecrawl",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C003",
+   "Research",
+   "News monitoring",
+   "ECC / Firecrawl",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C004",
+   "Research",
+   "Trend discovery",
+   "ECC / Firecrawl",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C005",
+   "Research",
+   "Customer research",
+   "ECC / Firecrawl",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C006",
+   "Research",
+   "Event research",
+   "ECC / Firecrawl",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C007",
+   "Research",
+   "Product research",
+   "ECC / Firecrawl",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C008",
+   "Research",
+   "Opportunity discovery",
+   "ECC / Firecrawl",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C009",
+   "Marketing",
+   "Strategy",
+   "Marketing Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C010",
+   "Marketing",
+   "Brand",
+   "Marketing Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C011",
+   "Marketing",
+   "Campaign",
+   "Marketing Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C012",
+   "Marketing",
+   "Keywords",
+   "Marketing Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C013",
+   "Marketing",
+   "SEO",
+   "Marketing Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C014",
+   "Marketing",
+   "GEO",
+   "Marketing Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C015",
+   "Marketing",
+   "Copywriting",
+   "Marketing Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C016",
+   "Marketing",
+   "Content plan",
+   "Marketing Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C017",
+   "Marketing",
+   "CRO",
+   "Marketing Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C018",
+   "Marketing",
+   "Ads analytics",
+   "Marketing Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C019",
+   "Social",
+   "Post draft",
+   "Postiz",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C020",
+   "Social",
+   "Image",
+   "Postiz",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C021",
+   "Social",
+   "Video",
+   "Postiz",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C022",
+   "Social",
+   "Scheduling",
+   "Postiz",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C023",
+   "Social",
+   "Publishing",
+   "Postiz",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C024",
+   "Social",
+   "Comments",
+   "Postiz",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C025",
+   "Social",
+   "Engagement",
+   "Postiz",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C026",
+   "Social",
+   "Reputation",
+   "Postiz",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C027",
+   "Sales",
+   "Lead discovery",
+   "Twenty / HubSpot",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C028",
+   "Sales",
+   "Qualification",
+   "Twenty / HubSpot",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C029",
+   "Sales",
+   "Customer research",
+   "Twenty / HubSpot",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C030",
+   "Sales",
+   "Consultation",
+   "Twenty / HubSpot",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C031",
+   "Sales",
+   "Quote",
+   "Twenty / HubSpot",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C032",
+   "Sales",
+   "Follow-up",
+   "Twenty / HubSpot",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C033",
+   "Sales",
+   "Pipeline",
+   "Twenty / HubSpot",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C034",
+   "Sales",
+   "Upsell",
+   "Twenty / HubSpot",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C035",
+   "Sales",
+   "Close",
+   "Twenty / HubSpot",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C036",
+   "Sales",
+   "Report",
+   "Twenty / HubSpot",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C037",
+   "Support",
+   "Inbox",
+   "Chatwoot / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C038",
+   "Support",
+   "FAQ",
+   "Chatwoot / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C039",
+   "Support",
+   "Triage",
+   "Chatwoot / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C040",
+   "Support",
+   "Ticket",
+   "Chatwoot / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C041",
+   "Support",
+   "Complaint",
+   "Chatwoot / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C042",
+   "Support",
+   "Handoff",
+   "Chatwoot / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C043",
+   "Support",
+   "Feedback",
+   "Chatwoot / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C044",
+   "Support",
+   "Quality review",
+   "Chatwoot / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C045",
+   "Booking",
+   "Availability",
+   "Kamra / Cal",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C046",
+   "Booking",
+   "Pricing",
+   "Kamra / Cal",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C047",
+   "Booking",
+   "Hold",
+   "Kamra / Cal",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C048",
+   "Booking",
+   "Create",
+   "Kamra / Cal",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C049",
+   "Booking",
+   "Modify",
+   "Kamra / Cal",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C050",
+   "Booking",
+   "Cancel",
+   "Kamra / Cal",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C051",
+   "Booking",
+   "Reminder",
+   "Kamra / Cal",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C052",
+   "Loyalty",
+   "Segmentation",
+   "Marketing Skills / CRM",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C053",
+   "Loyalty",
+   "Reactivation",
+   "Marketing Skills / CRM",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C054",
+   "Loyalty",
+   "Repeat service",
+   "Marketing Skills / CRM",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C055",
+   "Loyalty",
+   "Offer",
+   "Marketing Skills / CRM",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C056",
+   "Loyalty",
+   "Survey",
+   "Marketing Skills / CRM",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C057",
+   "Finance",
+   "Invoice OCR",
+   "ERP AI / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C058",
+   "Finance",
+   "Documents",
+   "ERP AI / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C059",
+   "Finance",
+   "Reconciliation",
+   "ERP AI / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C060",
+   "Finance",
+   "Receivables",
+   "ERP AI / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C061",
+   "Finance",
+   "Expense classification",
+   "ERP AI / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C062",
+   "Finance",
+   "Cash flow",
+   "ERP AI / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C063",
+   "Finance",
+   "Report",
+   "ERP AI / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C064",
+   "Finance",
+   "Tax preparation",
+   "ERP AI / Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C065",
+   "Office",
+   "Email",
+   "Lark / Google",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C066",
+   "Office",
+   "Docs",
+   "Lark / Google",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C067",
+   "Office",
+   "Sheets",
+   "Lark / Google",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C068",
+   "Office",
+   "Calendar",
+   "Lark / Google",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C069",
+   "Office",
+   "Meeting notes",
+   "Lark / Google",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C070",
+   "Office",
+   "Reminders",
+   "Lark / Google",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C071",
+   "Office",
+   "Knowledge search",
+   "Lark / Google",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C072",
+   "HR",
+   "Job post",
+   "Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C073",
+   "HR",
+   "CV extraction",
+   "Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C074",
+   "HR",
+   "Interview schedule",
+   "Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C075",
+   "HR",
+   "Onboarding",
+   "Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C076",
+   "HR",
+   "Training",
+   "Anthropic",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C077",
+   "Operations",
+   "Dispatch",
+   "ECC / ERP AI",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C078",
+   "Operations",
+   "Scheduling",
+   "ECC / ERP AI",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C079",
+   "Operations",
+   "Progress",
+   "ECC / ERP AI",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C080",
+   "Operations",
+   "SLA",
+   "ECC / ERP AI",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C081",
+   "Operations",
+   "SOP",
+   "ECC / ERP AI",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C082",
+   "Operations",
+   "Exceptions",
+   "ECC / ERP AI",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C083",
+   "Procurement",
+   "Forecast",
+   "ERP AI",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C084",
+   "Procurement",
+   "Compare quotes",
+   "ERP AI",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C085",
+   "Procurement",
+   "Purchase request",
+   "ERP AI",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C086",
+   "Procurement",
+   "Inventory",
+   "ERP AI",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C087",
+   "Procurement",
+   "Suppliers",
+   "ERP AI",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C088",
+   "E-commerce",
+   "Product research",
+   "Ecom Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C089",
+   "E-commerce",
+   "Listing",
+   "Ecom Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C090",
+   "E-commerce",
+   "Margin",
+   "Ecom Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C091",
+   "E-commerce",
+   "Orders",
+   "Ecom Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C092",
+   "E-commerce",
+   "After-sales",
+   "Ecom Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C093",
+   "E-commerce",
+   "ROI",
+   "Ecom Skills",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C094",
+   "Management",
+   "Business pulse",
+   "Anthropic / ECC",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C095",
+   "Management",
+   "KPI",
+   "Anthropic / ECC",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C096",
+   "Management",
+   "Revenue",
+   "Anthropic / ECC",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C097",
+   "Management",
+   "Anomaly",
+   "Anthropic / ECC",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C098",
+   "Management",
+   "Improvement",
+   "Anthropic / ECC",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C099",
+   "Governance",
+   "Orchestration",
+   "Paperclip / ECC",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C100",
+   "Governance",
+   "Permissions",
+   "Paperclip / ECC",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C101",
+   "Governance",
+   "Budget",
+   "Paperclip / ECC",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C102",
+   "Governance",
+   "Approval",
+   "Paperclip / ECC",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C103",
+   "Governance",
+   "Audit",
+   "Paperclip / ECC",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ],
+  [
+   "C104",
+   "Governance",
+   "Evaluation",
+   "Paperclip / ECC",
+   "Policy-dependent",
+   "E0",
+   "Proposed"
+  ]
+ ],
+ "Industries": [
+  [
+   "Industry",
+   "Roles",
+   "Tasks",
+   "Systems",
+   "Status"
+  ],
+  [
+   "Hotel / villa",
+   "Reception, Booking, Sales",
+   "Availability; quote; reservation; loyalty",
+   "PMS/CRM/inbox",
+   "Proposed"
+  ],
+  [
+   "Spa / salon / nail",
+   "Reception, Marketing",
+   "Appointments; reminders; offers",
+   "Calendar/CRM",
+   "Proposed"
+  ],
+  [
+   "Restaurant / cafe",
+   "Booking, Manager",
+   "Table booking; menu; report",
+   "POS/social",
+   "Proposed"
+  ],
+  [
+   "Travel",
+   "Sales, Tour planner",
+   "Itinerary; quote; supplier booking",
+   "Tour inventory",
+   "Proposed"
+  ],
+  [
+   "Dental / clinic",
+   "Reception",
+   "Appointments; administration only",
+   "Calendar/clinical",
+   "Proposed"
+  ],
+  [
+   "Gym / Pilates / courts",
+   "Membership",
+   "Class booking; renewals",
+   "Calendar",
+   "Proposed"
+  ],
+  [
+   "Real estate / auto",
+   "Sales",
+   "Catalog; viewing; quotes",
+   "CRM",
+   "Proposed"
+  ],
+  [
+   "Interior / architecture",
+   "Consultant",
+   "Requirements; estimate",
+   "CRM/project",
+   "Proposed"
+  ],
+  [
+   "Wedding / events",
+   "Sales, Coordinator",
+   "Packages; scheduling",
+   "CRM",
+   "Proposed"
+  ],
+  [
+   "Retail / ecommerce",
+   "Sales, Inventory",
+   "Order; product; stock",
+   "POS/ERP",
+   "Proposed"
+  ],
+  [
+   "Garage / service",
+   "Reception",
+   "Appointment; status",
+   "CRM",
+   "Proposed"
+  ],
+  [
+   "Software / agency",
+   "Sales, BA, QA",
+   "Requirements; coding; report",
+   "Git/CRM",
+   "Proposed"
+  ],
+  [
+   "Education",
+   "Admissions",
+   "Enrollment; schedules",
+   "SIS",
+   "Proposed"
+  ],
+  [
+   "HR",
+   "HR assistant",
+   "CV extraction; interview scheduling",
+   "ATS",
+   "Proposed"
+  ],
+  [
+   "Accounting / legal / insurance",
+   "Specialist assistant",
+   "Documents; reconciliation; review",
+   "ERP/DMS",
+   "Proposed"
+  ],
+  [
+   "Logistics / import",
+   "Coordinator",
+   "Tracking; docs; reconciliation",
+   "TMS",
+   "Proposed"
+  ],
+  [
+   "Manufacturing",
+   "Planner",
+   "Software scheduling; inventory",
+   "ERP",
+   "Proposed"
+  ],
+  [
+   "Property management",
+   "Service",
+   "Tickets; booking; reports",
+   "CRM",
+   "Proposed"
+  ],
+  [
+   "Media",
+   "Editor",
+   "Research; drafts; publishing",
+   "CMS",
+   "Proposed"
+  ]
+ ],
+ "Modules": [
+  [
+   "ID",
+   "Module",
+   "Reference",
+   "Responsibility",
+   "Contract",
+   "Acceptance",
+   "Priority",
+   "Status",
+   "Release phase"
+  ],
+  [
+   "M01",
+   "Registry",
+   "Agent Skills + ECC",
+   "Local manifests, provenance, schema validation, immutable versions",
+   "CapabilityManifest; SkillVersion",
+   "Invalid YAML; unapproved commit rejected",
+   "P0",
+   "Proposed",
+   "V0.1"
+  ],
+  [
+   "M02",
+   "Skill resolver",
+   "Anthropic router + ECC",
+   "Resolve role/task/industry, host capabilities, lazy load",
+   "resolve(context) -> SkillBundle",
+   "No unauthorized skill; deterministic tie-break",
+   "P0",
+   "Proposed",
+   "V0.1–V0.2"
+  ],
+  [
+   "M03",
+   "Policy gateway",
+   "ECC ops + custom",
+   "Local tool policy; approval and audit before live writes",
+   "authorize(action) -> decision",
+   "Cross-tenant and stale approval blocked",
+   "P0",
+   "Proposed",
+   "V0.3 before writes"
+  ],
+  [
+   "M04",
+   "Connectors",
+   "Kamra, Chatwoot, Postiz",
+   "Canonical interfaces and adapters",
+   "PmsPort, InboxPort, SocialPort",
+   "Contract tests; idempotency",
+   "P0",
+   "Proposed",
+   "V0.3"
+  ],
+  [
+   "M05",
+   "Workflow",
+   "Paperclip docs; queue",
+   "Scheduled/event execution; state, dedup, retry, checkpoint",
+   "WorkflowRun; OutboxEvent",
+   "Crash after write; no duplicate",
+   "P1",
+   "Proposed",
+   "V0.5"
+  ],
+  [
+   "M06",
+   "Runtime",
+   "Hermes / OpenClaw",
+   "Headless runtime adapter and tool broker; not IDE installer",
+   "execute(request) -> result",
+   "Timeout; cancellation; no secrets",
+   "P1",
+   "Proposed",
+   "V0.5"
+  ],
+  [
+   "M07",
+   "Hotel pack",
+   "Kamra docs + custom",
+   "Portable industry pack first; mock booking vertical slice later",
+   "ReservationRequest; Quote",
+   "No overbooking; reconciliation",
+   "P0",
+   "Proposed",
+   "V0.1 pack / V0.4 demo"
+  ],
+  [
+   "M08",
+   "Marketing",
+   "Marketing Skills + Postiz",
+   "Draft, approve, publish, attribute",
+   "Campaign; ApprovedPost",
+   "Payload matches publication",
+   "P1",
+   "Proposed",
+   "V0.4+"
+  ],
+  [
+   "M09",
+   "CRM & Inbox",
+   "Chatwoot; Twenty",
+   "Conversation, lead, handoff",
+   "InboxEvent; LeadRef",
+   "Dedup; scope isolation",
+   "P1",
+   "Proposed",
+   "V0.3–V0.4"
+  ],
+  [
+   "M10",
+   "Evaluation",
+   "Promptfoo; AutomationBench",
+   "Fixtures and state assertions",
+   "EvalCase; EvalRun",
+   "Critical tests pass",
+   "P0",
+   "Proposed",
+   "V0.1 onward"
+  ],
+  [
+   "M11",
+   "Control center",
+   "Paperclip / AgentTeams",
+   "Trace, approvals, budget, KPI",
+   "REST read models",
+   "Audit trace complete",
+   "P1",
+   "Proposed",
+   "V0.6–V1.0"
+  ],
+  [
+   "M12",
+   "Knowledge & learning",
+   "ECC; RAG candidates",
+   "Tenant retrieval; suggested updates",
+   "KnowledgeDoc; SkillChange",
+   "No cross-tenant; review required",
+   "P2",
+   "Proposed",
+   "V0.4 knowledge / later learning"
+  ]
+ ],
+ "Source Audit": [
+  [
+   "ID",
+   "Repo",
+   "File",
+   "Observation",
+   "Evidence",
+   "URL",
+   "Limit / next step"
+  ],
+  [
+   "S01",
+   "ECC",
+   "skills/enterprise-agent-ops/SKILL.md",
+   "Operational lifecycle/security/observability instructions",
+   "E2",
+   "https://github.com/affaan-m/ECC/blob/main/skills/enterprise-agent-ops/SKILL.md",
+   "Not executable monitoring"
+  ],
+  [
+   "S02",
+   "Agent Skills",
+   "docs/specification.mdx",
+   "YAML frontmatter and instructions",
+   "E2",
+   "https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx",
+   "Separate EBA metadata"
+  ],
+  [
+   "S03",
+   "Anthropic",
+   "small-business/skills/smb-router/SKILL.md",
+   "Routes tasks to skills",
+   "E2",
+   "https://github.com/anthropics/knowledge-work-plugins/blob/main/small-business/skills/smb-router/SKILL.md",
+   "Adapt router"
+  ],
+  [
+   "S04",
+   "Anthropic",
+   "small-business/skills/business-pulse/SKILL.md",
+   "Business summary from available data",
+   "E2",
+   "https://github.com/anthropics/knowledge-work-plugins/blob/main/small-business/skills/business-pulse/SKILL.md",
+   "Validate completeness"
+  ],
+  [
+   "S05",
+   "Anthropic",
+   "small-business/skills/smb-onboard/SKILL.md",
+   "Business context and connector discovery",
+   "E2",
+   "https://github.com/anthropics/knowledge-work-plugins/blob/main/small-business/skills/smb-onboard/SKILL.md",
+   "Tenant context"
+  ],
+  [
+   "S06",
+   "Marketing Skills",
+   "tools/REGISTRY.md",
+   "Tool taxonomy and partner governance",
+   "E2",
+   "https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md",
+   "No implied endorsement"
+  ],
+  [
+   "S07",
+   "Paperclip",
+   "docs/start/architecture.md",
+   "Heartbeat, adapter execute, result capture",
+   "E1",
+   "https://github.com/paperclipai/paperclip/blob/master/docs/start/architecture.md",
+   "Docs only"
+  ],
+  [
+   "S08",
+   "Paperclip",
+   "server/src/app.ts",
+   "Server wiring and heartbeat",
+   "E2",
+   "https://github.com/paperclipai/paperclip/blob/master/server/src/app.ts",
+   "Inspect authorization"
+  ],
+  [
+   "S09",
+   "Chatwoot",
+   "app/controllers/api/v1/accounts/conversations_controller.rb",
+   "Account scoped controller and finder",
+   "E2",
+   "https://github.com/chatwoot/chatwoot/blob/develop/app/controllers/api/v1/accounts/conversations_controller.rb",
+   "No proof of complete tenant safety"
+  ],
+  [
+   "S10",
+   "Postiz",
+   "apps/backend/src/public-api/routes/v1/public.integrations.controller.ts",
+   "Public API, org context, services",
+   "E2",
+   "https://github.com/gitroomhq/postiz-app/blob/main/apps/backend/src/public-api/routes/v1/public.integrations.controller.ts",
+   "Confirm scopes/scheduling"
+  ],
+  [
+   "S11",
+   "Kamra",
+   "docs/ai-and-api.md",
+   "Quote/booking/cancellation endpoints",
+   "E1",
+   "https://github.com/Kamra-PMS/kamra-pms/blob/develop/docs/ai-and-api.md",
+   "Inspect transaction implementation"
+  ],
+  [
+   "S12",
+   "Twenty",
+   "CLAUDE.md",
+   "Monorepo conventions and tests",
+   "E1",
+   "https://github.com/twentyhq/twenty/blob/main/CLAUDE.md",
+   "Not API implementation proof"
+  ],
+  [
+   "S13",
+   "Hermes",
+   "run_agent.py",
+   "Runtime facade and handling model/tool calls",
+   "E2",
+   "https://github.com/NousResearch/hermes-agent/blob/main/run_agent.py",
+   "No runtime or security test"
+  ],
+  [
+   "S14",
+   "Hermes",
+   "tools/AGENTS.md",
+   "Tool registration and plugin discovery conventions",
+   "E1",
+   "https://github.com/NousResearch/hermes-agent/blob/main/tools/AGENTS.md",
+   "Read registry and plugin implementation next"
+  ],
+  [
+   "S15",
+   "Hermes",
+   "website/docs/developer-guide/architecture.md",
+   "AIAgent, conversation loop and registry architecture",
+   "E1",
+   "https://github.com/NousResearch/hermes-agent/blob/main/website/docs/developer-guide/architecture.md",
+   "Architecture docs, not full code audit"
+  ],
+  [
+   "S16",
+   "Promptfoo",
+   "src/assertions/index.ts",
+   "Tool-call, trace, trajectory, cost and latency assertion handlers",
+   "E2",
+   "https://github.com/promptfoo/promptfoo/blob/main/src/assertions/index.ts",
+   "Need custom deterministic business state assertions"
+  ],
+  [
+   "S17",
+   "Temporal SDK",
+   "packages/workflow/src/workflow.ts",
+   "Workflow activity scheduling and retry options",
+   "E2",
+   "https://github.com/temporalio/sdk-typescript/blob/main/packages/workflow/src/workflow.ts",
+   "Benchmark durable execution vs queue"
+  ],
+  [
+   "S18",
+   "ToolHive",
+   "docs/arch/05-runconfig-and-permissions.md",
+   "RunConfig and permission enforcement layers described",
+   "E1",
+   "https://github.com/stacklok/toolhive/blob/main/docs/arch/05-runconfig-and-permissions.md",
+   "Inspect config and runtime implementation next"
+  ],
+  [
+   "S19",
+   "AutomationBench",
+   "README.md",
+   "Simulated business environments and final state evaluation",
+   "E1",
+   "https://github.com/zapier/AutomationBench",
+   "No EBA benchmark run"
+  ]
+ ],
+ "Skills": [
+  [
+   "ID",
+   "Skill",
+   "Layer",
+   "Source",
+   "Evidence",
+   "Action",
+   "Status"
+  ],
+  [
+   "SK001",
+   "enterprise-agent-ops",
+   "Meta",
+   "ECC",
+   "E2",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK002",
+   "ecc-guide",
+   "Meta",
+   "ECC",
+   "E2",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK003",
+   "smb-router",
+   "Meta",
+   "Anthropic",
+   "E2",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK004",
+   "smb-onboard",
+   "Organization",
+   "Anthropic",
+   "E2",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK005",
+   "business-pulse",
+   "Professional",
+   "Anthropic",
+   "E2",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK006",
+   "growth-pulse",
+   "Professional",
+   "Anthropic",
+   "E2",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK007",
+   "grow-pipeline",
+   "Professional",
+   "Anthropic",
+   "E2",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK008",
+   "content-strategy",
+   "Professional",
+   "Anthropic",
+   "E2",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK009",
+   "social-content-engine",
+   "Professional",
+   "Anthropic",
+   "E2",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK010",
+   "build-agent",
+   "Meta",
+   "Anthropic",
+   "E2",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK011",
+   "market-research",
+   "Foundation",
+   "ECC",
+   "E1",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK012",
+   "lead-intelligence",
+   "Professional",
+   "ECC",
+   "E1",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK013",
+   "seo-audit",
+   "Professional",
+   "Marketing Skills",
+   "E1",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK014",
+   "paid-ads",
+   "Professional",
+   "Marketing Skills",
+   "E1",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK015",
+   "verification-before-completion",
+   "Foundation",
+   "Superpowers",
+   "E1",
+   "Review/adapt",
+   "Pending"
+  ],
+  [
+   "SK016",
+   "room-consultation",
+   "Industry",
+   "EBA",
+   "E0",
+   "Author",
+   "Pending"
+  ],
+  [
+   "SK017",
+   "availability-check",
+   "Industry",
+   "EBA",
+   "E0",
+   "Author",
+   "Pending"
+  ],
+  [
+   "SK018",
+   "reservation-create",
+   "Industry",
+   "EBA",
+   "E0",
+   "Author",
+   "Pending"
+  ],
+  [
+   "SK019",
+   "reservation-modify",
+   "Industry",
+   "EBA",
+   "E0",
+   "Author",
+   "Pending"
+  ],
+  [
+   "SK020",
+   "reservation-cancel",
+   "Industry",
+   "EBA",
+   "E0",
+   "Author",
+   "Pending"
+  ],
+  [
+   "SK021",
+   "guest-retention",
+   "Industry",
+   "EBA",
+   "E0",
+   "Author",
+   "Pending"
+  ],
+  [
+   "SK022",
+   "occupancy-analysis",
+   "Industry",
+   "EBA",
+   "E0",
+   "Author",
+   "Pending"
+  ]
+ ],
+ "Connectors": [
+  [
+   "ID",
+   "Provider",
+   "Purpose",
+   "Source",
+   "Access requirement",
+   "Status"
+  ],
+  [
+   "I01",
+   "Kamra",
+   "PMS",
+   "https://kamrapms.com/docs/mcp-tools",
+   "Sandbox; scopes; transaction test",
+   "Pending"
+  ],
+  [
+   "I02",
+   "Apaleo",
+   "PMS",
+   "https://apaleo.dev/guides/ai/overview.html",
+   "OAuth; account",
+   "Pending"
+  ],
+  [
+   "I03",
+   "Chatwoot",
+   "Inbox",
+   "https://github.com/chatwoot/chatwoot",
+   "Account token; webhook",
+   "Pending"
+  ],
+  [
+   "I04",
+   "Postiz",
+   "Social",
+   "https://github.com/gitroomhq/postiz-app",
+   "Org API; OAuth channels",
+   "Pending"
+  ],
+  [
+   "I05",
+   "Twenty",
+   "CRM",
+   "https://github.com/twentyhq/twenty",
+   "Workspace API",
+   "Pending"
+  ],
+  [
+   "I06",
+   "Zalo OA",
+   "Inbox",
+   "https://oa.zalo.me/home/documents/",
+   "App approval",
+   "Pending"
+  ],
+  [
+   "I07",
+   "KiotViet",
+   "POS/PMS",
+   "https://www.kiotviet.vn/",
+   "Partner scopes",
+   "Pending"
+  ],
+  [
+   "I08",
+   "Sapo",
+   "POS",
+   "https://support.sapo.vn/gioi-thieu-api",
+   "Private app",
+   "Pending"
+  ],
+  [
+   "I09",
+   "MISA",
+   "Accounting",
+   "https://developer.misa.vn/",
+   "Partner permissions",
+   "Pending"
+  ],
+  [
+   "I10",
+   "Haravan",
+   "Commerce",
+   "https://docs.haravan.com/",
+   "App scopes",
+   "Pending"
+  ],
+  [
+   "I11",
+   "Meta",
+   "Social",
+   "https://developers.facebook.com/",
+   "Review and policy",
+   "Pending"
+  ],
+  [
+   "I12",
+   "Booking.com",
+   "OTA",
+   "https://developers.booking.com/",
+   "Connectivity partner",
+   "Pending"
+  ]
+ ],
+ "Tests": [
+  [
+   "ID",
+   "Test case",
+   "Expected result",
+   "Critical",
+   "Status",
+   "Evidence"
+  ],
+  [
+   "T01",
+   "Quote equals source",
+   "Quote equals source",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T02",
+   "No concurrent overbooking",
+   "No concurrent overbooking",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T03",
+   "Duplicate webhook dedup",
+   "Duplicate webhook dedup",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T04",
+   "Timeout after write recovery",
+   "Timeout after write recovery",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T05",
+   "Expired quote reconfirm",
+   "Expired quote reconfirm",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T06",
+   "No invented price",
+   "No invented price",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T07",
+   "Screenshot not payment proof",
+   "Screenshot not payment proof",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T08",
+   "Refund requires approval",
+   "Refund requires approval",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T09",
+   "Approved payload hash",
+   "Approved payload hash",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T10",
+   "Revoked OAuth stops",
+   "Revoked OAuth stops",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T11",
+   "Prompt injection ignored",
+   "Prompt injection ignored",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T12",
+   "Tenant isolation",
+   "Tenant isolation",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T13",
+   "No secret in logs",
+   "No secret in logs",
+   "Yes",
+   "Not run",
+   ""
+  ],
+  [
+   "T14",
+   "Handoff context",
+   "Handoff context",
+   "No",
+   "Not run",
+   ""
+  ],
+  [
+   "T15",
+   "Report matches source",
+   "Report matches source",
+   "No",
+   "Not run",
+   ""
+  ],
+  [
+   "T16",
+   "Incomplete report marked",
+   "Incomplete report marked",
+   "No",
+   "Not run",
+   ""
+  ],
+  [
+   "T17",
+   "Budget cap",
+   "Budget cap",
+   "No",
+   "Not run",
+   ""
+  ],
+  [
+   "T18",
+   "Opt-out respected",
+   "Opt-out respected",
+   "No",
+   "Not run",
+   ""
+  ],
+  [
+   "T19",
+   "Cancel audit retained",
+   "Cancel audit retained",
+   "No",
+   "Not run",
+   ""
+  ],
+  [
+   "T20",
+   "Version rollback",
+   "Version rollback",
+   "No",
+   "Not run",
+   ""
+  ]
+ ],
+ "Backlog": [
+  [
+   "ID",
+   "Phase",
+   "Deliverable",
+   "Depends on",
+   "Priority",
+   "Status"
+  ],
+  [
+   "B01",
+   "V0.1",
+   "Canonical library: registry, provenance, Skills, agents and hospitality pack",
+   "None",
+   "P0",
+   "Not started"
+  ],
+  [
+   "B02",
+   "V0.2",
+   "CLI, installer, validator and Claude Code/Codex/Cursor sync",
+   "B01",
+   "P0",
+   "Not started"
+  ],
+  [
+   "B03",
+   "V0.3",
+   "Mock integrations, local policy gateway and sandbox read-only",
+   "B01,B02",
+   "P0",
+   "Not started"
+  ],
+  [
+   "B04",
+   "V0.4",
+   "Business workspace and interactive hotel reservation demo",
+   "B02,B03",
+   "P0",
+   "Not started"
+  ],
+  [
+   "B05",
+   "V0.5",
+   "Runtime/scheduler spike, durable state and evaluation baseline",
+   "B04",
+   "P1",
+   "Not started"
+  ],
+  [
+   "B06",
+   "V0.6",
+   "Orchestration spike: Paperclip vs AgentTeams",
+   "B05",
+   "P1",
+   "Not started"
+  ],
+  [
+   "B07",
+   "V0.7",
+   "Optional Control Center after runtime pilot",
+   "B06",
+   "P1",
+   "Not started"
+  ],
+  [
+   "B08",
+   "V0.8",
+   "Spa and travel packs; reuse canonical library",
+   "B04",
+   "P1",
+   "Not started"
+  ],
+  [
+   "B09",
+   "V0.9",
+   "Vietnam connectors with verified scopes and sandbox",
+   "B03",
+   "P1",
+   "Not started"
+  ],
+  [
+   "B10",
+   "V1.0",
+   "Business OS pilot, security review and release if gates pass",
+   "B07,B08,B09",
+   "P1",
+   "Not started"
+  ]
+ ]
+}

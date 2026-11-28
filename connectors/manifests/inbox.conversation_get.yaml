@@ -1,0 +1,58 @@
+# SIMULATED mock tool manifest (V0.1). live_writes_locked: true. Generated once; edit by hand afterwards.
+id: inbox.conversation_get
+version: 0.1.0
+transport: mock
+provider: mock-inbox
+port: InboxPort
+method: get
+description: Get conversation metadata (channel, guest, assignee).
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    required:
+      - conversationId
+    properties:
+      conversationId:
+        type: string
+  output:
+    type: object
+    required:
+      - conversationId
+      - channel
+    properties:
+      conversationId:
+        type: string
+      channel:
+        type: string
+      guestRef:
+        type: string
+      assignee:
+        type:
+          - string
+          - "null"
+      messageCount:
+        type: integer
+scopes:
+  - conversation.read
+side_effect: read
+risk_level: R1
+idempotency:
+  required: false
+timeout_ms: 5000
+rate_limit:
+  per_minute: 120
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - conversationId
+status: mock
+live_writes_locked: true

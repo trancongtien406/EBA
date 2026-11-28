@@ -1,0 +1,60 @@
+id: professional.paid-ads
+version: 0.1.0
+name: paid-ads
+description: "Phân tích quảng cáo trả phí (Facebook/Meta, Google, Zalo Ads) và soạn đề xuất/bản nháp để người duyệt; KHÔNG thay đổi ngân sách hay giá thầu — việc đó là R3, cấm thực thi và chuyển cho con người. Keywords: paid ads, ROAS, CPA, ads analysis."
+layer: professional
+capability_group: CAP-02
+department: Marketing
+industry:
+  - all
+roles:
+  - marketing
+  - manager
+skill_path: skills/professional/paid-ads
+dependency_skills: []
+required_tools:
+  - knowledge.search
+input_schema:
+  type: object
+  required:
+    - data
+  properties:
+    data:
+      type: object
+    goal:
+      type: string
+output_schema:
+  type: object
+  required:
+    - analysis
+    - recommendations
+  properties:
+    analysis:
+      type: array
+    recommendations:
+      type: array
+trigger: Cần phân tích hiệu quả quảng cáo trả phí hoặc đề xuất bản nháp chiến dịch
+risk_level: R1
+permission_scopes:
+  - knowledge.read
+approval_policy: none
+verification:
+  - mọi chỉ số có nguồn dữ liệu do người dùng/tool cung cấp
+  - mọi thay đổi ngân sách/bid chỉ là đề xuất gắn "cần con người thực hiện"
+  - không có lệnh thay đổi ngân sách nào được gọi
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R004
+    - S06
+  evidence: E2
+  license: MIT
+  source_commit: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+  source_url: https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/skills/ads/SKILL.md
+  notes: "Adapted (condensed, translated to Vietnamese, EBA guardrails added) from skills/ads/SKILL.md and skills/ad-creative/SKILL.md; MIT, Copyright (c) 2025 Corey Haines, attribution retained here. Pinned SHA 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64. No sponsor/partner tool treated as endorsement. Details: docs/adapted-sources/marketing-ecom.md. Dropped: account-management/optimization actions (R3, forbidden to execute)."
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

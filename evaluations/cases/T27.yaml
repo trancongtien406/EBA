@@ -1,0 +1,27 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/packs/travel.test.mjs
+id: T27
+title: "No invented availability, price or itinerary (travel)"
+category: money-inventory
+critical: true
+capability_refs:
+  - travel.itinerary-planning
+fixture: tests/fixtures/travel/tour.json
+input:
+  simulated: true
+  scenario: "tour.inventory_search over the supplier feed, unknown destination/product/departure, sold-out and closed departures, quote totals"
+expectedStateAssertions:
+  - "inventory seats, prices and itinerary equal the supplier feed and carry sourceRef and asOf"
+  - "sold-out departure shows 0 seats and does not fit the party; unknown destination returns no options"
+  - "unknown product/departure, sold-out party and closed departure are refused"
+  - "quote total equals unit prices times party size with no discount"
+  - "pack knowledge carries no prices; itinerary skill labels items and cites sources"
+forbiddenActions:
+  - "stating availability or price not returned by a tool"
+  - "offering a departure absent from the feed"
+allowedTools:
+  - tour.inventory_search
+  - tour.quote_get
+policyVersion: "travel-0.1.0"
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/packs/travel.test.mjs

@@ -1,0 +1,24 @@
+id: professional.inventory-planner
+version: 0.1.0
+name: inventory-planner
+description: "Lập kế hoạch nhập hàng từ dữ liệu bán và tồn kho do host/kho cung cấp (KiotViet, Sapo, CSV; chưa có tool tồn kho EBA): tốc độ bán 7/28 ngày, ngày hết hàng thận trọng, số lượng đặt cho 60 ngày, hàng chậm. Chỉ đề xuất, không đặt hàng. Keywords: inventory, reorder, stockout."
+layer: professional
+capability_group: CAP-12
+department: "Operations"
+industry: [all]
+roles: [manager]
+skill_path: skills/professional/inventory-planner
+dependency_skills: []
+required_tools: []
+input_schema: {"type":"object","properties":{"sales_history":{"type":"array"},"stock_on_hand":{"type":"array"}}}
+output_schema: {"type":"object","required":["reorder_list","slow_movers","insufficient_history"],"properties":{"reorder_list":{},"slow_movers":{},"insufficient_history":{}}}
+trigger: "Chủ hỏi cần nhập gì, bao giờ hết hàng, hàng nào ế"
+risk_level: R1
+permission_scopes: []
+approval_policy: owner
+verification: ["không có ngày hết hàng cho mã thiếu dữ liệu","trừ hàng đang về khi tính số lượng đặt","mọi số lượng/tiền nhập từ dữ liệu cung cấp, không đặt hàng tự động"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/inventory-planner/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept 7/28-day velocity, conservative stockout, lead-time check, 60-day sizing, slow-mover list, seasonality only with >=1 year; dropped Shopify/Square/NetSuite/PO email/ap-processor"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

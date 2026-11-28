@@ -1,0 +1,46 @@
+providerId: chatwoot
+version: 0.4.0
+name: Chatwoot (recorded fixtures + live local-sandbox trial, V0.4)
+port: InboxPort
+supportedTools: [inbox.conversation_get, inbox.message_list, inbox.message_send, inbox.conversation_assign]
+transports: [api, recorded]   # api = HttpTransport; only exercised against a loopback sandbox (allowInsecureLoopbackForTests)
+requiredScopes: [conversation.read, message.send, conversation.assign]
+authType: bearer             # Authorization: Bearer <token> (v4.19+ per docs); legacy header api_access_token
+webhookVerification: "VERIFIED LIVE (4.20.2): X-Chatwoot-Signature = sha256=HMAC-SHA256(secret, '{X-Chatwoot-Timestamp}.{raw body}'); X-Chatwoot-Delivery for dedupe (lib/webhooks/trigger.rb in the 4.20.2 image + a real delivery; older versions send no signature)"
+rateLimit: { per_minute: 60 }
+timeoutMs: 8000
+supportsIdempotency: emulated   # no idempotency key; echo_id only echoed. Ledger + reconcile-by-list
+sandbox: { available: true, notes: "EXERCISED 2026-11-28 (adapter evidence E3, gateway integration E4-sandbox): official chatwoot/chatwoot 4.20.2 (arm64) + pgvector/pgvector:pg16 + redis:7 via scripts/chatwoot-sandbox.mjs, loopback only. See docs/providers/chatwoot-live-trial.md." }
+healthCheck: "GET /api (unauthenticated, verified live: {version, queue_services, data_services}); GET /api/v1/accounts/{id}/conversations/meta not exercised"
+licenseTerms: "MIT for the open-source core as commonly stated; the sparse clone has no LICENSE file (pins: none-found) => treated as unverified; enterprise/ee directories carry separate terms. Contract-reference use only."
+source:
+  urls:
+    - https://github.com/chatwoot/chatwoot/blob/bbc5c8a169fb9d5195e4f1f0e217ef08029d0e43/app/controllers/api/v1/accounts/conversations_controller.rb
+    - https://github.com/chatwoot/chatwoot/blob/bbc5c8a169fb9d5195e4f1f0e217ef08029d0e43/swagger/paths/index.yml
+    - https://developers.chatwoot.com/api-reference/messages/create-new-message
+    - https://developers.chatwoot.com/api-reference/messages/get-messages
+    - https://developers.chatwoot.com/api-reference/conversation-assignments/assign-conversation
+    - https://www.chatwoot.com/hc/user-guide/articles/1677693021-how-to-use-webhooks
+  commit: bbc5c8a169fb9d5195e4f1f0e217ef08029d0e43
+  evidence: E2
+mode: recorded
+live_writes_locked: true
+status: draft
+checklist:
+  live_trial_evidence: "partial: adapter E3 (HttpTransport+adapter against real chatwoot 4.20.2 local sandbox, Channel::Api, 2026-11-28); gateway integration E4-sandbox (opt-out DENY, service send ALLOW, assign ALLOW, audit chain). source.evidence stays E2 (recorded fixtures). NOT proven: other channels, Cloud, other versions, load, pilot/production. See docs/providers/chatwoot-live-trial.md"
+  endpoint_schema: "done: conversation show/messages list/create/assignments request+response shapes verified live on 4.20.2 (Channel::Api); other channel classes not exercised"
+  read_write_scopes: "partial: verified live: administrator and agent tokens can both read, send and assign; a token only reaches its own account (401 \"not authorized to access this account\", mapped to POLICY_DENIED/ACCOUNT_ACCESS_DENIED); no fine scopes"
+  token_refresh: "n/a: static access token"
+  webhook_signature: "done: verified live on 4.20.2 - real delivery carries X-Chatwoot-Signature/Timestamp/Delivery; adapter verifies it; tamper/wrong secret/stale timestamp rejected. Older server versions unverified"
+  idempotency: "partial: verified live: no native key; echo_id is echoed but NOT listed; source_id + content_attributes marker ARE persisted and make reconcile exact; some channels may overwrite source_id so the marker is duplicated in content_attributes"
+  rate_limit: "partial: verified live: rack-attack answers 429 + Retry-After header + JSON body {error, retry_after} (sandbox limit lowered to 200/min/IP); production default is 3000/min/IP; no per-account limits observed"
+  pagination: "done: verified live: messages list returns newest 20 ascending; before=<id> returns the previous 20; after=<id> returns up to 100; adapter cursor walk matches the server truth for limits 20/21/50/200; conversation list not mapped"
+  sandbox: "done: official public images run locally within 2.8 GiB (web 900m, sidekiq 800m, pg 320m, redis 128m); scripts/chatwoot-sandbox.mjs up|seed|smoke|down"
+  versioning: "partial: Bearer verified on 4.20.2 (legacy api_access_token header also works); signature headers verified on 4.20.2; /api reports the server version but the adapter does not detect or gate on it"
+  tenant_mapping: "done: tenant -> accountId via adapter config; inbox/channel mapping not implemented"
+  retries: "done: reads bounded; writes never blind-retried"
+  error_taxonomy: "partial: verified live: 401 {error:\"Invalid Access Token\"} | 401 foreign account | 404 {error} | 422 {error} | 429; assign to unknown agent is 200+null (adapter maps to ASSIGNEE_NOT_ACCEPTED); POST message without content is accepted (200) - input schema (minLength 1) is the only guard"
+  audit: "partial: adapter logs tool/outcome/class only; gateway audit chain verified end to end with this adapter (live test)"
+  data_retention: "unknown"
+  license_terms: "unknown: no LICENSE in sparse clone"
+  test_fixtures: "done: recorded fixture re-aligned with real 4.20.2 shapes (still SIMULATED values); live test tests/providers-live/chatwoot.live.test.mjs (skips without EBA_CHATWOOT_URL)"

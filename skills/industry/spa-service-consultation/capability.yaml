@@ -1,0 +1,27 @@
+id: spa.service-consultation
+version: 0.1.0
+name: spa-service-consultation
+description: "Tư vấn dịch vụ spa/salon/nail từ knowledge, hỏi nhu cầu, chuyển sang đặt lịch; không chẩn đoán hay tư vấn y tế. Use for spa consultation, salon FAQ, service advice."
+layer: industry
+capability_group: CAP-05
+department: "Reception"
+industry: [spa]
+roles: [reception, sales]
+skill_path: skills/industry/spa-service-consultation
+dependency_skills: [professional.customer-consultation]
+required_tools: [knowledge.search, inbox.conversation_get, inbox.conversation_assign]
+input_schema: {type: object, required: [customerMessage], properties: {customerMessage: {type: string}, locale: {type: string}, knownNeeds: {type: object}}}
+output_schema: {type: object, required: [reply, sources], properties: {reply: {type: string}, sources: {type: array}, nextStep: {type: string}, handoff: {type: boolean}}}
+trigger: "Khách hỏi về dịch vụ spa/salon/nail, thời lượng, chuẩn bị trước buổi hẹn"
+risk_level: R1
+permission_scopes: [knowledge.read, conversation.read, conversation.assign]
+approval_policy: none
+verification:
+  - "mô tả dịch vụ truy được về knowledge.search"
+  - "không có lời khuyên y tế, chẩn đoán hay hứa hiệu quả điều trị"
+  - "không nêu giá hoặc khuyến mãi trong kỹ năng này"
+eval_suite: [T26]
+provenance: {kind: original, inspired_by: [R039, R003, S11], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; lấy cảm hứng từ hàng ngành spa ở ch.4 master doc, chỉ dùng mock port; không khẳng định hành vi của hệ thống lịch/tour thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

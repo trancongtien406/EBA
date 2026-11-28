@@ -1,0 +1,83 @@
+# SIMULATED mock tool manifest (V0.1). live_writes_locked: true. Generated once; edit by hand afterwards.
+id: crm.contact_upsert
+version: 0.1.0
+transport: mock
+provider: mock-crm
+port: CrmPort
+method: upsertContact
+description: Idempotent upsert of a contact by external reference; may update consent flags.
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    required:
+      - requestId
+      - externalRef
+    properties:
+      requestId:
+        type: string
+        minLength: 6
+        maxLength: 64
+        description: caller request id; idempotency key = tenant_id+request_id
+      externalRef:
+        type: string
+      displayName:
+        type: string
+      phone:
+        type: string
+      email:
+        type: string
+      language:
+        type: string
+        enum:
+          - vi
+          - en
+      consent:
+        type: object
+        additionalProperties: false
+        required: []
+        properties:
+          marketing:
+            type: boolean
+      tags:
+        type: array
+        items:
+          type: string
+      note:
+        type: string
+  output:
+    type: object
+    required:
+      - contactId
+    properties:
+      contactId:
+        type: string
+      created:
+        type: boolean
+      version:
+        type: integer
+scopes:
+  - contact.write
+side_effect: write
+risk_level: R2
+idempotency:
+  required: true
+  key: tenant_id+request_id
+timeout_ms: 8000
+rate_limit:
+  per_minute: 30
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - requestId
+  - externalRef
+status: mock
+live_writes_locked: true

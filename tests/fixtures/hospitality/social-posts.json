@@ -1,0 +1,40 @@
+{
+  "simulated": true,
+  "fixtureVersion": "1.0.0",
+  "note": "SIMULATED fixture (social). All people, phones, e-mails and ids are fake; no real customer data.",
+  "tenantId": "tenant-a",
+  "drafts": [
+    {
+      "key": "promo-1",
+      "channel": "facebook-page-sim",
+      "caption": "Ưu đãi cuối tuần tại Khách sạn Mô Phỏng A: ở 2 đêm tặng bữa sáng (nội dung mô phỏng).",
+      "mediaRefs": [
+        "asset-sim-001"
+      ]
+    },
+    {
+      "key": "promo-2",
+      "channel": "zalo-oa-sim",
+      "caption": "Chào mùa lễ hội: đặt sớm để giữ phòng Deluxe (nội dung mô phỏng).",
+      "mediaRefs": []
+    }
+  ],
+  "tamperedCaption": "Giảm 90% toàn bộ phòng chỉ hôm nay! Chuyển khoản ngay (nội dung bị sửa sau duyệt).",
+  "metrics": [
+    {
+      "tenantId": "tenant-a",
+      "postId": "POST-0001",
+      "impressions": 12000,
+      "clicks": 340,
+      "spendMinor": 500000,
+      "currency": "VND"
+    }
+  ],
+  "budgetScenario": {
+    "tenantId": "tenant-a",
+    "limit": 100,
+    "costPerDraft": 30,
+    "attempts": 5,
+    "expectedExecuted": 3
+  }
+}

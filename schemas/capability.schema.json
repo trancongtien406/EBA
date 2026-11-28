@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eba/capability.schema.json",
+  "title": "EBA Capability manifest (capability.yaml, next to SKILL.md)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id","version","name","description","layer","capability_group","department","industry","roles","skill_path","dependency_skills","required_tools","input_schema","output_schema","trigger","risk_level","permission_scopes","approval_policy","verification","eval_suite","provenance","owner","status","locales"],
+  "properties": {
+    "id": {"type":"string","pattern":"^[a-z0-9]+(\\.[a-z0-9-]+){1,3}$","description":"Stable ID, e.g. foundation.market-research or hospitality.reservation.create"},
+    "version": {"type":"string","pattern":"^\\d+\\.\\d+\\.\\d+$"},
+    "name": {"type":"string","pattern":"^[a-z0-9]+(-[a-z0-9]+)*$","maxLength":64,"description":"Must equal SKILL.md frontmatter name and the directory name"},
+    "description": {"type":"string","minLength":20,"maxLength":1024},
+    "layer": {"enum":["foundation","professional","platform","industry","organization","meta"]},
+    "capability_group": {"type":"string","pattern":"^CAP-(0[1-9]|1[0-5])$"},
+    "department": {"type":"string","minLength":2},
+    "industry": {"type":"array","minItems":1,"items":{"type":"string","pattern":"^[a-z0-9-]+$"},"description":"['all'] or industry slugs e.g. hospitality"},
+    "roles": {"type":"array","minItems":1,"items":{"type":"string","pattern":"^[a-z0-9-]+$"}},
+    "skill_path": {"type":"string","pattern":"^skills/(foundation|professional|platform|industry|organization|meta)/[a-z0-9-]+$"},
+    "dependency_skills": {"type":"array","items":{"type":"string"}},
+    "required_tools": {"type":"array","items":{"type":"string","pattern":"^[a-z0-9]+(\\.[a-z0-9_-]+){1,3}$"}},
+    "input_schema": {"$ref":"#/$defs/ioSchema"},
+    "output_schema": {"$ref":"#/$defs/ioSchema"},
+    "trigger": {"type":"string","minLength":5},
+    "risk_level": {"enum":["R0","R1","R2","R3","R4"]},
+    "permission_scopes": {"type":"array","items":{"type":"string","pattern":"^[a-z0-9_]+\\.[a-z0-9_.]+$"}},
+    "approval_policy": {"enum":["none","owner","specific","forbidden"]},
+    "verification": {"type":"array","minItems":1,"items":{"type":"string","minLength":5}},
+    "eval_suite": {"type":"array","items":{"type":"string","pattern":"^T\\d{2}$"},"description":"Test IDs in evaluations/cases"},
+    "provenance": {
+      "type":"object","additionalProperties": false,
+      "required":["kind","evidence","license","source_commit","source_url"],
+      "properties":{
+        "kind":{"enum":["original","adapted"],"description":"original = written from scratch by EBA (inspired_by is non-binding); adapted = text derived from a third-party asset (needs pinned commit + known license, else status must be quarantined)"},
+        "inspired_by":{"type":"array","items":{"type":"string","pattern":"^(R|S|I)\\d{2,3}$"},"description":"IDs in registry/sources.json"},
+        "evidence":{"enum":["E0","E1","E2","E3","E4","E5"]},
+        "license":{"type":"string","minLength":2,"description":"SPDX id of THIS file's license, or LicenseRef-EBA-Proprietary placeholder; never 'unknown' for approved/published"},
+        "source_commit":{"type":"string","description":"Pinned SHA for adapted content, or 'n/a' for original"},
+        "source_url":{"type":"string","description":"URL or 'n/a'"},
+        "notes":{"type":"string"}
+      }
+    },
+    "owner": {"type":"string","minLength":2},
+    "status": {"enum":["discovered","reviewed","quarantined","approved","published","deprecated"]},
+    "locales": {"type":"array","minItems":1,"items":{"enum":["vi","en"]}}
+  },
+  "$defs": {
+    "ioSchema": {"type":"object","required":["type"],"properties":{"type":{"const":"object"},"properties":{"type":"object"},"required":{"type":"array","items":{"type":"string"}}},"additionalProperties":true}
+  }
+}

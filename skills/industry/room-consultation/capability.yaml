@@ -1,0 +1,27 @@
+id: hospitality.room-consultation
+version: 0.1.0
+name: room-consultation
+description: "Tư vấn loại phòng cho khách: hỏi nhu cầu, gợi ý loại phòng từ knowledge và dữ liệu PMS, không hứa phòng khi chưa có availability. Use for room consultation, room recommendation, guest needs discovery."
+layer: industry
+capability_group: CAP-04
+department: Reception
+industry: [hospitality]
+roles: [reception, booking, sales]
+skill_path: skills/industry/room-consultation
+dependency_skills: [hospitality.availability-check]
+required_tools: [knowledge.search, pms.availability_search]
+input_schema: {type: object, required: [guestMessage], properties: {guestMessage: {type: string}, locale: {type: string}, arrivalDate: {type: string}, departureDate: {type: string}, adults: {type: integer}, children: {type: integer}}}
+output_schema: {type: object, required: [recommendations, missingFields], properties: {recommendations: {type: array}, missingFields: {type: array}, handoff: {type: boolean}}}
+trigger: "Khách hỏi tư vấn loại phòng, tiện nghi hoặc gợi ý nơi lưu trú chưa chốt ngày"
+risk_level: R1
+permission_scopes: [knowledge.read, reservation.read]
+approval_policy: none
+verification:
+  - "mọi tiện nghi nêu ra có nguồn knowledge.search"
+  - "không câu nào hứa còn phòng khi chưa có kết quả pms.availability_search"
+  - "không nêu giá trong tư vấn nếu chưa có quote từ PMS"
+eval_suite: []
+provenance: {kind: original, inspired_by: [R026, S11, R003], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

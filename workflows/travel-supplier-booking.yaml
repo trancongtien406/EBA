@@ -1,0 +1,74 @@
+id: travel.supplier-booking
+version: 0.1.0
+name: "Workflow B - Đặt dịch vụ đối tác (du lịch/lữ hành, R3)"
+# Ch.4 hàng Du lịch (B: đặt dịch vụ đối tác). R3 tài chính: duyệt cụ thể gắn payload hash. Mô phỏng, live_writes khóa; không thu/hoàn tiền.
+mode: interactive
+trigger:
+  type: manual
+  description: "Khách đã xác nhận một quote cụ thể còn hạn; điều phối viên yêu cầu đặt chỗ với nhà cung cấp."
+steps:
+  - id: check-quote
+    actor: booking
+    capability: travel.supplier-booking
+    tool: tour.quote_get
+    description: "Kiểm tra điều kiện: xác nhận khách gắn quoteId + tổng tiền; quote chưa hết hạn; nhóm không phức tạp. Thiếu -> lấy quote mới."
+    approval: none
+    on_error: "QUOTE_EXPIRED/SOLD_OUT/COMPLEX_GROUP -> dừng, quay lại travel.itinerary-quote."
+  - id: request-booking
+    actor: booking
+    capability: travel.supplier-booking
+    tool: tour.booking_create
+    description: "Gọi tạo booking (R3). Lần đầu nhận REQUIRE_APPROVAL kèm mã duyệt gắn payload hash; chưa duyệt thì chưa có booking."
+    approval: specific
+    verify: "tour.booking_get: bookingId tồn tại, status confirmed, tổng tiền bằng khoản đã duyệt."
+    on_error: "APPROVAL_INVALID -> xin duyệt mới; QUOTE_EXPIRED/PRICE_CHANGED -> báo khách xác nhận lại; UNKNOWN_OUTCOME -> reconcile theo requestId, không tạo yêu cầu mới."
+  - id: verify-booking
+    actor: supervisor
+    capability: foundation.verification-before-completion
+    tool: tour.booking_get
+    description: "Đọc lại booking từ nhà cung cấp làm nguồn xác nhận thành công và trạng thái thanh toán."
+    approval: none
+    on_error: "Không tìm thấy -> NEEDS_RECONCILIATION, không gửi xác nhận."
+  - id: send-confirmation
+    actor: reception
+    tool: inbox.message_send
+    description: "Gửi xác nhận kèm bookingId thật và trạng thái thanh toán từ nhà cung cấp (purpose transactional)."
+    approval: none
+    verify: "nội dung có bookingId trùng nhà cung cấp; không khẳng định thanh toán nếu nhà cung cấp chưa báo."
+    on_error: "Gửi lỗi -> thử lại có giới hạn, không tạo booking mới."
+  - id: update-crm
+    actor: booking
+    tool: crm.contact_upsert
+    description: "Ghi liên hệ và liên kết booking."
+    approval: none
+    verify: "contact có liên kết booking và consent đúng mức."
+  - id: handoff-human
+    actor: booking
+    tool: inbox.conversation_assign
+    description: "NEEDS_RECONCILIATION, sold out, giá đổi lớn hoặc yêu cầu ngoại lệ: chuyển người kèm requestId, quoteId, approvalId."
+    approval: none
+    verify: "conversation đã gán, tóm tắt đủ ngữ cảnh."
+timeout:
+  step_default_seconds: 60
+  tool_call_seconds: 30
+  approval_ttl_seconds: 900
+  workflow_total_seconds: 3600
+  on_timeout: "Bước ghi: đối soát theo requestId (UNKNOWN_OUTCOME) trước khi thử lại."
+retry:
+  idempotency_key: "tenant + request_id"
+  backoff: {strategy: exponential, jitter: true, base_seconds: 2, max_seconds: 60}
+  by_error_class:
+    TRANSIENT: {action: retry, max_attempts: 2}
+    POLICY_DENIED: {action: stop, note: "dừng, không đổi payload để lách"}
+    UNKNOWN_OUTCOME: {action: reconcile, note: "tour.booking_get theo requestId; chưa có thì gọi lại đúng requestId cũ; vẫn không rõ -> NEEDS_RECONCILIATION"}
+    PERMANENT: {action: handoff, note: "chuyển người xử lý"}
+compensation:
+  principles: "Hủy booking có phí hoặc hoàn tiền do người có quyền xử lý ngoài EBA; không xóa audit."
+  by_step:
+    request-booking: "Booking sai/trùng: handoff để người có quyền hủy với nhà cung cấp; không tự hoàn tiền."
+    send-confirmation: "Xác nhận nhầm: gửi đính chính và handoff."
+verification:
+  - "không có booking khi chưa có duyệt cụ thể; payload bị sửa sau duyệt bị chặn (T29)"
+  - "retry/timeout sau ghi không tạo booking trùng, không oversell (T30)"
+  - "quote hết hạn buộc xác nhận lại (T28); cô lập tenant (T31)"
+status: reviewed

@@ -1,0 +1,25 @@
+== EBA demo hotel-001 | Workflow B | SIMULATED (mock connectors, live writes locked) ==
+tenant: tenant-a | seed: 7 | fake clock: 2026-12-08T03:00:00.000Z | workflow: hospitality.reception-booking 0.1.0+<digest>
+  [resume] rebuilt 1 conversation shell(s) and pending cancel preview(s) in the in-memory mock PMS
+  [approval.granted] approval apr-0001 approved; resuming hospitality.reception-booking v0.1.0+<digest>
+  [step.succeeded] cancel-apply via pms.cancel_apply
+  [booking.cancelled] booking RSV-A-0001 cancelled (record retained)
+  [workflow.succeeded] hospitality.reception-booking succeeded
+  [reception -> G-A03] (transactional) Đã hủy đặt phòng RSV-A-0001. Phí hủy 1.200.000 ₫; việc hoàn tiền (nếu có) do kế toán xử lý, không tự động.
+
+-- Runs --
+  run-e45ee60f48348832 SUCCEEDED v0.1.0+<digest>
+    steps: cancel-preview:SUCCEEDED customer-confirmation:SUCCEEDED cancel-apply:SUCCEEDED
+-- PMS state (source of truth) --
+  RSV-A-0001 cancelled STD 2026-12-10..2026-12-12 total 2.592.000 ₫ fee 1.200.000 ₫ refundDue 800.000 ₫
+  reservation_create provider calls: 0 (reconcile uses lookup, never a blind second create)
+-- Audit (gateway, hash-chained, append-only) --
+  001 tool.invoke              pms.cancel_preview         ALLOW            POLICY_ALLOW
+  002 tool.invoke              inbox.message_send         ALLOW            POLICY_ALLOW
+  003 approval.requested       pms.cancel_apply           REQUIRE_APPROVAL CANCEL_FINANCIAL_IMPACT
+  004 approval.denied          pms.cancel_apply           DENY             SCOPE_MISSING
+  005 approval.granted         pms.cancel_apply           ALLOW            APPROVAL_GRANTED
+  006 approval.denied          pms.cancel_apply           DENY             APPROVAL_INVALID
+  007 tool.invoke              pms.cancel_apply           ALLOW            APPROVED_EXECUTION
+  008 tool.invoke              inbox.message_send         ALLOW            POLICY_ALLOW
+  chain verified: true | entries: 8 | head: 487bc6872588

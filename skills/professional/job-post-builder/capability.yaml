@@ -1,0 +1,24 @@
+id: professional.job-post-builder
+version: 0.1.0
+name: job-post-builder
+description: "Soạn bộ hồ sơ tuyển dụng từ yêu cầu của chủ: tin tuyển dụng, hướng dẫn phỏng vấn kèm thang điểm 1/3/5, rubric sàng lọc CV và mẫu thư mời nhận việc có placeholder. Không đăng tin, không sàng/xếp hạng ứng viên, không gửi thư; cần rà soát pháp lý lao động VN. Keywords: job post, interview guide, offer letter."
+layer: professional
+capability_group: CAP-10
+department: "HR"
+industry: [all]
+roles: [manager]
+skill_path: skills/professional/job-post-builder
+dependency_skills: []
+required_tools: [knowledge.search]
+input_schema: {"type":"object","properties":{"role":{"type":"string"},"brief":{"type":"string"}}}
+output_schema: {"type":"object","required":["job_post","interview_guide","screening_rubric","offer_template"],"properties":{"job_post":{},"interview_guide":{},"screening_rubric":{},"offer_template":{}}}
+trigger: "Chủ cần tuyển người, viết JD, câu hỏi phỏng vấn, thư mời nhận việc"
+risk_level: R1
+permission_scopes: ["knowledge.read"]
+approval_policy: owner
+verification: ["mỗi yêu cầu bắt buộc kiểm chứng được từ CV","lương là con số/khung hoặc bỏ mục, không \"cạnh tranh\"","thư mời có placeholder và cảnh báo rà soát pháp lý"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/job-post-builder/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept intake->post->interview guide->rubric->offer template flow and checkable-requirement rule; dropped DocuSign/browser routing, docx, web comparable research, US clauses (at-will, 401k)"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

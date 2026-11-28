@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eba/source.schema.json",
+  "title": "registry/sources.json",
+  "type": "object",
+  "required": ["repos","source_audit","connectors"],
+  "properties": {
+    "repos": {"type":"array","items":{"type":"object","required":["id","name","url","evidence","commit_sha","license","status"],"properties":{"id":{"pattern":"^R\\d{3}$"},"evidence":{"enum":["E0","E1","E2","E3","E4","E5"]}}}},
+    "source_audit": {"type":"array","items":{"type":"object","required":["id","url","evidence"],"properties":{"id":{"pattern":"^S\\d{2}$"}}}},
+    "connectors": {"type":"array","items":{"type":"object","required":["id","provider"],"properties":{"id":{"pattern":"^I\\d{2}$"}}}}
+  }
+}

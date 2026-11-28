@@ -1,0 +1,24 @@
+id: meta.eba-router
+version: 0.1.0
+name: eba-router
+description: Bộ định tuyến xác định chọn capability cho yêu cầu của chủ doanh nghiệp bằng lọc cứng rồi xếp hạng cố định, xuất SkillBundle tái lập được.
+layer: meta
+capability_group: CAP-15
+department: Governance
+industry: [all]
+roles: [orchestrator, manager, supervisor, skill-engineer]
+skill_path: skills/meta/eba-router
+dependency_skills: []
+required_tools: []
+input_schema: {type: object, required: [tenantId, roleId], properties: {tenantId: {type: string}, roleId: {type: string}, request_text: {type: string}, taskType: {type: string}, locale: {type: string}, industry: {type: string}, enabledConnectors: {type: array}, allowedScopes: {type: array}, budget: {type: object}, requestedCapability: {type: string}}}
+output_schema: {type: object, required: [bundleId, pinnedSkillVersions, toolAllowlist, contextRefs, missingDependencies, selectionReasons, tokenEstimate], properties: {bundleId: {type: string}, pinnedSkillVersions: {type: array}, toolAllowlist: {type: array}, contextRefs: {type: array}, missingDependencies: {type: array}, selectionReasons: {type: array}, tokenEstimate: {type: integer}, error: {type: string, enum: [NO_CAPABILITY, MISSING_CONNECTOR, POLICY_DENIED, CONTEXT_LIMIT]}}}
+trigger: "Yêu cầu mới của chủ doanh nghiệp chưa rõ dùng capability nào, hoặc cần liệt kê capability khả dụng của một role"
+risk_level: R0
+permission_scopes: []
+approval_policy: none
+verification: ["cùng đầu vào cho cùng bundle", "skill chưa duyệt không xuất hiện trong bundle", "thiếu connector trả lỗi có giải thích"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [S03, R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/smb-router/SKILL.md", notes: "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. smb-router: ý định->một đề xuất, connector-aware, cặp lệnh/skill; bỏ /command, artifact catalog, connector-map; giữ bộ lọc cứng xác định của EBA. Chi tiết: docs/adapted-sources/kwp-core.md"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

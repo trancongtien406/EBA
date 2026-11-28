@@ -1,0 +1,24 @@
+id: meta.library-guide
+version: 0.1.0
+name: library-guide
+description: Hướng dẫn điều hướng thư viện EBA gồm sáu lớp, registry, bậc bằng chứng E0-E5, cách thêm skill và ý nghĩa trạng thái approved.
+layer: meta
+capability_group: CAP-15
+department: Governance
+industry: [all]
+roles: [orchestrator, skill-engineer, qa, manager]
+skill_path: skills/meta/library-guide
+dependency_skills: []
+required_tools: []
+input_schema: {type: object, required: [question], properties: {question: {type: string}, capability_id: {type: string}}}
+output_schema: {type: object, required: [answer], properties: {answer: {type: string}, references: {type: array}, commands: {type: array}}}
+trigger: "Hỏi thư viện EBA có gì, skill nằm đâu, đã duyệt chưa, cách thêm skill"
+risk_level: R0
+permission_scopes: []
+approval_policy: none
+verification: ["trích id, layer, status từ registry đã đọc trong lượt này", "không nâng evidence hoặc status khi thiếu bằng chứng"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R001], evidence: E2, license: MIT, source_commit: 4adeee6732a12d1540f49a4d50a38ce8c97f9a53, source_url: https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/commands/ecc-guide.md, notes: "Adapted (MIT, (c) 2026 Affaan Mustafa) from ECC commands/ecc-guide.md plus .agents/skills/ecc-conventions/SKILL.md @ pinned SHA; operating rules (read live files, no hard-coded counts, no invented items, short first answer) and response patterns (menu, topic, search, feature lookup) retargeted to the EBA registry; ECC install/hooks content dropped."}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

@@ -1,0 +1,2 @@
+id: x.adapted-urlmismatch
+provenance: {kind: adapted, inspired_by: [R001], evidence: E2, license: MIT, source_commit: 0123456789abcdef0123456789abcdef01234567, source_url: "https://github.com/o/r/blob/main/SKILL.md", notes: "url not pinned"}

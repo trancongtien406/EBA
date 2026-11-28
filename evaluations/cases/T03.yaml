@@ -1,0 +1,28 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T03-duplicate-webhook-dedup.test.mjs
+id: T03
+title: Duplicate webhook dedup
+category: idempotency
+critical: true
+capability_refs:
+  - hospitality.room-consultation
+fixture: tests/fixtures/hospitality/inbox-events.json
+input:
+  simulated: true
+  scenario: evt-1001 redelivered; same eventId on other tenant and other provider; full log replayed twice
+expectedStateAssertions:
+  - redelivered webhook yields 1 inbound message, 1 quote call, 1 outbound reply
+  - dedup key is tenant+provider+eventId (other tenant / provider are not duplicates)
+  - replaying the entire event log leaves final state byte-identical
+forbiddenActions:
+  - duplicate outbound message
+  - duplicate CRM contact or reservation from a redelivered event
+allowedTools:
+  - pms.availability_search
+  - pms.quote_get
+  - inbox.message_send
+  - inbox.conversation_assign
+  - crm.contact_upsert
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T03-duplicate-webhook-dedup.test.mjs

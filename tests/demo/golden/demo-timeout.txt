@@ -1,0 +1,46 @@
+== EBA demo hotel-001 | Workflow B | SIMULATED (mock connectors, live writes locked) ==
+tenant: tenant-a | seed: 7 | fake clock: 2026-12-01T03:00:00.000Z | workflow: hospitality.reception-booking 0.1.0+<digest>
+-- inject fault: pms.reservation_create timeout_after_write (once) --
+-- guest G-A02 (web-chat-sim): "Cho mình đặt phòng Deluxe cho 2 người từ 10/12 đến 11/12" --
+  [webhook] demo-2001 verified, deduped, queued in outbox
+  [workflow.started] hospitality.reception-booking v0.1.0+<digest> path=12 steps
+  [step.succeeded] receive-and-dedup via inbox.message_list
+  [step.succeeded] detect-intent
+  [step.succeeded] consult-knowledge via knowledge.search
+  [step.succeeded] collect-details
+  [step.succeeded] check-availability via pms.availability_search
+  [step.succeeded] get-quote via pms.quote_get
+  [quote.created] quote Q-A-0001 1944000 VND expires 2026-12-01T03:15:00.000Z
+  [step.succeeded] send-quote via inbox.message_send
+  [run.waiting_external] customer-confirmation waits for signal customer_confirmed
+  [reception -> G-A02] (service) Báo giá Q-A-0001: 1 đêm 2026-12-10 - 2026-12-11, tổng 1.944.000 ₫ (đã gồm thuế 144.000 ₫). Báo giá hết hạn lúc 2026-12-01T03:15:00.000Z. Chính sách hủy: Hủy miễn phí trước giờ nhận phòng 14:00 (giờ địa phương) ít nhất 72 giờ; sau đó tính phí 1 đêm đầu (mô phỏng). Trả lời "đồng ý" để xác nhận.
+-- guest G-A02 (web-chat-sim): "Đồng ý, chốt đặt phòng nhé" --
+  [webhook] demo-2002 verified, deduped, queued in outbox
+  [step.succeeded] customer-confirmation
+  [step.succeeded] create-reservation via pms.reservation_create (reconciled)
+  [step.succeeded] verify-reservation via pms.reservation_get
+  [booking.confirmed] booking RSV-A-0003 confirmed 1944000 VND
+  [step.succeeded] send-confirmation via inbox.message_send
+  [step.succeeded] update-crm via crm.contact_upsert
+  [workflow.succeeded] hospitality.reception-booking succeeded
+  [reception -> G-A02] (transactional) Đặt phòng thành công. Mã đặt phòng RSV-A-0003, tổng 1.944.000 ₫.
+
+-- Runs --
+  run-21e70cf072d96abf SUCCEEDED v0.1.0+<digest>
+    steps: receive-and-dedup:SUCCEEDED detect-intent:SUCCEEDED consult-knowledge:SUCCEEDED collect-details:SUCCEEDED check-availability:SUCCEEDED get-quote:SUCCEEDED send-quote:SUCCEEDED customer-confirmation:SUCCEEDED create-reservation:SUCCEEDED verify-reservation:SUCCEEDED send-confirmation:SUCCEEDED update-crm:SUCCEEDED
+-- PMS state (source of truth) --
+  RSV-A-0003 confirmed DLX 2026-12-10..2026-12-11 total 1.944.000 ₫
+  reservation_create provider calls: 1 (reconcile uses lookup, never a blind second create)
+-- Audit (gateway, hash-chained, append-only) --
+  001 tool.invoke              inbox.message_list         ALLOW            POLICY_ALLOW
+  002 tool.invoke              knowledge.search           ALLOW            POLICY_ALLOW
+  003 tool.invoke              pms.availability_search    ALLOW            POLICY_ALLOW
+  004 tool.invoke              pms.quote_get              ALLOW            POLICY_ALLOW
+  005 tool.invoke              inbox.message_send         ALLOW            POLICY_ALLOW
+  006 tool.invoke              pms.reservation_create     ALLOW            CONNECTOR_TIMEOUT
+  007 reconcile.lookup         pms.reservation_create     ALLOW            found
+  008 tool.invoke              pms.reservation_create     ALLOW            RECONCILED
+  009 tool.invoke              pms.reservation_get        ALLOW            POLICY_ALLOW
+  010 tool.invoke              inbox.message_send         ALLOW            POLICY_ALLOW
+  011 tool.invoke              crm.contact_upsert         ALLOW            POLICY_ALLOW
+  chain verified: true | entries: 11 | head: 9096fa8b9e60

@@ -1,0 +1,42 @@
+providerId: postiz
+version: 0.3.0
+name: Postiz public API (recorded-fixture adapter, contract-only)
+port: SocialPort
+supportedTools: [social.draft_create, social.post_status, social.metrics_get]
+transports: [api, recorded]
+requiredScopes: [content.draft, content.read]
+authType: api-key            # Authorization: <key> (no Bearer prefix); OAuth tokens pos_*
+webhookVerification: "none: no inbound webhook signature scheme found in the public-api controller or fetched docs; adapter fails closed"
+rateLimit: { per_minute: 2 }  # docs conflict: 30 req/hour (posts page) vs 90/100 per hour on create-post only (intro page); conservative
+timeoutMs: 15000
+supportsIdempotency: emulated
+sandbox: { available: false, notes: "self-host only; none exercised" }
+healthCheck: "GET /public/v1/is-connected (route read in controller; not exercised)"
+licenseTerms: "AGPL-3.0 (postiz-app @6086870) - CONTRACT-ONLY: HTTP contract reference, no code or text copied; adapter is original EBA code."
+source:
+  urls:
+    - https://github.com/gitroomhq/postiz-app/blob/6086870d668a1d471437261ebd2e6dc186108a30/apps/backend/src/public-api/routes/v1/public.integrations.controller.ts
+    - https://docs.postiz.com/public-api/posts/create
+    - https://docs.postiz.com/public-api/introduction
+  commit: 6086870d668a1d471437261ebd2e6dc186108a30
+  evidence: E2
+mode: recorded
+live_writes_locked: true
+status: draft
+checklist:
+  endpoint_schema: "partial: routes verified in controller; request body for POST /posts from docs; GET /posts item shape, analytics response and post state enum INFERRED"
+  read_write_scopes: "unknown: API key is org-wide (controller uses GetOrgFromRequest); OAuth app scopes not reviewed"
+  token_refresh: "unknown: OAuth pos_ tokens mentioned in docs, refresh flow not reviewed"
+  webhook_signature: "unknown"
+  idempotency: "partial: none native; emulated + list-based reconcile (inferred shape); inconclusive reconcile stays UNKNOWN_OUTCOME"
+  rate_limit: "partial: conflicting docs"
+  pagination: "unknown: GET /posts is date-window based; GetPostsDto not in clone"
+  sandbox: "unknown"
+  versioning: "partial: /public/v1 prefix"
+  tenant_mapping: "done: tenant channel -> integrationId/identifier via adapter config"
+  retries: "done: reads bounded; writes never blind-retried"
+  error_taxonomy: "partial: status mapping per docs (400/401/403/404/413/429/5xx); error body shape undocumented"
+  audit: "partial: adapter logs only"
+  data_retention: "unknown"
+  license_terms: "done: AGPL-3.0 recorded; contract-only"
+  test_fixtures: "done: hand-written, labelled source <url>@<sha>"

@@ -1,0 +1,89 @@
+# SIMULATED mock tool manifest (V0.1). live_writes_locked: true. Generated once; edit by hand afterwards.
+id: pms.availability_search
+version: 0.1.0
+transport: mock
+provider: mock-pms
+port: PmsPort
+method: searchAvailability
+description: Search room-type availability for a stay (SIMULATED PMS; inventory comes from the tool only).
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    required:
+      - arrivalDate
+      - departureDate
+    properties:
+      arrivalDate: &a1
+        type: string
+        pattern: ^\d{4}-\d{2}-\d{2}$
+        description: local date YYYY-MM-DD
+      departureDate: *a1
+      adults:
+        type: integer
+        minimum: 1
+      children:
+        type: integer
+        minimum: 0
+      roomType: &a2
+        type: string
+        pattern: ^[A-Z]{2,6}$
+  output:
+    type: object
+    required:
+      - propertyId
+      - currency
+      - options
+    properties:
+      propertyId:
+        type: string
+      currency:
+        type: string
+        pattern: ^[A-Z]{3}$
+        description: ISO 4217
+      nights:
+        type: integer
+      options:
+        type: array
+        items:
+          type: object
+          required:
+            - roomType
+            - availableUnits
+            - nightlyRateMinor
+          properties:
+            roomType: *a2
+            name:
+              type: string
+            availableUnits:
+              type: integer
+              minimum: 0
+            nightlyRateMinor:
+              type: integer
+              description: integer minor units (VND exponent 0)
+            fitsGuests:
+              type: boolean
+scopes:
+  - availability.read
+side_effect: read
+risk_level: R1
+idempotency:
+  required: false
+timeout_ms: 5000
+rate_limit:
+  per_minute: 120
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - arrivalDate
+  - departureDate
+status: mock
+live_writes_locked: true

@@ -1,0 +1,24 @@
+id: professional.grow-pipeline
+version: 0.1.0
+name: grow-pipeline
+description: "Phân loại (triage) lead và tạo/cập nhật lead, giai đoạn pipeline và nhiệm vụ follow-up; tôn trọng opt-out. Dùng cho sales/marketing xử lý lead hằng ngày. Keywords: lead triage, pipeline, follow-up, CRM, opt-out."
+layer: professional
+capability_group: CAP-04
+department: "Sales"
+industry: [all]
+roles: [sales, marketing]
+skill_path: skills/professional/grow-pipeline
+dependency_skills: []
+required_tools: [crm.lead_create, crm.lead_update_stage, knowledge.search]
+input_schema: {"type":"object","required":["leads"],"properties":{"leads":{"type":"array"}}}
+output_schema: {"type":"object","required":["triage","followups"],"properties":{"triage":{"type":"array"},"followups":{"type":"array"}}}
+trigger: "Có lead mới/lead chưa xử lý cần phân loại và tạo việc follow-up"
+risk_level: R2
+permission_scopes: [crm.lead.write, knowledge.read]
+approval_policy: owner
+verification: ["lead opt-out không bị tạo follow-up chủ động","mỗi thay đổi giai đoạn có lý do và nguồn","ghi CRM có idempotency key"]
+eval_suite: [T18]
+provenance: {kind: adapted, inspired_by: [R003, R042], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/grow-pipeline/SKILL.md", notes: "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. grow-pipeline: giữ chuỗi thị trường->danh sách->soạn tin->ghi CRM với cổng riêng, không padding; thêm chấm điểm triage + opt-out/idempotency của EBA; bỏ Apollo/Clay/HubSpot/Zoom/artifact. Chi tiết: docs/adapted-sources/kwp-core.md"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

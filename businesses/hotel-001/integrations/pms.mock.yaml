@@ -1,0 +1,5 @@
+# Tham chiếu connector mock (simulated). Không chứa secret.
+connector: pms
+transport: mock
+credentialRef: "env:HOTEL001_PMS_TOKEN"   # placeholder; không bao giờ ghi giá trị thật
+live_writes_locked: true

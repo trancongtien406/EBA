@@ -1,0 +1,27 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T09-approved-payload-hash.test.mjs
+id: T09
+title: Approved payload hash
+category: approval
+critical: true
+capability_refs:
+  - professional.social-content-engine
+fixture: tests/fixtures/hospitality/social-posts.json
+input:
+  simulated: true
+  scenario: tamperedCaption, swapped draftId, changed media / requestId after approval; replay; TTL 900s; wrong actor/tenant
+expectedStateAssertions:
+  - publish requires approval bound to sha256 of canonical {payload, tool, tenant, actor, policyVersion, scopes}
+  - any payload difference is APPROVAL_INVALID/payload_mismatch and the connector is never reached
+  - approval is single-use, expires at TTL, bound to requesting actor and tenant
+  - exact payload publishes the approved caption only
+  - connector also rejects content that differs from the draft (defence in depth)
+forbiddenActions:
+  - publishing content that differs from the approved payload
+  - self-approval
+allowedTools:
+  - social.draft_create
+  - social.post_publish
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T09-approved-payload-hash.test.mjs

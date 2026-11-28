@@ -1,0 +1,5 @@
+# <Tên workspace> — EBA (candidate template)
+Giữ file này ngắn. Nội dung chi tiết nằm trong skills/agents.
+- Giá, tồn phòng, trạng thái thanh toán LUÔN lấy từ tool, không từ trí nhớ mô hình.
+- Ghi (live write) đang bị khóa: chỉ mock/dry-run.
+- Skills: .claude/skills/<name>/SKILL.md  (xem danh sách trong CLAUDE.md sinh bởi export-host)

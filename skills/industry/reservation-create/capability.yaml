@@ -1,0 +1,28 @@
+id: hospitality.reservation-create
+version: 0.1.0
+name: reservation-create
+description: "Tạo đặt phòng trong PMS sau khi khách xác nhận quote còn hiệu lực, idempotency theo tenant + request_id, xác minh bằng reservation_get, cập nhật CRM rồi mới gửi xác nhận. Use for create booking, reservation creation."
+layer: industry
+capability_group: CAP-06
+department: Booking
+industry: [hospitality]
+roles: [reception, booking]
+skill_path: skills/industry/reservation-create
+dependency_skills: [hospitality.quote-confirmation, hospitality.availability-check]
+required_tools: [pms.reservation_create, pms.reservation_get, crm.contact_upsert, crm.lead_update_stage, inbox.message_send]
+input_schema: {type: object, required: [requestId, tenantId, quoteId, confirmation, guestContactRef], properties: {requestId: {type: string}, tenantId: {type: string}, quoteId: {type: string}, confirmation: {type: object}, guestContactRef: {type: string}, source: {type: string}}}
+output_schema: {type: object, required: [status], properties: {status: {enum: [created_verified, needs_reconfirmation, pending_reconcile, handoff, rejected]}, reservationId: {type: string}, idempotencyKey: {type: string}}}
+trigger: "Khách đã xác nhận quote còn hạn và yêu cầu giữ/đặt phòng"
+risk_level: R2
+permission_scopes: [reservation.read, reservation.create, crm.write, message.send]
+approval_policy: none
+verification:
+  - "reservationId do PMS trả về và pms.reservation_get xác nhận tồn tại"
+  - "giá reservation_get khớp amountMinor của quote"
+  - "tin nhắn xác nhận chỉ gửi sau khi verify"
+  - "không có hai reservation cho cùng idempotency key"
+eval_suite: [T02, T03, T04, T07]
+provenance: {kind: original, inspired_by: [R026, S11], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

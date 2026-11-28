@@ -1,0 +1,24 @@
+id: professional.ticket-deflector
+version: 0.1.0
+name: ticket-deflector
+description: "Xử lý yêu cầu/khiếu nại của khách: đọc hội thoại, tìm chính sách đúng trong knowledge, soạn nháp trả lời đúng giọng chủ và đúng chính sách, đánh dấu ngoại lệ chuyển người. Hoàn tiền/thanh toán ngoài phạm vi. Gửi chỉ qua inbox.message_send sau duyệt. Keywords: support ticket, complaint, escalation."
+layer: professional
+capability_group: CAP-05
+department: "Customer Service"
+industry: [all]
+roles: [reception, supervisor]
+skill_path: skills/professional/ticket-deflector
+dependency_skills: [professional.customer-consultation]
+required_tools: [inbox.conversation_get, inbox.message_list, knowledge.search, inbox.conversation_assign, inbox.message_send]
+input_schema: {"type":"object","properties":{"conversation_id":{"type":"string"}}}
+output_schema: {"type":"object","required":["issue","policy_basis","reply_draft","handoff"],"properties":{"issue":{},"policy_basis":{},"reply_draft":{},"handoff":{}}}
+trigger: "Khách phàn nàn, hỏi đơn/chính sách, hoặc chủ cần nháp trả lời khách"
+risk_level: R2
+permission_scopes: ["conversation.read","knowledge.read","conversation.assign","message.send"]
+approval_policy: owner
+verification: ["mọi cam kết khắc phục có trong chính sách đã tra","không hứa hoàn tiền/bồi thường","khiếu nại pháp lý/tranh chấp chuyển người"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/ticket-deflector/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept policy-grounded reply, never promise off-policy remedy, proactive triage idea (as list of stale conversations); dropped payments/Shopify/Stripe/Zoho Desk/JSM and the refund-issuance gate (out of scope)"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

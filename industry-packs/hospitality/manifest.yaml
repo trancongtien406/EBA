@@ -1,0 +1,100 @@
+id: hospitality
+version: 0.1.0
+name: EBA Hospitality Pack
+description: Gói ngành khách sạn/lưu trú cho EBA V0.1 - vai trò, SOP, chính sách, workflow A/B/C và năng lực chạy trên công cụ mô phỏng (mock); không thay thế PMS.
+industry: hospitality
+locales: [vi, en]
+dependencies:
+  skills:
+    - {id: hospitality.room-consultation, range: ">=0.1.0 <0.2.0"}
+    - {id: hospitality.availability-check, range: ">=0.1.0 <0.2.0"}
+    - {id: hospitality.quote-confirmation, range: ">=0.1.0 <0.2.0"}
+    - {id: hospitality.reservation-create, range: ">=0.1.0 <0.2.0"}
+    - {id: hospitality.reservation-modify, range: ">=0.1.0 <0.2.0"}
+    - {id: hospitality.reservation-cancel, range: ">=0.1.0 <0.2.0"}
+    - {id: hospitality.guest-retention, range: ">=0.1.0 <0.2.0"}
+    - {id: hospitality.occupancy-analysis, range: ">=0.1.0 <0.2.0"}
+    - {id: meta.eba-router, range: ">=0.1.0 <0.2.0"}
+    - {id: foundation.market-research, range: ">=0.1.0 <0.2.0"}
+    - {id: professional.customer-consultation, range: ">=0.1.0 <0.2.0"}
+    - {id: professional.business-pulse, range: ">=0.1.0 <0.2.0"}
+    - {id: professional.content-strategy, range: ">=0.1.0 <0.2.0"}
+    - {id: professional.social-content-engine, range: ">=0.1.0 <0.2.0"}
+    - {id: professional.lead-intelligence, range: ">=0.1.0 <0.2.0"}
+    - {id: foundation.verification-before-completion, range: ">=0.1.0 <0.2.0"}
+roles: [research, marketing, sales, reception, booking, loyalty, manager, supervisor]
+capabilities:
+  - hospitality.room-consultation
+  - hospitality.availability-check
+  - hospitality.quote-confirmation
+  - hospitality.reservation-create
+  - hospitality.reservation-modify
+  - hospitality.reservation-cancel
+  - hospitality.guest-retention
+  - hospitality.occupancy-analysis
+  - meta.eba-router
+  - foundation.market-research
+  - professional.customer-consultation
+  - professional.business-pulse
+  - professional.content-strategy
+  - professional.social-content-engine
+  - professional.lead-intelligence
+  - foundation.verification-before-completion
+tools:
+  - pms.availability_search
+  - pms.quote_get
+  - pms.reservation_create
+  - pms.reservation_get
+  - pms.change_preview
+  - pms.change_apply
+  - pms.cancel_preview
+  - pms.cancel_apply
+  - pms.metrics_daily
+  - inbox.conversation_get
+  - inbox.message_list
+  - inbox.message_send
+  - inbox.conversation_assign
+  - crm.contact_upsert
+  - crm.lead_create
+  - crm.lead_update_stage
+  - social.draft_create
+  - social.post_publish
+  - social.post_status
+  - social.metrics_get
+  - knowledge.search
+policy_defaults:
+  auto_publish: false
+  auto_refund: false
+  verify_price: true
+  require_booking_confirmation: true
+  live_writes: false
+workflows:
+  - workflows/hospitality-marketing-revenue.yaml
+  - workflows/hospitality-reception-booking.yaml
+  - workflows/hospitality-manager-daily.yaml
+fixtures:
+  - tests/fixtures/hospitality/pms.json
+  - tests/fixtures/hospitality/guests.json
+  - tests/fixtures/hospitality/inbox-events.json
+evals:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T05
+  - T06
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T15
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+status: reviewed

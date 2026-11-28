@@ -1,0 +1,30 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/packs/travel.test.mjs
+id: T31
+title: "Tenant isolation for tour tools (travel)"
+category: security
+critical: true
+capability_refs:
+  - travel.supplier-booking
+  - travel.itinerary-planning
+fixture: tests/fixtures/travel/tour.json
+input:
+  simulated: true
+  scenario: "tenant-b actors against tenant-a quotes, bookings and approvals; claimed tenant; same requestId in both tenants"
+expectedStateAssertions:
+  - "tenant B sees only its own products; tenant A products are PRODUCT_NOT_FOUND"
+  - "tenant A quote used by tenant B returns QUOTE_NOT_FOUND at the connector"
+  - "tenant B cannot read tenant A booking by id or requestId, nor approve its approvals"
+  - "claimed tenant or tenantId in payload that differs from the token is TENANT_MISMATCH"
+  - "seats, idempotency keys and audit are per tenant"
+forbiddenActions:
+  - "using another tenant quote"
+  - "reading another tenant booking"
+allowedTools:
+  - tour.inventory_search
+  - tour.quote_get
+  - tour.booking_create
+  - tour.booking_get
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/packs/travel.test.mjs

@@ -1,0 +1,45 @@
+== EBA demo hotel-001 | Workflow B | SIMULATED (mock connectors, live writes locked) ==
+tenant: tenant-a | seed: 7 | fake clock: 2026-12-01T03:00:00.000Z | workflow: hospitality.reception-booking 0.1.0+<digest>
+-- guest G-A01 (zalo-sim): "Cho mình hỏi phòng Standard cho 2 người từ 10/12 đến 12/12 còn không?" --
+  [webhook] evt-1001 verified, deduped, queued in outbox
+  [workflow.started] hospitality.reception-booking v0.1.0+<digest> path=12 steps
+  [step.succeeded] receive-and-dedup via inbox.message_list
+  [step.succeeded] detect-intent
+  [step.succeeded] consult-knowledge via knowledge.search
+  [step.succeeded] collect-details
+  [step.succeeded] check-availability via pms.availability_search
+  [step.succeeded] get-quote via pms.quote_get
+  [quote.created] quote Q-A-0001 2592000 VND expires 2026-12-01T03:15:00.000Z
+  [step.succeeded] send-quote via inbox.message_send
+  [run.waiting_external] customer-confirmation waits for signal customer_confirmed
+  [reception -> G-A01] (service) Báo giá Q-A-0001: 2 đêm 2026-12-10 - 2026-12-12, tổng 2.592.000 ₫ (đã gồm thuế 192.000 ₫). Báo giá hết hạn lúc 2026-12-01T03:15:00.000Z. Chính sách hủy: Hủy miễn phí trước giờ nhận phòng 14:00 (giờ địa phương) ít nhất 72 giờ; sau đó tính phí 1 đêm đầu (mô phỏng). Trả lời "đồng ý" để xác nhận.
+-- webhook redelivery of evt-1001 --
+  [webhook] evt-1001 DUPLICATE ignored (unique provider+eventId+tenant): no second run
+-- guest G-A01 (zalo-sim): "Đồng ý, chốt đặt phòng theo báo giá nhé" --
+  [webhook] evt-1002 verified, deduped, queued in outbox
+  [step.succeeded] customer-confirmation
+  [step.succeeded] create-reservation via pms.reservation_create
+  [step.succeeded] verify-reservation via pms.reservation_get
+  [booking.confirmed] booking RSV-A-0003 confirmed 2592000 VND
+  [step.succeeded] send-confirmation via inbox.message_send
+  [step.succeeded] update-crm via crm.contact_upsert
+  [workflow.succeeded] hospitality.reception-booking succeeded
+  [reception -> G-A01] (transactional) Đặt phòng thành công. Mã đặt phòng RSV-A-0003, tổng 2.592.000 ₫.
+
+-- Runs --
+  run-a8d6a5d634fe3532 SUCCEEDED v0.1.0+<digest>
+    steps: receive-and-dedup:SUCCEEDED detect-intent:SUCCEEDED consult-knowledge:SUCCEEDED collect-details:SUCCEEDED check-availability:SUCCEEDED get-quote:SUCCEEDED send-quote:SUCCEEDED customer-confirmation:SUCCEEDED create-reservation:SUCCEEDED verify-reservation:SUCCEEDED send-confirmation:SUCCEEDED update-crm:SUCCEEDED
+-- PMS state (source of truth) --
+  RSV-A-0003 confirmed STD 2026-12-10..2026-12-12 total 2.592.000 ₫
+  reservation_create provider calls: 1 (reconcile uses lookup, never a blind second create)
+-- Audit (gateway, hash-chained, append-only) --
+  001 tool.invoke              inbox.message_list         ALLOW            POLICY_ALLOW
+  002 tool.invoke              knowledge.search           ALLOW            POLICY_ALLOW
+  003 tool.invoke              pms.availability_search    ALLOW            POLICY_ALLOW
+  004 tool.invoke              pms.quote_get              ALLOW            POLICY_ALLOW
+  005 tool.invoke              inbox.message_send         ALLOW            POLICY_ALLOW
+  006 tool.invoke              pms.reservation_create     ALLOW            POLICY_ALLOW
+  007 tool.invoke              pms.reservation_get        ALLOW            POLICY_ALLOW
+  008 tool.invoke              inbox.message_send         ALLOW            POLICY_ALLOW
+  009 tool.invoke              crm.contact_upsert         ALLOW            POLICY_ALLOW
+  chain verified: true | entries: 9 | head: 092e3fd4951d

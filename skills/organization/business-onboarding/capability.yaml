@@ -1,0 +1,24 @@
+id: organization.business-onboarding
+version: 0.1.0
+name: business-onboarding
+description: Thu thập bối cảnh doanh nghiệp thành business.yaml và knowledge có nguồn gốc, khám phá connector, hỏi chứ không giả định giá hay tồn kho.
+layer: organization
+capability_group: CAP-14
+department: Management
+industry: [all]
+roles: [manager, orchestrator, supervisor]
+skill_path: skills/organization/business-onboarding
+dependency_skills: [foundation.verification-before-completion]
+required_tools: []
+input_schema: {type: object, required: [business_id], properties: {business_id: {type: string}, industry: {type: string}, locale: {type: string}, timezone: {type: string}, owner_answers: {type: object}, documents: {type: array}}}
+output_schema: {type: object, required: [business_yaml, facts, unknowns], properties: {business_yaml: {type: object}, facts: {type: array}, unknowns: {type: array}, connectors: {type: array}}}
+trigger: "Thiết lập workspace doanh nghiệp mới hoặc cập nhật bối cảnh và connector của doanh nghiệp"
+risk_level: R1
+permission_scopes: [workspace.read, workspace.write]
+approval_policy: none
+verification: ["business.yaml hợp lệ theo business.schema.json với 4 policy bắt buộc", "mỗi fact có nguồn, người cung cấp, ngày, độ tin cậy", "không có giá hoặc tồn trong knowledge", "chỉ ghi file sau khi chủ xác nhận"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [S05, R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/smb-onboard/SKILL.md", notes: "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. smb-onboard: giữ vòng hỏi từng câu, lưu bối cảnh sau duyệt, bộ skill khởi đầu, nhịp tuần, đường khách quay lại; đổi sang business.yaml+knowledge provenance; bỏ brand-style, welcome artifact, connector-neutrality refs. Chi tiết: docs/adapted-sources/kwp-core.md"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

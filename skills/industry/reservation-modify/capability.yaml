@@ -1,0 +1,27 @@
+id: hospitality.reservation-modify
+version: 0.1.0
+name: reservation-modify
+description: "Đổi ngày/loại phòng/số khách của đặt phòng: xem trước thay đổi và chênh lệch giá từ PMS, khách xác nhận, duyệt cụ thể theo payload hash khi đổi tiền, rồi áp dụng. Use for modify booking, change dates, amend stay."
+layer: industry
+capability_group: CAP-06
+department: Booking
+industry: [hospitality]
+roles: [reception, booking]
+skill_path: skills/industry/reservation-modify
+dependency_skills: [hospitality.availability-check, hospitality.quote-confirmation]
+required_tools: [pms.reservation_get, pms.change_preview, pms.change_apply]
+input_schema: {type: object, required: [reservationId, requestId, change], properties: {reservationId: {type: string}, requestId: {type: string}, change: {type: object}}}
+output_schema: {type: object, required: [status], properties: {status: {enum: [applied_verified, waiting_customer, waiting_approval, rejected, handoff]}, priceDeltaMinor: {type: integer}, payloadHash: {type: string}}}
+trigger: "Khách xin đổi ngày, loại phòng hoặc số khách của đặt phòng đã có"
+risk_level: R3
+permission_scopes: [reservation.read, reservation.modify]
+approval_policy: specific
+verification:
+  - "chênh lệch giá lấy từ change_preview, không tính bằng LLM"
+  - "change_apply dùng đúng payload đã được khách và người duyệt xác nhận"
+  - "reservation_get sau apply khớp preview"
+eval_suite: [T01, T09]
+provenance: {kind: original, inspired_by: [R026, S11], evidence: E0, license: LicenseRef-EBA-Proprietary, source_commit: n/a, source_url: n/a, notes: "Clean-room; chỉ dùng mock port chuẩn của EBA, không khẳng định endpoint của PMS thật"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

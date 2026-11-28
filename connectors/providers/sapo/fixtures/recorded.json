@@ -1,0 +1,12 @@
+{
+  "source": "https://support.sapo.vn/gioi-thieu-api (summarised in .sources/nguyennguyenit__Sapo-MCP/docs/sapo-api-reference.md, MIT, secondary) @2026-11-28",
+  "note": "HAND-WRITTEN, simulated data. Paths/params/scopes from the Sapo API intro; response key names (orders, products) follow that reference; rate-limit behaviour inferred.",
+  "interactions": [
+    { "id": "sapo.orders.p1", "request": { "method": "GET", "url": "https://demo.mysapo.net/admin/orders.json", "query": { "limit": 250, "page": 1, "status": "open" }, "headerIncludes": { "X-Sapo-Access-Token": "FIXTURE_SAPO_TOKEN" } },
+      "response": { "status": 200, "headers": {}, "body": { "orders": [ { "id": 1, "name": "#1001", "total_price": 150000, "financial_status": "paid" } ] } } },
+    { "id": "sapo.products.429", "request": { "method": "GET", "url": "https://demo.mysapo.net/admin/products.json", "query": { "limit": 250, "page": 1 } },
+      "response": { "status": 429, "headers": { "Retry-After": "1" }, "body": {} } },
+    { "id": "sapo.products.ok", "request": { "method": "GET", "url": "https://demo.mysapo.net/admin/products.json", "query": { "limit": 250, "page": 1 } },
+      "response": { "status": 200, "headers": {}, "body": { "products": [ { "id": 7, "title": "Ao", "variants": [ { "id": 70, "sku": "AO-S", "inventory_quantity": 12 } ] } ] } } }
+  ]
+}

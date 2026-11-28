@@ -1,0 +1,62 @@
+id: professional.local-business-marketing
+version: 0.1.0
+name: local-business-marketing
+description: "Marketing địa phương: audit Google Business Profile so với top 3 bản đồ, kế hoạch đánh giá thật, bài đăng Google, trang theo khu vực; chỉ phân tích và soạn nháp."
+layer: professional
+capability_group: CAP-02
+department: Marketing
+industry:
+  - all
+roles:
+  - marketing
+skill_path: skills/professional/local-business-marketing
+dependency_skills: []
+required_tools: []
+input_schema:
+  type: object
+  required:
+    - business
+    - service
+    - city
+  properties:
+    business:
+      type: string
+    service:
+      type: string
+    city:
+      type: string
+    observations:
+      type: array
+output_schema:
+  type: object
+  required:
+    - gaps
+    - drafts
+  properties:
+    gaps:
+      type: array
+    drafts:
+      type: array
+trigger: Doanh nghiệp địa phương muốn lên bản đồ Google, thêm đánh giá thật, cuộc gọi, tin nhắn
+risk_level: R0
+permission_scopes: []
+approval_policy: none
+verification:
+  - so sánh dựa trên quan sát có ngày/vị trí
+  - không có đánh giá giả/có thưởng
+  - bài đăng và tin nhắn là nháp chờ duyệt
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R007
+  evidence: E2
+  license: MIT
+  source_commit: bd5aaedab44368d76326d98d488697158b886679
+  source_url: https://github.com/boringmarketer/boring-marketing-skills/blob/bd5aaedab44368d76326d98d488697158b886679/skills/google-business-profile/SKILL.md
+  notes: "Adapted (merged and condensed, Vietnamese, VN local context) from boring-marketing-skills skills/google-business-profile, skills/reviews, skills/local-seo-plan; MIT, Copyright (c) 2026 Boring Marketing, LLC, attribution retained. Pinned SHA bd5aaedab44368d76326d98d488697158b886679. Dropped: python brand_context.py script calls, US FTC specifics, author's promotional 'offer line'. Details: docs/adapted-sources/marketing-ecom.md"
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

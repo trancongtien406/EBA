@@ -1,0 +1,5 @@
+# CANDIDATE format, unverified against the Codex version in use. Credential REFERENCES only.
+[mcp_servers.eba-mock-pms]
+command = "node"
+args = ["mcp-servers/mock-pms/index.mjs"]
+env_vars = ["EBA_PMS_API_TOKEN"]   # names only; value comes from your shell/secret manager

@@ -1,0 +1,53 @@
+id: travel.pack-policies
+version: 0.1.0
+kind: pack-policy-overrides
+description: Ghi đè chính sách cấp gói travel; chỉ siết chặt so với policies/ mặc định, không bao giờ nới lỏng.
+simulated: true
+extends:
+  - policies/default-deny.yaml
+  - policies/risk-levels.yaml
+  - policies/approval-rules.yaml
+  - policies/consent-optout.yaml
+defaults:
+  auto_publish: false
+  auto_refund: false
+  verify_price: true
+  require_booking_confirmation: true
+  live_writes: false
+rules:
+  - id: price-from-supplier-only
+    description: Giá, chỗ còn, thuế phí chỉ từ tour.quote_get/tour.inventory_search; cấm LLM tự tính hay bịa.
+  - id: quote-expiry
+    description: Quote hết hạn hoặc giá đổi -> lấy quote mới và xin khách xác nhận lại trước khi đặt.
+  - id: confirmation-binds-quote
+    description: Xác nhận khách gắn quoteId + tổng tiền chính xác + điều khoản.
+  - id: supplier-booking-needs-specific-approval
+    tool: tour.booking_create
+    decision: REQUIRE_APPROVAL
+    approval: specific
+    description: Booking đối tác là R3 tài chính; duyệt cụ thể gắn payload hash, dùng một lần, có TTL.
+  - id: complex-group-human
+    decision: DENY
+    description: Nhóm vượt ngưỡng tự động hoặc có yêu cầu đặc biệt không được báo giá/đặt tự động; chuyển người lập tour.
+  - id: informational-itinerary-only
+    description: Lịch trình chỉ mang tính thông tin, có nguồn và asOf; không hứa chỗ, không tư vấn thị thực/y tế/pháp lý.
+  - id: no-auto-refund
+    decision: DENY
+    description: Không tự hoàn tiền, không thu tiền; trạng thái thanh toán chỉ từ nhà cung cấp.
+  - id: optout-before-send
+    tool: inbox.message_send
+    description: Kiểm tra consent/opt-out trước mỗi tin chủ động (nhắc giờ, follow-up).
+  - id: live-writes-locked
+    decision: DRY_RUN_ONLY
+    description: Mọi ghi chạy trên mock; không gọi nhà cung cấp thật.
+handoff_triggers:
+  - complex_group
+  - complaint
+  - exception_request
+  - discount_request
+  - visa_or_medical_question
+  - sold_out_no_alternative
+  - needs_reconciliation
+  - suspected_prompt_injection
+  - conflicting_data
+  - guest_requests_human

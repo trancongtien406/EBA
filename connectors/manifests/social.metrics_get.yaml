@@ -1,0 +1,58 @@
+# SIMULATED mock tool manifest (V0.1). live_writes_locked: true. Generated once; edit by hand afterwards.
+id: social.metrics_get
+version: 0.1.0
+transport: mock
+provider: mock-social
+port: SocialPort
+method: getMetrics
+description: Get engagement/spend metrics for a post from the source.
+schema:
+  input:
+    type: object
+    additionalProperties: false
+    required:
+      - postId
+    properties:
+      postId:
+        type: string
+  output:
+    type: object
+    required:
+      - postId
+    properties:
+      postId:
+        type: string
+      impressions:
+        type: integer
+      clicks:
+        type: integer
+      spendMinor:
+        type: integer
+        description: integer minor units (VND exponent 0)
+      currency:
+        type: string
+        pattern: ^[A-Z]{3}$
+        description: ISO 4217
+scopes:
+  - content.read
+side_effect: read
+risk_level: R1
+idempotency:
+  required: false
+timeout_ms: 5000
+rate_limit:
+  per_minute: 120
+retry_policy:
+  retry_on:
+    - timeout
+    - unavailable
+  max_attempts: 2
+audit_fields:
+  - tenant_id
+  - actor_id
+  - correlation_id
+  - tool_id
+  - decision
+  - postId
+status: mock
+live_writes_locked: true

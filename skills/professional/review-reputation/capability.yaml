@@ -1,0 +1,24 @@
+id: professional.review-reputation
+version: 0.1.0
+name: review-reputation
+description: "Gom đánh giá/bình luận/phản hồi của khách (Google Maps, Facebook, Zalo) thành 3-5 chủ đề có trích dẫn nguyên văn, soạn nháp trả lời từng đánh giá, nêu khách im lặng. Không đăng công khai; chủ tự đăng. Số sao/số lượng chỉ từ dữ liệu thật. Keywords: reviews, reputation, sentiment, churn."
+layer: professional
+capability_group: CAP-03
+department: "Marketing"
+industry: [all]
+roles: [marketing, manager]
+skill_path: skills/professional/review-reputation
+dependency_skills: []
+required_tools: [inbox.message_list, social.metrics_get, social.post_status, knowledge.search]
+input_schema: {"type":"object","properties":{"period":{"type":"string"},"reviews":{"type":"array"}}}
+output_schema: {"type":"object","required":["themes","reply_drafts","quiet_customers","data_completeness"],"properties":{"themes":{},"reply_drafts":{},"quiet_customers":{},"data_completeness":{}}}
+trigger: "Chủ hỏi khách đang nói gì, có đánh giá xấu không, cần trả lời đánh giá"
+risk_level: R1
+permission_scopes: ["conversation.read","report.read","content.read","knowledge.read"]
+approval_policy: owner
+verification: ["trích dẫn khách nguyên văn kèm nguồn","không bịa số sao/số đánh giá","không đăng gì khi chưa duyệt"]
+eval_suite: []
+provenance: {kind: adapted, inspired_by: [R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/review-reputation/SKILL.md", notes: "Adapted/condensed and translated to Vietnamese from anthropics/knowledge-work-plugins (Apache-2.0, attribution kept). kept theme+verbatim quotes, reply patterns by review type, quiet-customer ranking by value; dropped Yelp/Shopify/payments disputes/Mailchimp; replies drafted only"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

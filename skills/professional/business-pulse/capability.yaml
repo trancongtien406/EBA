@@ -1,0 +1,24 @@
+id: professional.business-pulse
+version: 0.1.0
+name: business-pulse
+description: "Tóm tắt tình hình kinh doanh (business pulse) từ dữ liệu có sẵn: KPI, xu hướng, bất thường kèm bằng chứng; dữ liệu thiếu thì gắn \"incomplete\", không bịa số. Dùng khi chủ/quản lý cần báo cáo nhanh ngày/tuần. Keywords: business pulse, KPI, daily report, anomaly."
+layer: professional
+capability_group: CAP-14
+department: "Management"
+industry: [all]
+roles: [manager, research]
+skill_path: skills/professional/business-pulse
+dependency_skills: []
+required_tools: [knowledge.search, pms.metrics_daily]
+input_schema: {"type":"object","required":["period"],"properties":{"period":{"type":"string"},"focus":{"type":"array"}}}
+output_schema: {"type":"object","required":["summary","kpis","completeness"],"properties":{"summary":{"type":"string"},"kpis":{"type":"array"},"anomalies":{"type":"array"},"completeness":{"type":"string"}}}
+trigger: "Chủ/quản lý hỏi \"hôm nay/tuần này kinh doanh thế nào\", cần tóm tắt số liệu và bất thường"
+risk_level: R1
+permission_scopes: [metrics.read, knowledge.read]
+approval_policy: none
+verification: ["mọi con số có tool_call_id hoặc nguồn kèm kỳ dữ liệu","dữ liệu thiếu được gắn incomplete, không có số suy đoán","mỗi bất thường có ≥1 bằng chứng"]
+eval_suite: [T15, T16]
+provenance: {kind: adapted, inspired_by: [S04, R003], evidence: E2, license: Apache-2.0, source_commit: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092, source_url: "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/small-business/skills/business-pulse/SKILL.md", notes: "Adapted (Apache-2.0, anthropics/knowledge-work-plugins, pinned SHA). Dịch/cô đọng sang tiếng Việt, không chép nguyên văn. business-pulse: giữ một trang, số trước lời, delta, rủi ro đích danh, ưu tiên số 1, preset Monday/Friday, đường không-connector; bỏ QuickBooks/HubSpot/Gmail/Slack/artifact/thresholds. Chi tiết: docs/adapted-sources/kwp-core.md"}
+owner: eba-core
+status: reviewed
+locales: [vi, en]

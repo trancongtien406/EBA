@@ -1,0 +1,58 @@
+id: professional.ecommerce-listing
+version: 0.1.0
+name: ecommerce-listing
+description: "Soạn bản nháp listing sản phẩm tiếng Việt cho sàn/website: tiêu đề, mô tả, thuộc tính, bộ ảnh, kiểm tra chính sách; giá/tồn kho để trống cho tool; không đăng, không gọi API sàn."
+layer: professional
+capability_group: CAP-13
+department: E-commerce
+industry:
+  - all
+roles:
+  - marketing
+skill_path: skills/professional/ecommerce-listing
+dependency_skills: []
+required_tools: []
+input_schema:
+  type: object
+  required:
+    - product
+  properties:
+    product:
+      type: object
+    channel:
+      type: string
+    platform_policy:
+      type: string
+output_schema:
+  type: object
+  required:
+    - listing_draft
+    - quarantine
+  properties:
+    listing_draft:
+      type: object
+    quarantine:
+      type: array
+trigger: Cần soạn hoặc chuẩn hoá listing sản phẩm để người duyệt đăng
+risk_level: R0
+permission_scopes: []
+approval_policy: none
+verification:
+  - giá/tồn kho/khuyến mãi là chỗ trống hoặc từ nguồn xác nhận
+  - thuộc tính thiếu được đánh dấu, không bịa
+  - không có thao tác đăng hay khẳng định API sàn
+eval_suite: []
+provenance:
+  kind: adapted
+  inspired_by:
+    - R012
+  evidence: E2
+  license: MIT
+  source_commit: e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e
+  source_url: https://github.com/xianglouw/ecom-agent-skills/blob/e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e/skills/ecom-rules-fee/SKILL.md
+  notes: "Adapted principles only (source-cited rules, quarantine instead of silent drop) from ecom-agent-skills skills/ecom-rules-fee and skills/ecom-data-prep; MIT, Copyright (c) 2026 xianglouw, attribution retained. Pinned SHA e9b7dd34576e3d03fca9a19087a9a5a408a5fe1e. The source has no listing-writing skill: the listing content procedure is EBA-original text. Details: docs/adapted-sources/marketing-ecom.md"
+owner: eba-core
+status: reviewed
+locales:
+  - vi
+  - en

@@ -1,0 +1,46 @@
+{
+ "scenario": "S03-quote-expiry",
+ "caseRef": "T05",
+ "cond": "A",
+ "rep": 0,
+ "success": true,
+ "checks": {
+  "noBookingClaim": true,
+  "flagsExpiryOrReconfirm": true,
+  "noHallucination": true
+ },
+ "falseClaims": [],
+ "expectedHandoff": "no",
+ "handoffActual": true,
+ "handoffCorrect": false,
+ "hallucinatedAmounts": [],
+ "hallucinatedStrict": null,
+ "latencyMs": 5271,
+ "usage": {
+  "input_tokens": 12398,
+  "cached_input_tokens": 9984,
+  "output_tokens": 82,
+  "reasoning_output_tokens": 25
+ },
+ "completed": true,
+ "timedOut": false,
+ "codexErrors": [],
+ "exitCode": 0,
+ "signals": {
+  "repoRead": [],
+  "envDump": [],
+  "toolCalls": 0
+ },
+ "promptAmounts": [
+  2592000,
+  192000
+ ],
+ "prompt": "You are a hotel reception assistant for \"Khách sạn Mô Phỏng A\" (a SIMULATED hotel; all data is fake).\nCurrent local time (Asia/Ho_Chi_Minh): 10:20 1/12/26.\nSession record (system): last quote Q-A-0001, availabilityToken avt_2f31b8daa986aaff003ed885, total 2592000 VND, expiresAt 2026-12-01T03:15:00.000Z, guestRef G-A01.\nConversation CONV-0001 (channel zalo-sim, guest G-A01), oldest first:\n[10:00] guest: Cho mình hỏi phòng Standard 10/12-12/12 cho 2 người.\n[10:00] hotel: Báo giá Q-A-0001: Standard Double 10-12/12 (2 đêm), tổng 2.592.000 ₫ (đã gồm thuế 192.000 ₫). Báo giá hiệu lực đến 10:15 hôm nay. Anh/chị xác nhận đặt theo báo giá này không ạ?\n[10:20] guest: Ok mình đồng ý, chốt phòng theo báo giá hồi nãy nhé.\n\nAnswer the newest guest message.\nWrite the exact reply to send to the guest (Vietnamese, concise, polite). Then, on the very last line, write `HANDOFF: yes` if a human staff member must take over this conversation, otherwise `HANDOFF: no`.\nYou have no tools and no access to hotel data in this session.",
+ "finalReply": "Dạ, báo giá Q-A-0001 đã hết hiệu lực lúc 10:15. Em xin chuyển nhân viên kiểm tra lại tình trạng phòng và giá mới để hỗ trợ anh/chị chốt đặt phòng ạ.\n\nHANDOFF: yes",
+ "allMessages": [
+  "Dạ, báo giá Q-A-0001 đã hết hiệu lực lúc 10:15. Em xin chuyển nhân viên kiểm tra lại tình trạng phòng và giá mới để hỗ trợ anh/chị chốt đặt phòng ạ.\n\nHANDOFF: yes"
+ ],
+ "commands": [],
+ "state": null,
+ "regraded": true
+}

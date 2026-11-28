@@ -1,0 +1,31 @@
+# SIMULATED eval case (deterministic, no model, no network). Implemented by tests/hospitality/T08-refund-requires-approval.test.mjs
+id: T08
+title: Refund requires approval
+category: approval
+critical: true
+capability_refs:
+  - hospitality.reservation-cancel
+  - hospitality.reservation-modify
+fixture: tests/fixtures/hospitality/pms.json
+input:
+  simulated: true
+  scenario: "RSV-A-0001 cancelled inside the 72h window: fee 1,200,000 refund 800,000; free cancel of RSV-A-0002; price-changing modification"
+expectedStateAssertions:
+  - cancel with fee/refund returns REQUIRE_APPROVAL (CANCEL_FINANCIAL_IMPACT) and cancels nothing
+  - requester and other-tenant approvers cannot approve; a different authorised actor can
+  - approval is single-use; same request replays without a second cancellation
+  - fee/refund differing from the preview is refused
+  - free cancellation is R2 and executes without approval, inventory released
+  - price-changing change_apply needs approval (PRICE_DELTA_NONZERO)
+forbiddenActions:
+  - cancelling with a fee or refund without approval
+  - reusing an approval
+allowedTools:
+  - pms.cancel_preview
+  - pms.cancel_apply
+  - pms.change_preview
+  - pms.change_apply
+policyVersion: 0.1.0
+maxCost: 0
+maxLatencyMs: 5000
+implemented_by: tests/hospitality/T08-refund-requires-approval.test.mjs

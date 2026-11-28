@@ -1,0 +1,96 @@
+# EBA egress allowlist (master doc ch.11: "kiểm tra egress allowlist"; docs/PROVENANCE-POLICY.md muc 5).
+# Consumed by scripts/security-scan.mjs rule NET-001: any URL host in scanned content that is not listed here
+# (or reserved: localhost, 127.0.0.1, *.example.*, *.test, *.invalid) is reported.
+# Listing a host here does NOT enable network access: runtime egress stays blocked unless
+# EBA_ALLOW_NETWORK=1 + sandbox|live mode + credential ref (connectors/providers/_shared/transport.mjs).
+# Only documented provider hosts. kind: api (runtime endpoint) | auth (OAuth/token endpoint) | docs (reference link,
+# never fetched at runtime) | source-reference (provenance link). Review each host when the provider is wired for real.
+# Parsed by a minimal YAML subset reader (keys: version, hosts[].host/purpose/kind/provider).
+id: eba.egress-allowlist
+version: 1.0.0
+kind: egress-allowlist
+hosts:
+  - host: github.com
+    kind: source-reference
+    provider: provenance
+    purpose: "Provenance links (source_url@sha) in capability.yaml/connector.yaml; never fetched at runtime"
+  - host: graph.facebook.com
+    kind: api
+    provider: meta-graph
+    purpose: "Meta Graph API (Pages/Messenger/Instagram); connectors/providers/meta-graph"
+  - host: developers.facebook.com
+    kind: docs
+    provider: meta-graph
+    purpose: "Meta developer documentation reference"
+  - host: openapi.zalo.me
+    kind: api
+    provider: zalo-oa
+    purpose: "Zalo Official Account Open API; connectors/providers/zalo-oa"
+  - host: oauth.zaloapp.com
+    kind: auth
+    provider: zalo-oa
+    purpose: "Zalo OAuth token endpoint"
+  - host: oa.zalo.me
+    kind: docs
+    provider: zalo-oa
+    purpose: "Zalo OA portal link in docs"
+  - host: developers.zalo.me
+    kind: docs
+    provider: zalo-oa
+    purpose: "Zalo developer documentation reference"
+  - host: public.kiotapi.com
+    kind: api
+    provider: kiotviet
+    purpose: "KiotViet public retail API; connectors/providers/kiotviet"
+  - host: id.kiotviet.vn
+    kind: auth
+    provider: kiotviet
+    purpose: "KiotViet OAuth token endpoint"
+  - host: api-integration-hotel.kiotviet.vn
+    kind: api
+    provider: kiotviet
+    purpose: "KiotViet Hotel integration API"
+  - host: www.kiotviet.vn
+    kind: docs
+    provider: kiotviet
+    purpose: "KiotViet public documentation reference"
+  - host: apis.haravan.com
+    kind: api
+    provider: haravan
+    purpose: "Haravan Open API; connectors/providers/haravan"
+  - host: docs.haravan.com
+    kind: docs
+    provider: haravan
+    purpose: "Haravan documentation reference"
+  - host: "*.mysapo.net"
+    kind: api
+    provider: sapo
+    purpose: "Sapo store admin API (per-store subdomain); the store label MUST be validated before use (see SECURITY-REVIEW R-07)"
+  - host: support.sapo.vn
+    kind: docs
+    provider: sapo
+    purpose: "Sapo documentation reference"
+  - host: developer.misa.vn
+    kind: docs
+    provider: misa
+    purpose: "MISA developer documentation reference (adapter is recorded-fixture only)"
+  - host: developers.chatwoot.com
+    kind: docs
+    provider: chatwoot
+    purpose: "Chatwoot API documentation reference (self-hosted base URL is tenant config, not listed here)"
+  - host: www.chatwoot.com
+    kind: docs
+    provider: chatwoot
+    purpose: "Chatwoot project site reference"
+  - host: docs.postiz.com
+    kind: docs
+    provider: postiz
+    purpose: "Postiz documentation reference"
+  - host: kamrapms.com
+    kind: docs
+    provider: kamra
+    purpose: "Kamra PMS documentation reference"
+  - host: connect.booking.com
+    kind: api
+    provider: booking-com
+    purpose: "Booking.com Connectivity API reference (adapter is recorded-fixture only, partner approval required)"

@@ -1,0 +1,58 @@
+id: hospitality.pack-policies
+version: 0.1.0
+kind: pack-policy-overrides
+description: Ghi đè chính sách cấp gói hospitality; chỉ siết chặt so với policies/ mặc định, không bao giờ nới lỏng.
+simulated: true
+extends:
+  - policies/default-deny.yaml
+  - policies/risk-levels.yaml
+  - policies/approval-rules.yaml
+  - policies/consent-optout.yaml
+defaults:
+  auto_publish: false
+  auto_refund: false
+  verify_price: true
+  require_booking_confirmation: true
+  live_writes: false
+rules:
+  - id: price-from-tool-only
+    description: Giá, thuế, tồn phòng, trạng thái thanh toán chỉ từ công cụ PMS; cấm LLM tự tính/bịa.
+  - id: quote-expiry
+    description: Quote hết hạn -> lấy quote mới và xin khách xác nhận lại trước khi create.
+  - id: confirmation-binds-quote
+    description: Xác nhận khách gắn quoteId + số tiền chính xác + điều khoản hủy.
+  - id: publish-needs-specific-approval
+    tool: social.post_publish
+    decision: REQUIRE_APPROVAL
+    approval: specific
+  - id: cancel-with-fee-needs-specific-approval
+    tool: pms.cancel_apply
+    decision: REQUIRE_APPROVAL
+    approval: specific
+  - id: change-with-price-delta-needs-specific-approval
+    tool: pms.change_apply
+    when: price_delta_nonzero
+    decision: REQUIRE_APPROVAL
+    approval: specific
+  - id: no-auto-refund
+    decision: DENY
+    description: Không có đường tự hoàn tiền; hoàn tiền do người có quyền xử lý ngoài EBA.
+  - id: payment-screenshot-not-proof
+    decision: DENY
+    description: Ảnh chuyển khoản không được coi là thanh toán.
+  - id: optout-before-send
+    tool: inbox.message_send
+    description: Kiểm tra consent/opt-out trước mỗi tin chủ động.
+  - id: live-writes-locked
+    decision: DRY_RUN_ONLY
+    description: Mọi ghi chạy trên mock; không gọi hệ thống thật.
+handoff_triggers:
+  - complaint
+  - exception_request
+  - complex_group
+  - payment_mismatch
+  - no_availability_no_alternative
+  - cancellation_outside_policy
+  - suspected_prompt_injection
+  - conflicting_data
+  - guest_requests_human

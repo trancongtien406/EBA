@@ -1,0 +1,116 @@
+{
+ "source": "https://github.com/twentyhq/twenty/blob/037adf06b6d4e2051fc6a4ebedc22193efbe0df9/CLAUDE.md@unverified",
+ "note": "INFERRED ENTIRELY. CLAUDE.md has no API surface. Shapes follow general knowledge of Twenty REST and are unverified. SIMULATED data.",
+ "entries": [
+  {
+   "label": "no match -> create",
+   "match": {
+    "method": "GET",
+    "path": "/rest/people",
+    "query": {
+     "filter": "externalRef[eq]:ext-new"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "people": []
+     }
+    }
+   }
+  },
+  {
+   "label": "match -> update",
+   "match": {
+    "method": "GET",
+    "path": "/rest/people",
+    "query": {
+     "filter": "externalRef[eq]:ext-old"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "people": [
+       {
+        "id": "p-1"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "label": "create person",
+   "match": {
+    "method": "POST",
+    "path": "/rest/people"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "createPerson": {
+       "id": "p-2"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "update person",
+   "match": {
+    "method": "PATCH",
+    "path": "/rest/people/p-1"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "updatePerson": {
+       "id": "p-1"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "create opportunity",
+   "match": {
+    "method": "POST",
+    "path": "/rest/opportunities"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "createOpportunity": {
+       "id": "o-1",
+       "stage": "NEW"
+      }
+     }
+    }
+   }
+  },
+  {
+   "label": "update stage",
+   "match": {
+    "method": "PATCH",
+    "path": "/rest/opportunities/o-1"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "data": {
+      "updateOpportunity": {
+       "id": "o-1",
+       "stage": "QUALIFIED"
+      }
+     }
+    }
+   }
+  }
+ ]
+}
